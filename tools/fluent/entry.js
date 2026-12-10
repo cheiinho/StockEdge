@@ -1,0 +1,17 @@
+import './node_modules/@fluentui/web-components/dist/esm/button/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/toggle-button/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/text-input/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/textarea/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/checkbox/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/badge/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/message-bar/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/dialog/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/dialog-body/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/dropdown/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/listbox/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/option/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/tablist/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/tab/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/progress-bar/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/avatar/define.js';
+import './node_modules/@fluentui/web-components/dist/esm/spinner/define.js';
