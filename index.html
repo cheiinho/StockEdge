@@ -471,7 +471,7 @@ body.contar .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
  .disc h2{justify-self:start;text-align:left}}
 .campo.cmp{width:100%;max-width:400px}.campo.cmp .inp{width:100%}
 @media (max-width:599px){.trio>div{padding:12px 16px}.campo.cmp{max-width:none}}
-.notif{position:fixed;z-index:45;top:0;left:0;right:0;min-height:48px;display:flex;align-items:center;gap:12px;padding:4px 4px 4px 16px;background:var(--OkF);color:var(--Texto);border-bottom:1px solid var(--Ok);box-shadow:var(--Sombra)}
+.notif{position:fixed;z-index:45;top:56px;left:0;right:0;min-height:48px;display:flex;align-items:center;gap:12px;padding:4px 4px 4px 16px;background:var(--OkF);color:var(--Texto);border-bottom:1px solid var(--Ok);box-shadow:var(--Sombra)}
 .notif>span{flex:1;min-width:0;line-height:1.4;padding:8px 0}.notif .bi{flex:none;color:var(--Texto2)}
 </style>
 <style id="pwa">
@@ -497,13 +497,19 @@ details summary{font-weight:600}
 </style>
 <style id="menu">
 /* Menu da conta (9/12): cartão por baixo do botão da conta, fecha ao tocar fora ou com Esc. Igual ao Power Apps (conMenu*). */
-.veu.m{background:transparent;z-index:24}
-.menuC{position:fixed;z-index:25;top:60px;right:24px;width:320px;max-width:calc(100vw - 16px);box-sizing:border-box;background:var(--Sup);border:1px solid var(--Divisor);border-radius:8px;box-shadow:var(--SombraC);padding:16px;display:flex;flex-direction:column;gap:8px}
+.veu.m{background:transparent;z-index:24;top:56px}
+.menuC{position:fixed;z-index:46;top:60px;right:24px;width:320px;max-width:calc(100vw - 16px);box-sizing:border-box;background:var(--Sup);border:1px solid var(--Divisor);border-radius:8px;box-shadow:var(--SombraC);padding:16px;display:flex;flex-direction:column;gap:8px}
 .menuC .mconta{display:flex;flex-direction:column;gap:2px}
 .menuC .mnome{font-weight:600;font-size:var(--fs-corpo)}
 .menuC hr{border:0;border-top:1px solid var(--Divisor);margin:4px 0;width:100%}
 .menuC .seg{width:100%}
 .menuC .seg button{flex:1}
+.contaG{display:flex;align-items:center;gap:4px;flex:none}
+.defb{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;border-radius:8px;color:var(--Texto2);cursor:pointer;flex:none;padding:0}
+.defb:hover{background:var(--Hover);color:var(--Texto)}.defb .ic{width:22px;height:22px}
+.defb[aria-expanded=true],.pessoa[aria-expanded=true]{background:var(--Selecao)}
+.menuC h2.mnome{margin:0}
+.menuC>.b.pri{align-self:flex-end}
 .menuC .mteste{align-self:flex-start;padding:0 8px;margin-left:-8px}
 @media (max-width:719px){.menuC{right:8px}}
 </style>
@@ -570,7 +576,25 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
 "Ver nos Acertos":"View in Adjustments","Reimportada a {n}/{n}/{n} {n}:{n}":"Reimported on {n}/{n}/{n} {n}:{n}",
 "MB{n} reimportada: {n} linhas":"MB{n} reimported: {n} rows",
 // navegação e topo
-"Importar":"Import","Contar":"Count","Acertos":"Adjustments","Secções":"Sections","Preferências":"Preferences","João. Preferências: idioma e tema":"João. Preferences: language and theme",
+"Importar":"Import","Contar":"Count","Acertos":"Adjustments","Secções":"Sections","Preferências":"Preferences","Definições":"Settings","Perfil":"Profile","Nome guardado":"Name saved",
+"Fica por recontar":"Marked for recount","Desfazer disponível":"Undo available","Ex.: João":"E.g.: John",
+"Exporte a MB{n} do SAP para Excel (.xlsx) e escolha o ficheiro aqui.":"Export the MB{n} from SAP to Excel (.xlsx) and choose the file here.",
+"Exporte para Excel (.xlsx) no dia do acerto, já com a fábrica parada.":"Export to Excel (.xlsx) on the adjustment day, with the plant already stopped.",
+"Passe o ficheiro para este aparelho (e-mail, OneDrive ou Teams) e toque em Escolher ficheiro MB{n}.":"Move the file to this device (email, OneDrive or Teams) and select Choose MB{n} file.",
+"Confira as linhas e os depósitos e comece a contar. Os dados ficam guardados neste aparelho, mesmo sem rede.":"Check the rows and storage locations and start counting. The data is saved on this device, even without a network.",
+"As quantidades por caixa, palete, saco, etc. vêm do Excel de unidades. Depois de o editar, carregue-o aqui. As linhas já contadas são recalculadas.":"The quantities per box, pallet, bag, etc. come from the units Excel. After editing it, load it here. Rows already counted are recalculated.",
+"Aceita o modelo da app (Material, Descrição, UMB, Unidade de contagem, Quantidade, Depósitos) e a folha Base Dados do Excel antigo de contagem.":"Accepts the app template (Material, Description, UMB, Unidade de contagem, Quantidade, Depósitos) and the Base Dados sheet of the old count Excel.",
+"Centros de custo":"Cost centres",
+"O centro de custo de cada depósito vai no ficheiro de acertos":"Each storage location's cost centre goes in the adjustments file","Fica guardado neste aparelho para os meses seguintes":"It is saved on this device for the following months",
+"O ficheiro de contagens tem todas as linhas da MB{n} com o que foi contado":"The counts file has every MB{n} row with what was counted",
+"O centro de custo de cada depósito vai no ficheiro de acertos. Fica guardado neste aparelho para os meses seguintes.":"Each storage location's cost centre goes in the adjustments file. It is saved on this device for the following months.",
+"Falta em {n} depósitos.":"Missing for {n} storage locations.","Falta em {n} depósito.":"Missing for {n} storage location.",
+"O ficheiro de contagens tem todas as linhas da MB{n} com o que foi contado.":"The counts file has every MB{n} row with what was counted.",
+"Guarde-o no fim de cada dia: os dados só existem neste aparelho.":"Save it at the end of each day: the data only exists on this device.",
+"Linhas copiadas.":"Rows copied.",
+"Cole-as na primeira linha vazia da tabela Unidades, mude a unidade e a quantidade, e carregue o Excel no ecrã Importar. A coluna Depósitos só vem preenchida quando o material já tem linhas para outros depósitos.":"Paste them in the first empty row of the Unidades table, set the unit and quantity, and load the Excel on the Import screen. The Depósitos column is only filled in when the material already has rows for other storage locations.",
+"Este código não está no Excel de unidades. Acrescente-o lá e carregue o Excel no ecrã Importar.":"This code is not in the units Excel. Add it there and load the Excel on the Import screen.",
+"O Excel de unidades tem este código só para outros depósitos. Acrescente lá linhas com este depósito na coluna Depósitos e carregue o Excel no ecrã Importar.":"The units Excel has this code only for other storage locations. Add rows with this storage location in its Depósitos column and load the Excel on the Import screen.","João. Preferências: idioma e tema":"João. Preferences: language and theme",
 "← Voltar":"← Back","← Lista":"← List","Voltar à lista de A{n}C":"Back to the A{n}C list","Voltar":"Back","Fechar":"Close","Fechar mensagem":"Close message",
 "Janeiro de {n}":"January {n}","Fevereiro de {n}":"February {n}","Março de {n}":"March {n}","Abril de {n}":"April {n}","Maio de {n}":"May {n}","Junho de {n}":"June {n}","Julho de {n}":"July {n}","Agosto de {n}":"August {n}","Setembro de {n}":"September {n}","Outubro de {n}":"October {n}","Novembro de {n}":"November {n}","Dezembro de {n}":"December {n}",
 // preferências
@@ -774,6 +798,7 @@ fechar:"<path d='M5 5l10 10M15 5L5 15' stroke='currentColor' stroke-width='1.75'
 abrir:"<path d='M8 5l5 5-5 5' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/>",
 vazio:"<path d='M3 11l2.5-6h9l2.5 6v4H3zM3 11h4l1 2h4l1-2h4' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linejoin='round'/>",
 exportado:"<path d='M10 3v9M6 8l4 4 4-4M4 16h12' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/>",
+def:"<g transform='scale(.8333)' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'/></g>",
 mais:"<path d='M10 4v12M4 10h12' stroke='currentColor' stroke-width='1.75' stroke-linecap='round'/>",menos:"<path d='M4 10h12' stroke='currentColor' stroke-width='1.75' stroke-linecap='round'/>"};
 const COR={ok:'var(--Ok)',aviso:'var(--Aviso)',erro:'var(--Erro)',info:'var(--Info)',neutro:'var(--Texto2)'};
 const ic=(n,cor,p)=>`<svg class="ic${p?' p':''}" viewBox="0 0 20 20" aria-hidden="true" style="color:${cor||'currentColor'}">${IS[n]||IS.porContar}</svg>`;
@@ -878,7 +903,7 @@ let _tT=null;
 // Sem ação: imita o Notify() nativo do Power Apps (faixa no topo, verde, 5 s, ✕). Com ação (Desfazer): aviso em baixo (cmpToast), 10 s.
 function vEstado(){const e=S.est;if(!e)return '';if(!e.ac)return `<div class="notif" data-toast>${ic('ok','var(--Ok)',1)}<span>${esc(e.tx)}</span><button class="bi s" data-a="estFechar" aria-label="Fechar aviso">${ic('fechar','currentColor')}</button></div>`;return `<div class="toast" data-toast>${ic('ok','currentColor',1)}<span>${esc(e.tx)}</span>${e.ac?`<button class="b sub" data-a="estAc">${e.ac}</button>`:''}<button class="bi s" data-a="estFechar" aria-label="Fechar aviso">${ic('fechar','currentColor')}</button></div>`}
 function agendarToast(){clearTimeout(_tT);const e=S.est;if(!e||e.pausa)return;_tT=setTimeout(()=>{if(S.est===e){S.est=null;renderCamadas()}},e.ac?10000:5000)}
-function toast(tx,ac,fn){S.est={tx,ac,fn,h:new Date()};anunciar(tx+(ac?'. '+ac+' disponível.':''));setTimeout(agendarToast,0)}
+function toast(tx,ac,fn){S.est={tx,ac,fn,h:new Date()};anunciar(ac?String(tx).replace(/[.!?…]\s*$/,'')+'. '+ac+' disponível.':tx);setTimeout(agendarToast,0)}
 function anunciar(t,a){const el=document.getElementById(a?'vivoA':'vivo');el.textContent='';setTimeout(()=>el.textContent=t,30)}
 function foco(sel){requestAnimationFrame(()=>{const e=document.querySelector(sel);if(e)e.focus()})}
 const caixa=(t,ti,tx,ac='')=>`<div class="caixa f-${t}" ${t==='erro'?'role="alert"':''}>${ic({ok:'ok',aviso:'aviso',erro:'erro',info:'info'}[t],COR[t])}<div class="corpo"><div class="forte">${ti}</div>${tx?`<div class="c2">${tx}</div>`:''}${ac?`<div class="acoes">${ac}</div>`:''}</div></div>`;
@@ -888,7 +913,7 @@ const banner=(m,extra='',fechar='msg')=>!m?'':`<div class="caixa f-${m.t}" ${m.t
 function vImportar(){const i=S.imp,F=S.impFalhou,deps=new Set(S.L.map(l=>l.dep)).size,sem=!i,mats=new Set(S.L.map(l=>l.mat)).size;
   return `<div class="rolar"><div class="col">
   <div class="cab"><h1>Importar MB52</h1><div class="c2">O ponto de partida do mês: a lista de stock do SAP que vai ser contada.</div></div>
-  ${banner(S.msg)}${caixaRecalc(true)}${!EU.nome?caixa('info','Escreva o seu nome','Fica registado nas contagens, aprovações e ficheiros que saem deste aparelho.','<button class="b" data-a="menu">Escrever o nome</button>'):''}
+  ${banner(S.msg)}${caixaRecalc(true)}${!EU.nome?caixa('info','Escreva o seu nome','Fica registado nas contagens, aprovações e ficheiros que saem deste aparelho.','<button class="b" data-a="menu" data-v="perfil">Escrever o nome</button>'):''}
   <section class="cartao pad" aria-labelledby="estT">
    <div class="estado"><span class="selo" style="background:${sem?'var(--NeutroF)':'var(--OkF)'};color:${sem?'var(--Texto3)':'var(--Ok)'}">${ic(sem?'porContar':'ok','currentColor')}</span>
     <div style="flex:1;display:flex;flex-direction:column;gap:4px"><div class="rot" id="estT">Estado da importação · ${mesTxt(S.mes)}</div><h2 aria-live="polite" style="font-size:var(--fs-tit)">${sem?'Ainda não há importação deste mês':(i.re?'Reimportada a ':'Importada a ')+fmtD(i.data)+(i.por?' por '+esc(i.por):'')}</h2>
@@ -1036,8 +1061,15 @@ function vSec(){let t='',c='',p='';
 // ---------- camadas ----------
 function dialogo(t,tx,ok,no,busy){return `<div class="veu d" data-a="dlgNao"></div><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dT" aria-describedby="dX"><h2 id="dT">${t}</h2><div class="c2" id="dX">${tx}</div><div class="bs"><button class="b" id="dlgCancelar" data-a="dlgNao" ${busy?'disabled':''}>${no}</button><button class="b pri" data-a="dlgSim" ${busy?'disabled':''}>${ok}</button></div></div>`}
 // Menu da conta (9/12): em vez do ecrã Preferências. Igual ao Power Apps: fundo transparente que fecha ao tocar fora + cartão com sombra.
-function vMenu(){return `<div class="veu m" data-a="menuFechar"></div><div class="menuC" id="menuC" role="dialog" aria-label="Conta e preferências">
-  <div class="campo"><label for="nomeU">O seu nome</label><input class="inp" id="nomeU" maxlength="40" value="${esc(EU.nome)}" placeholder="Ex.: João" autocomplete="name"><div class="leg c3">Fica registado no que conta, aprova e exporta neste aparelho.</div></div><hr>
+function vMenu(){return S.menu==='def'?vDef():vPerfil()}
+// Perfil (10/12): só a pessoa. As definições da app ficam no botão de engrenagem ao lado.
+function vPerfil(){return `<div class="veu m" data-a="menuFechar"></div><div class="menuC" id="menuC" role="dialog" aria-labelledby="menuT">
+  <h2 id="menuT" class="mnome">Perfil</h2>
+  <div class="campo"><label for="nomeU">O seu nome</label><input class="inp" id="nomeU" maxlength="40" value="${esc(EU.nome)}" placeholder="Ex.: João" autocomplete="name" enterkeyhint="done"><div class="leg c3">Fica registado no que conta, aprova e exporta neste aparelho.</div></div>
+  <button class="b pri" data-a="nomeOk">Guardar</button></div>`}
+// Definições (10/12): idioma, tema e dados deste aparelho.
+function vDef(){return `<div class="veu m" data-a="menuFechar"></div><div class="menuC" id="menuC" role="dialog" aria-labelledby="menuT">
+  <h2 id="menuT" class="mnome">Definições</h2>
   <div class="leg c2">Idioma</div><div class="seg" role="group" aria-label="Idioma">${[['pt','Português'],['en','English']].map(([k,t])=>`<button data-a="idioma" data-v="${k}" aria-pressed="${S.idioma===k}" lang="${k==='en'?'en':'pt-PT'}">${t}</button>`).join('')}</div>
   <div class="leg c2">Tema</div><div class="seg" role="group" aria-label="Tema">${['claro','escuro'].map(k=>`<button data-a="tema" data-v="${k}" aria-pressed="${S.tema===k}">${k==='claro'?'Claro':'Escuro'}</button>`).join('')}</div>
   <hr><button class="b sub" data-a="apagarTudo">Apagar dados deste aparelho</button><div class="leg c3">StockEdge ${VERSAO} · os dados ficam só neste aparelho.</div></div>`}
@@ -1105,7 +1137,7 @@ function render(){const a=document.activeElement,id=a&&a.id,ss=a&&a.selectionSta
   const tabs=[['importar','Importar','tabImportar'],['contar','Contar','tabContar'],['acertos','Acertos','tabAcertos']];
   const SEC=['deps','novo','acerto','ficheiro'].includes(S.ecra);
   if(SEC){document.getElementById('app').innerHTML=vSec();renderCamadas();if(id){const e=document.getElementById(id);if(e&&e!==document.activeElement){e.focus();try{if(ss!=null)e.setSelectionRange(ss,se)}catch(x){}}}return}
-  document.getElementById('app').innerHTML=`<header class="topo">${LOGO?`<span class="logo" role="img" aria-label="HEINEKEN">${LOGO}</span><span class="sep" aria-hidden="true"></span>`:''}<span class="nome" aria-label="StockEdge"><b>Stock</b>Edge</span><h1 class="tit">${(tabs.find(t=>t[0]===S.ecra)||tabs[1])[1]}</h1><nav class="tabs" aria-label="Secções">${tabs.map(([k,t,i])=>`<button class="tab" data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''}>${ic(i)}<span>${t}</span></button>`).join('')}</nav><button class="pessoa" data-a="menu" aria-label="${esc(EU.nome||'Sem nome')}. Nome e preferências" aria-haspopup="dialog" aria-expanded="${!!S.menu}" id="btnPessoa"><span class="av" aria-hidden="true">${esc((EU.nome||'?').charAt(0).toUpperCase())}</span><span class="nm">${esc(EU.nome||'O seu nome')}</span><span class="sp">${ic('chevBaixo','var(--Texto2)',1)}</span></button></header>
+  document.getElementById('app').innerHTML=`<header class="topo">${LOGO?`<span class="logo" role="img" aria-label="HEINEKEN">${LOGO}</span><span class="sep" aria-hidden="true"></span>`:''}<span class="nome" aria-label="StockEdge"><b>Stock</b>Edge</span><h1 class="tit">${(tabs.find(t=>t[0]===S.ecra)||tabs[1])[1]}</h1><nav class="tabs" aria-label="Secções">${tabs.map(([k,t,i])=>`<button class="tab" data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''}>${ic(i)}<span>${t}</span></button>`).join('')}</nav><span class="contaG"><button class="defb" data-a="menu" data-v="def" aria-label="Definições" title="Definições" aria-haspopup="dialog" aria-expanded="${S.menu==='def'}" id="btnDef">${ic('def')}</button><button class="pessoa" data-a="menu" data-v="perfil" aria-label="${esc(EU.nome||'Sem nome')}. Perfil" aria-haspopup="dialog" aria-expanded="${S.menu==='perfil'}" id="btnPessoa"><span class="av" aria-hidden="true">${esc((EU.nome||'?').charAt(0).toUpperCase())}</span><span class="nm">${esc(EU.nome||'O seu nome')}</span><span class="sp">${ic('chevBaixo','var(--Texto2)',1)}</span></button></span></header>
    <main class="e-${S.ecra}${S.ecra==='contar'&&S.sel&&S.painelAberto?' ab':''}">${S.ecra==='importar'?vImportar():S.ecra==='contar'?vContar():vAcertos()}</main><nav class="navb" aria-label="Secções">${tabs.map(([k,t,i])=>`<button data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''}>${ic(i)}<span>${t}</span></button>`).join('')}</nav>`;
   renderCamadas();
   if(id){const e=document.getElementById(id);if(e&&e!==document.activeElement){e.focus();try{if(ss!=null)e.setSelectionRange(ss,se)}catch(x){}}}}
@@ -1125,8 +1157,9 @@ function animar(){_mEst=S.est&&S.est.h||null}
 // ---------- eventos ----------
 const A={
  ir:v=>pedeDestino(v,()=>{if(S.sujoDescartar)S.sel=null;if(S.ecra!==v&&S.est&&S.est.ac)S.est=null;S.ecra=v;S.menu=false;S.msg=null;if(v==='acertos'){S.selA.clear()}}),
- menu:()=>{S.menu=!S.menu;foco(S.menu?'#menuC [aria-pressed=true]':'#btnPessoa')},
- menuFechar:()=>{S.menu=false;foco('#btnPessoa')},
+ menu:v=>{v=v==='def'?'def':'perfil';const ant=S.menu;S.menu=ant===v?false:v;foco(S.menu==='def'?'#menuC [aria-pressed=true]':S.menu?'#nomeU':ant==='def'?'#btnDef':'#btnPessoa')},
+ menuFechar:()=>{const ant=S.menu;S.menu=false;foco(ant==='def'?'#btnDef':'#btnPessoa')},
+ nomeOk:()=>{const e=document.getElementById('nomeU');if(e)guardaNome(e.value);A.menuFechar();if(EU.nome)toast('Nome guardado: '+EU.nome+'.')},
  voltarSec:()=>{const e=S.ecra;S.erroNovo='';S.ecra=e==='acerto'||e==='ficheiro'?'acertos':'contar';foco(e==='deps'?'#btnMudarDep':e==='novo'?'#btnNovo':e==='ficheiro'?'#btnVerFicheiro':'#ordA')},
  estAc:()=>{const f=S.est&&S.est.fn;S.est=null;clearTimeout(_tT);f&&f()},estFechar:()=>{S.est=null;clearTimeout(_tT)},
  separar:()=>{},
@@ -1184,18 +1217,25 @@ const A={
  comoA:()=>{S.comoA=!S.comoA},
  atualizar:v=>{const b=document.activeElement&&document.activeElement.id||'btnAtualizar';if(semRede()){toast('Sem rede: os dados não foram atualizados. As contagens deste dispositivo continuam guardadas.');return}S.carregando=true;render();setTimeout(()=>{S.carregando=false;S.lido=Date.now();toast('Dados atualizados às '+hh(S.lido)+'.');render();foco('#'+b)},600)},
 };
+function guardaNome(v){EU.nome=String(v||'').trim().slice(0,40);try{localStorage.setItem('se-nome',EU.nome)}catch(x){}}
 function desfazerA(){const v=S.ultAcao==='aprovar';S.ultIds.filter(i=>!S.L.find(x=>x.id===i).exp).forEach(i=>Object.assign(S.L.find(x=>x.id===i),{aprov:!v,aprovPor:v?'':EU.nome}));S.ultAcao=null;S.ultIds=[];guardar();toast('Ação desfeita.');render()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.tagName==='INPUT'||t.disabled)return;const f=A[t.dataset.a];if(!f)return;e.preventDefault();f(t.dataset.v,t);render()});
+// O "change" de um campo dispara ao tocar noutro sítio (ex.: num botão). Redesenhar nesse instante trocava o botão por baixo do dedo
+// e o clique perdia-se. Com o ponteiro em baixo, o desenho espera pelo fim do toque (o clique também redesenha).
+let _pDown=false,_pRender=false;
+function renderSoon(){if(_pDown)_pRender=true;else render()}
+addEventListener('pointerdown',()=>{_pDown=true},true);
+['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,()=>setTimeout(()=>{_pDown=false;if(_pRender){_pRender=false;render()}},0),true));
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.a==='selA'){t.checked?S.selA.add(+t.dataset.v):S.selA.delete(+t.dataset.v);render()}
  if(t.dataset.a==='ordA'){S.ordA={c:t.value};render()}
  if(t.dataset.a==='ordC'){S.ordC=t.value;render()}
  if(t.dataset.a==='separar'){S.separar=t.checked;S.selA.clear();guardar();render()}
  if(t.dataset.a==='selTodas'){const B=baseA().filter(l=>S.vistaA==='Por aprovar'?!l.aprov&&!l.exp&&l.cc&&!l.proprio&&!l.inv:l.aprov&&!l.exp);if(t.checked)B.forEach(l=>S.selA.add(l.id));else S.selA.clear();render()}
- if(t.dataset.un!=null&&S.sel){const i=+t.dataset.un;if(!valido(S.un[i].txt,S.sel.umb)||document.getElementById('e'+i))render()}
+ if(t.dataset.un!=null&&S.sel){const i=+t.dataset.un;if(!valido(S.un[i].txt,S.sel.umb)||document.getElementById('e'+i))renderSoon()}
  if(t.id==='fMB52'&&t.files[0]){lerMB52(t.files[0]);t.value=''}
- if(t.id==='nomeU'){EU.nome=t.value.trim();try{localStorage.setItem('se-nome',EU.nome)}catch(x){}render()}
- if(t.dataset.cc){PARAM[t.dataset.cc]={cc:t.value.trim()};guardarCC();render()}});
+ if(t.id==='nomeU'){guardaNome(t.value);renderSoon()}
+ if(t.dataset.cc){PARAM[t.dataset.cc]={cc:t.value.trim()};guardarCC();renderSoon()}});
 let qt;document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='q'){S.q=t.value;clearTimeout(qt);qt=setTimeout(render,250)}
  if(t.dataset.un!=null&&S.sel){const i=+t.dataset.un,u=S.un[i];u.txt=t.value.trim();const s=document.getElementById('s'+i);if(s)s.textContent=u.f!==1&&val(u.txt)>0&&valido(u.txt,S.sel.umb)?'= '+num(val(u.txt)*u.f)+' '+um(S.sel):'';const mn=document.querySelector('[data-a=passo][data-v="'+i+'"][data-s="-1"]');if(mn)mn.disabled=val(u.txt)<=0;document.getElementById('res').innerHTML=vResumo();const tr=document.getElementById('trio');if(tr)tr.outerHTML=vTrio()}
@@ -1203,7 +1243,7 @@ let qt;document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='nm'){S.novoMat=t.value;S.erroNovo='';renderCamadas();foco('#nm')}
  if(t.id==='nl'){S.novoLote=t.value}
  if(t.id==='movA'){S.movTxt=t.value;if(S.erroMov){S.erroMov='';render()}}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(S.menu)A.menuFechar();else if(S.dlg)A.dlgNao();else if(['deps','novo','acerto','ficheiro'].includes(S.ecra))A.voltarSec();else return;render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='nomeU'){e.preventDefault();A.nomeOk();render();return}if(e.key==='Escape'){if(S.menu)A.menuFechar();else if(S.dlg)A.dlgNao();else if(['deps','novo','acerto','ficheiro'].includes(S.ecra))A.voltarSec();else return;render()}});
 
 // ---------- MB52 real (10/12): mesma lógica testada do SE_ImportarMB52 v2.1.3 ----------
 // Formato da fábrica: lista com 2 níveis (linha do material + linhas de stock por depósito), cabeçalhos PT ou EN.
