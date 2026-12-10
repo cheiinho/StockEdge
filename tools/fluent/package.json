@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "description": "Gera o pacote Fluent UI Web Components e os tokens Fluent 2 que estão embutidos em index.html",
+  "scripts": {
+    "bundle": "esbuild entry.js --bundle --minify --format=iife --legal-comments=none --outfile=fluent-wc.js",
+    "tokens": "node gen-tokens.js"
+  },
+  "dependencies": {
+    "@fluentui/tokens": "1.0.0-alpha.25",
+    "@fluentui/web-components": "3.2.6",
+    "@microsoft/fast-element": "3.1.4",
+    "@microsoft/focusgroup-polyfill": "^1.5.0"
+  },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
