@@ -688,6 +688,43 @@ tbody tr:hover td{background:var(--Hover)}
 @media (max-width:599px){.etapas{grid-template-columns:minmax(0,1fr)}.et{padding:8px 12px}}
 @media (prefers-reduced-motion:reduce){.b{transition:none}}
 
+/* ===== Avisos calmos + espaço útil (10/12) =====
+   Os avisos deixam de ter fundo e contorno saturados: cartão neutro, ícone na cor do estado e um traço fino à esquerda.
+   O estado não depende só da cor: tem sempre ícone e título. */
+.contaG{margin-left:auto}
+fluent-message-bar{--colorPaletteDarkOrangeBackground1:var(--colorNeutralBackground2);--colorPaletteDarkOrangeBorder1:var(--colorNeutralStroke2);
+ --colorPaletteRedBackground1:var(--colorNeutralBackground2);--colorPaletteRedBorder1:var(--colorNeutralStroke2);
+ --colorPaletteGreenBackground1:var(--colorNeutralBackground2);--colorPaletteGreenBorder1:var(--colorNeutralStroke2);
+ background:var(--colorNeutralBackground2);border-color:var(--colorNeutralStroke2);color:var(--Texto);box-shadow:inset 3px 0 0 var(--colorNeutralStroke1);border-radius:var(--rM)}
+fluent-message-bar[intent=warning]{box-shadow:inset 3px 0 0 var(--Aviso)}
+fluent-message-bar[intent=error]{box-shadow:inset 3px 0 0 var(--Erro)}
+fluent-message-bar[intent=success]{box-shadow:inset 3px 0 0 var(--Ok)}
+fluent-message-bar[intent=info]{box-shadow:inset 3px 0 0 var(--colorNeutralForeground3)}
+fluent-message-bar svg[slot=icon]{color:var(--colorNeutralForeground3)}
+fluent-message-bar[intent=warning] svg[slot=icon]{color:var(--Aviso)}
+fluent-message-bar[intent=error] svg[slot=icon]{color:var(--Erro)}
+fluent-message-bar[intent=success] svg[slot=icon]{color:var(--Ok)}
+fluent-message-bar .mbm .forte{color:var(--Texto);font-size:var(--fs-sec)}
+fluent-message-bar .mbm .c2{color:var(--Texto2);font-size:var(--fs-sec);line-height:20px}
+fluent-message-bar svg[slot=icon]{align-self:start;margin-top:2px}
+fluent-message-bar .mbac{margin-top:-4px}
+.vl{margin-top:0}.vl summary{cursor:pointer;color:var(--Acento);font-weight:600;min-height:32px;display:flex;align-items:center}
+.vlc{max-height:120px;overflow:auto;padding:4px 0 8px;line-height:1.7;color:var(--Texto2)}
+/* aviso de uma linha (Contar) */
+.avl1{padding:8px 16px}.avl1+.split{border-top:0}
+.slim{display:flex;align-items:center;gap:8px;padding:2px 4px 2px 12px;min-height:40px;border-radius:var(--rM);background:var(--colorNeutralBackground2);border:1px solid var(--colorNeutralStroke2);box-shadow:inset 3px 0 0 var(--Aviso);font-size:var(--fs-sec);line-height:20px}
+.slim .sl{flex:1;min-width:0;color:var(--Texto2)}.slim .sl b{color:var(--Texto)}
+.slim .ic{flex:none}
+.ferrQ{padding:16px 24px 0;background:var(--Sup)}
+.ferr{border-top:0;padding-top:12px}
+@media (max-width:599px){.ferrQ{padding:8px 16px 0}.ferr{padding:8px 16px 12px}}
+@media (max-width:899px){
+ .lista{overflow-y:auto;overscroll-behavior:contain}
+ .ferrQ{position:sticky;top:0;z-index:3;padding-bottom:8px;border-bottom:1px solid var(--Divisor)}
+ .lista .itens{overflow:visible;flex:none}
+ .lista .novoRod{position:sticky;bottom:0;z-index:3;background:var(--Sup);margin-top:auto}
+}
+
 /* ===== Componentes Fluent UI Web Components (10/12) ===== */
 fluent-button.fb,fluent-toggle-button,fluent-text-input,fluent-textarea,fluent-dropdown{font-family:var(--fontFamilyBase)}
 fluent-button.fb:not([size=large]){min-height:var(--ctl)}
@@ -4131,7 +4168,9 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
 "Importar":"Import","Contar":"Count","Acertos":"Adjustments","Secções":"Sections","Preferências":"Preferences","Definições":"Settings","Perfil":"Profile","Nome guardado":"Name saved",
 "Começar":"Get started","Antes de contar: diga quem é e importe a lista de stock do SAP deste mês.":"Before counting: tell us who you are and import this month's SAP stock list.",
 "Passos para começar":"Steps to get started","{n}. O seu nome":"{n}. Your name","{n}. Importar MB{n}":"{n}. Import MB{n}","{n}. Contar e aprovar":"{n}. Count and approve",
-"Feito":"Done","{n} linhas em {n} depósito":"{n} rows in {n} storage location","{n} linhas em {n} depósitos":"{n} rows in {n} storage locations","{n} linha em {n} depósito":"{n} row in {n} storage location","Continuar":"Continue","O seu nome":"Your name","Agora":"Now","Depois do passo {n}":"After step {n}","Quem está a contar?":"Who is counting?",
+"Feito":"Done","Pode contar; só não pode aprovar acertos":"You can count; you just can't approve adjustments","Preencher":"Fill in",
+"Contam-se em unidade base (unidades ou kg) até os acrescentar no Excel e atualizar as unidades":"They are counted in base units (units or kg) until you add them in the Excel and update the units",
+"Ver o material":"Show the material","Ver os {n} materiais":"Show the {n} materials","{n} linhas em {n} depósito":"{n} rows in {n} storage location","{n} linhas em {n} depósitos":"{n} rows in {n} storage locations","{n} linha em {n} depósito":"{n} row in {n} storage location","Continuar":"Continue","O seu nome":"Your name","Agora":"Now","Depois do passo {n}":"After step {n}","Quem está a contar?":"Who is counting?",
 "O seu nome fica registado nas contagens, aprovações e ficheiros que saem deste aparelho.":"Your name is recorded on the counts, approvals and files that leave this device.",
 "Na app em Power Apps vem da sua conta Microsoft 365.":"In the Power Apps app it comes from your Microsoft 365 account.",
 "Escreva o seu nome para continuar.":"Enter your name to continue.","Escreva o seu nome. Fica registado no que conta, aprova e exporta.":"Enter your name. It is recorded on what you count, approve and export.",
@@ -4527,8 +4566,7 @@ function vContar(){if(!S.L.length)return vazio('vazio','Ainda não há linhas pa
   const D=S.L.filter(l=>l.dep===S.dep),c=D.filter(l=>l.estado==='Contado').length,r=D.filter(l=>l.estado==='Recontar').length,pc=D.length-c-r,{q,base,itens}=procura(),p=PARAM[S.dep]||{};
   const outros=q&&!base.length?Object.entries(S.L.filter(l=>l.dep!==S.dep&&q.split(/\s+/).every(w=>semAc(l.mat+' '+l.desc+' '+l.lote).includes(w))).reduce((a,l)=>((a[l.dep]=a[l.dep]||[]).push(l),a),{})):[];
   const f=k=>k==='Todos'?base.length:base.filter(l=>l.estado===k).length;
-  const lista=`<div class="lista"><div class="ferr"><label class="rotq" for="q">Procurar</label><div class="pesq">${ic('procurar','var(--Texto3)')}<input class="inp" id="q" type="search" value="${esc(S.q)}" placeholder="Ex.: 2088507, cápsula ou 230mm" aria-describedby="qA" autocomplete="off"></div><span class="sr" id="qA">Código, descrição ou lote</span>
-   <div class="seg" role="group" aria-label="Filtrar por estado">${[['Todos','Todos'],['Por contar','Por contar'],['Recontar','Por recontar'],['Contado','Contados']].map(([k,t])=>`<button data-a="filtro" data-v="${k}" aria-pressed="${S.filtro===k}"><span class="n num">${f(k)}</span><span>${t}</span></button>`).join('')}</div>
+  const lista=`<div class="lista"><div class="ferrQ"><label class="rotq" for="q">Procurar</label><div class="pesq">${ic('procurar','var(--Texto3)')}<input class="inp" id="q" type="search" value="${esc(S.q)}" placeholder="Ex.: 2088507, cápsula ou 230mm" aria-describedby="qA" autocomplete="off"></div><span class="sr" id="qA">Código, descrição ou lote</span></div><div class="ferr"><div class="seg" role="group" aria-label="Filtrar por estado">${[['Todos','Todos'],['Por contar','Por contar'],['Recontar','Por recontar'],['Contado','Contados']].map(([k,t])=>`<button data-a="filtro" data-v="${k}" aria-pressed="${S.filtro===k}"><span class="n num">${f(k)}</span><span>${t}</span></button>`).join('')}</div>
    <div class="linha" style="gap:16px"><span class="leg c3" aria-live="polite" style="flex:1 0 auto;white-space:nowrap">${itens.length===D.length?D.length+' linhas':itens.length+' de '+D.length}</span><span class="ordg"><label for="ordC" class="leg c2">Ordenar por</label><select id="ordC" class="inp sel" data-a="ordC">${[['desc','Descrição'],['cod','Código']].map(([k,t])=>`<option value="${k}" ${S.ordC===k?'selected':''}>${t}</option>`).join('')}</select></span></div></div>
    ${itens.length?`<ul class="itens" aria-label="Materiais do depósito">${itens.map(l=>`<li><button class="it${S.sel&&S.sel.id===l.id?' sel':''}" data-a="abrir" data-v="${l.id}" aria-label="${esc(l.desc+', '+l.mat+', '+(l.lote?'lote '+l.lote:'sem lote')+(linhaTxt(l)?', '+linhaTxt(l):'')+', '+(l.exp?'exportado':l.estado)+(l.pend?', por enviar':'')+(S.sel&&S.sel.id===l.id?', aberto':''))}"><span class="tx"><span class="l1">${esc(l.desc)}</span><span class="l2"><span class="cod">${esc(l.mat)}</span>${l.lote?' · Lote '+esc(l.lote):''}${linhaTxt(l)?' · '+linhaTxt(l):''}${l.pend?' · <b style="color:var(--Aviso)">por enviar</b>':''}${l.corrige?' · Correção':''}${l.naoPrev?' · Não previsto':''}${S.ult&&S.ult.id===l.id?' · guardado agora':''}</span></span>${chip(l.exp?'Exportado':l.estado)}</button></li>`).join('')}</ul>`
    :`<div class="vazio" style="padding-top:32px"><span class="selo">${ic('procurar','currentColor')}</span><h2 aria-live="polite" style="font-size:var(--fs-corpo)">${q?'Nenhum material corresponde a “'+esc(S.q)+'” em '+S.dep:'Não há materiais com este estado.'}</h2><div class="linha" style="justify-content:center">${S.filtro!=='Todos'?'<button class="b" data-a="filtro" data-v="Todos">Mostrar todos os estados</button>':''}${S.q?'<button class="b" data-a="limparQ">Limpar pesquisa</button>':''}</div>${S.q?'<button class="b" data-a="novo" id="btnNovo2">'+ic('mais','currentColor',1)+'Material que não está na lista</button>':''}
@@ -4539,7 +4577,7 @@ function vContar(){if(!S.L.length)return vazio('vazio','Ainda não há linhas pa
     <div class="barra" role="progressbar" aria-label="Progresso do depósito" aria-valuemin="0" aria-valuemax="${D.length}" aria-valuenow="${c}" aria-valuetext="${c} de ${D.length} contados"><i style="width:${D.length?c/D.length*100:0}%"></i></div></div>
    <div class="acsx"><button class="b" data-a="mudarDep" id="btnMudarDep">Mudar depósito</button></div></div>
    ${semRede()||S.L.some(l=>l.pend)?`<div class="avl">${caixa('aviso',semRede()?'Sem rede'+(S.L.some(l=>l.pend)?': '+pl(S.L.filter(l=>l.pend).length,'contagem guardada','contagens guardadas')+' só neste dispositivo':''):'A enviar contagens guardadas sem rede…',semRede()?'Pode continuar a contar. Envia-se tudo quando a rede voltar; não feche a app.':'')}</div>`:''}
-   ${!p.cc?`<div class="avl">${caixa('aviso',esc(S.dep)+' sem centro de custo','Pode contar. Os acertos só se aprovam depois de preencher o centro de custo no ecrã Importar.')}</div>`:''}
+   ${!p.cc?`<div class="avl avl1"><div class="slim" role="status">${ic('aviso','var(--Aviso)',1)}<span class="sl"><b>${esc(S.dep)} sem centro de custo.</b> <span>Pode contar; só não pode aprovar acertos.</span></span><button class="b sub" data-a="ir" data-v="importar">Preencher</button></div></div>`:''}
    <div class="split${S.sel&&S.painelAberto?' aberto':''}">${lista}<div class="det">${S.sel?vDetalhe():vazio('vazio','Escolha um material','Toque no material que tem à sua frente. Depois de guardar, volta à lista para escolher o seguinte.')}</div></div>`}
 function notaD(l,t){const d=t-l.sap,cont=S.un.some(u=>u.txt);
   // Auditoria 9/12 (Norman): o deslize mais provável é um zero a mais/a menos ou a unidade errada. Avisa antes de guardar, sem bloquear.
@@ -4806,7 +4844,7 @@ function render(){const a=document.activeElement,id=a&&a.id,ac=a&&(a.control||a)
   const tabs=[['importar',pronto()?'Importar':'Começar','tabImportar'],['contar','Contar','tabContar'],['acertos','Acertos','tabAcertos']];
   const SEC=['deps','novo','acerto','ficheiro'].includes(S.ecra);
   if(SEC){pinta(document.getElementById('app'),vSec());renderCamadas();if(id){const e=document.getElementById(id);if(e&&e!==document.activeElement){e.focus();try{if(ss!=null)(e.control||e).setSelectionRange(ss,se)}catch(x){}}}return}
-  pinta(document.getElementById('app'),`<header class="topo">${LOGO?`<span class="logo" role="img" aria-label="HEINEKEN">${LOGO}</span><span class="sep" aria-hidden="true"></span>`:''}<span class="nome" aria-label="StockEdge"><b>Stock</b>Edge</span><h1 class="tit">${(tabs.find(t=>t[0]===S.ecra)||tabs[1])[1]}</h1><nav class="tabs" aria-label="Secções">${tabs.map(([k,t,i])=>`<button class="tab" data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''} ${k!=='importar'&&!pronto()?`aria-disabled="true" title="${motivoBloq()}"`:''}>${ic(i)}<span>${t}</span></button>`).join('')}</nav><span class="contaG"><button class="defb" data-a="menu" data-v="def" aria-label="Definições" title="Definições" aria-haspopup="dialog" aria-expanded="${S.menu==='def'}" id="btnDef">${ic('def')}</button><button class="pessoa" data-a="menu" data-v="perfil" aria-label="${esc(EU.nome||'Sem nome')}. Perfil" aria-haspopup="dialog" aria-expanded="${S.menu==='perfil'}" id="btnPessoa"><span class="av" aria-hidden="true">${esc((EU.nome||'?').charAt(0).toUpperCase())}</span><span class="nm">${esc(EU.nome||'O seu nome')}</span><span class="sp">${ic('chevBaixo','var(--Texto2)',1)}</span></button></span></header>
+  pinta(document.getElementById('app'),`<header class="topo">${LOGO?`<span class="logo" role="img" aria-label="HEINEKEN">${LOGO}</span><span class="sep" aria-hidden="true"></span>`:''}<span class="nome" aria-label="StockEdge"><b>Stock</b>Edge</span><nav class="tabs" aria-label="Secções">${tabs.map(([k,t,i])=>`<button class="tab" data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''} ${k!=='importar'&&!pronto()?`aria-disabled="true" title="${motivoBloq()}"`:''}>${ic(i)}<span>${t}</span></button>`).join('')}</nav><span class="contaG"><button class="defb" data-a="menu" data-v="def" aria-label="Definições" title="Definições" aria-haspopup="dialog" aria-expanded="${S.menu==='def'}" id="btnDef">${ic('def')}</button><button class="pessoa" data-a="menu" data-v="perfil" aria-label="${esc(EU.nome||'Sem nome')}. Perfil" aria-haspopup="dialog" aria-expanded="${S.menu==='perfil'}" id="btnPessoa"><span class="av" aria-hidden="true">${esc((EU.nome||'?').charAt(0).toUpperCase())}</span><span class="nm">${esc(EU.nome||'O seu nome')}</span><span class="sp">${ic('chevBaixo','var(--Texto2)',1)}</span></button></span></header>
    <main class="e-${S.ecra}${S.ecra==='contar'&&S.sel&&S.painelAberto?' ab':''}">${S.ecra==='importar'?vImportar():S.ecra==='contar'?vContar():vAcertos()}</main><nav class="navb" aria-label="Secções">${tabs.map(([k,t,i])=>`<button data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''} ${k!=='importar'&&!pronto()?`aria-disabled="true" title="${motivoBloq()}"`:''}>${ic(i)}<span>${t}</span></button>`).join('')}</nav>`);
   renderCamadas();
   if(id){const e=document.getElementById(id);if(e&&e!==document.activeElement){e.focus();try{if(ss!=null)(e.control||e).setSelectionRange(ss,se)}catch(x){}}}}
@@ -4995,9 +5033,9 @@ function lerMB52(file){if(!/\.xlsx$/i.test(file.name)){S.impFalhou='O ficheiro t
    for(const a of Object.values(ant))F.push(...a)}
   if(!re)S.mes=mesAtual();
   importar(F,file.name,'mb52');S.imp.centro=R.centro;S.imp.linhas=L.length;if(re)S.imp.re=true;const rr=re?reconciliar():null;S.impFalhou=null;S.lendo=false;
-  const av=[re?mant+' contagens já feitas foram mantidas.':'',semB?pl(semB,'material não está','materiais não estão')+' no Excel de unidades: contam-se em unidade base até os acrescentar.':''].filter(Boolean).concat(R.avisos);
+  const av=[re?mant+' contagens já feitas foram mantidas.':''].filter(Boolean).concat(R.avisos);
   S.avImp=R.avisos.length?R.avisos:null;
-  S.msg=re||semB?{t:re?'info':'aviso',ti:(re?'MB52 reimportada: ':'MB52 importada: ')+L.length+' linhas',tx:av.slice(0,2).join(' ')}:null;
+  S.msg=re?{t:'info',ti:'MB52 reimportada: '+L.length+' linhas',tx:av.slice(0,2).join(' ')}:null;
   if(!S.msg)toast('MB52 importada: '+pl(L.length,'linha','linhas')+' em '+pl(new Set(L.map(l=>l.dep)).size,'depósito','depósitos')+'. Já pode contar.');guardar();render()}
  catch(err){S.lendo=false;S.impFalhou=err.message||String(err);S.msg=null;render()}};fr.readAsArrayBuffer(file)}
 
@@ -5095,9 +5133,9 @@ function lerUnidades(file){if(!window.XLSX){S.unSinc={data:Date.now(),estado:'Er
 // Linhas sem unidades para o seu depósito (chave material + depósito). Uma por material; por material + depósito se o material
 // só tem linhas para outros depósitos (aí a cópia para o Excel já leva o depósito).
 const semUn=()=>{const v=new Map();for(const l of S.L)if(!l.corrige&&!BASE[chaveBase(l)]){const dep=baseMat(l.mat)?l.dep:'',k=l.mat+(dep?' ('+dep+')':'');if(!v.has(k))v.set(k,{...l,depX:dep,k})}return [...v.values()]};
-function unCaixaSem(){const s=semUn();if(!S.L.length||!s.length)return '';
-  return caixa('aviso',s.length+(s.length===1?' material da MB52 não tem':' materiais da MB52 não têm')+' unidades no Excel para o seu depósito',
-   'Contam-se em unidade base (unidades ou kg) até os acrescentar no Excel e atualizar as unidades: '+s.slice(0,12).map(l=>'<span class="mono">'+esc(l.k)+'</span>').join(', ')+(s.length>12?'…':'.'),
+function unCaixaSem(){const s=semUn();if(!S.L.length||!s.length)return '';const n=s.length;
+  return caixa('aviso',n+(n===1?' material da MB52 não tem':' materiais da MB52 não têm')+' unidades no Excel para o seu depósito',
+   'Contam-se em unidade base (unidades ou kg) até os acrescentar no Excel e atualizar as unidades. <details class="vl"><summary>'+(n===1?'Ver o material':'Ver os '+n+' materiais')+'</summary><div class="vlc">'+s.map(l=>'<span class="mono">'+esc(l.k)+'</span>').join(', ')+'</div></details>',
    '<button class="b" data-a="copiarSemUn">Copiar linhas para o Excel</button>')}
 const lst=a=>'<ul class="lista-av">'+a.slice(0,12).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(a.length>12?'<div>… e mais '+(a.length-12)+'.</div>':'');
 function unCartao(){const u=S.unSinc,n=nMats(BASE);
