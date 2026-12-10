@@ -743,6 +743,13 @@ fluent-checkbox{margin:10px}
 fluent-badge{flex:none;white-space:nowrap}
 fluent-badge svg{width:16px;height:16px}
 .it fluent-badge{min-width:0}
+/* Contagem: − [campo] + com a mesma altura e alinhados ao centro (corrige o desalinhamento) */
+.un{align-items:center}
+.un .bi.t48,.un fluent-button.bi.t48{width:52px!important;min-width:52px;height:52px!important;min-height:52px;padding:0;margin:0;align-self:center;flex:none}
+.un fluent-text-input.q{height:52px!important;min-height:52px;align-self:center;margin:0;box-sizing:border-box;flex:1;min-width:0;width:auto}
+.un fluent-text-input.q::part(root){height:52px;min-height:52px;box-sizing:border-box}
+.un fluent-text-input.q input{height:100%;text-align:right;font-size:var(--fs-tit);font-weight:600;font-variant-numeric:tabular-nums}
+.un fluent-text-input.q input::placeholder{color:var(--Texto3);font-weight:400}
 fluent-message-bar{width:100%}
 fluent-message-bar .mbm{display:flex;flex-direction:column;gap:2px;padding:0;min-width:0}
 fluent-message-bar .mbm .forte{line-height:20px}
@@ -4593,7 +4600,7 @@ function vTrio(){const l=S.sel,t=totalUn(),d=t-l.sap,cont=S.un.some(u=>u.txt),u=
 function vDetalhe(){const l=S.sel,R=ro(),t=totalUn(),cont=S.un.some(u=>u.txt),u=um(l);
   const unH=S.un.map((x,i)=>{if(x.extra&&!S.maisOp&&!x.txt)return '';const err=!valido(x.txt,l.umb);return `<div class="unw"><div class="un"><div class="r"><div class="forte">${x.lab}${S.locais>1?' · local '+x.local:''}</div>${x.f===1?(l.umb==='KG'?'<div class="leg c3">Pode ter decimais, ex.: 412,5</div>':S.un.filter(y=>y.local===x.local).length>1?'<div class="leg c3">Paletes incompletas e caixas abertas</div>':''):'<div class="leg c3">1 '+x.lab.toLowerCase().replace(/s$/,'')+' = '+num(x.f)+' '+u+'</div>'}</div>
    ${R?'':`<button class="bi t48" data-a="passo" data-v="${i}" data-s="-1" aria-label="Menos ${x.lab.toLowerCase()}${S.locais>1?' (local '+x.local+')':''}" ${val(x.txt)<=0?'disabled':''}>${ic('menos')}</button>`}
-   <input class="inp q${err?' err':''}" id="un${i}" data-un="${i}" inputmode="decimal" value="${esc(x.txt)}" ${R?'readonly':''} aria-label="${x.lab}${S.locais>1?', local '+x.local:''}${x.f!==1?', 1 = '+num(x.f)+' '+u:''}" ${err?`aria-invalid="true" aria-describedby="e${i}"`:''} autocomplete="off">
+   <input class="inp q${err?' err':''}" id="un${i}" data-un="${i}" inputmode="decimal" placeholder="0" value="${esc(x.txt)}" ${R?'readonly':''} aria-label="${x.lab}${S.locais>1?', local '+x.local:''}${x.f!==1?', 1 = '+num(x.f)+' '+u:''}" ${err?`aria-invalid="true" aria-describedby="e${i}"`:''} autocomplete="off">
    ${R?'':`<button class="bi t48" data-a="passo" data-v="${i}" data-s="1" aria-label="Mais ${x.lab.toLowerCase()}${S.locais>1?' (local '+x.local+')':''}">${ic('mais')}</button>`}
    <span class="subt num" id="s${i}">${x.f!==1&&val(x.txt)>0?'= '+num(val(x.txt)*x.f)+' '+u:''}</span></div>
    ${err?`<div class="errl" id="e${i}">${ic('erro',COR.erro,1)}Escreva um número com até 3 casas decimais. Ex.: 412,5.</div>`:''}</div>`}).join('');
