@@ -634,7 +634,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--BrandBg)}
 .caixa{border-radius:var(--rM);padding:12px 16px}
 .f-ok{border-color:var(--OkB)}.f-aviso{border-color:var(--AvisoB)}.f-erro{border-color:var(--ErroB)}.f-info{border-color:var(--InfoB)}
 .caixa .forte{font-size:var(--fs-sec)}.caixa .c2{font-size:var(--fs-sec);line-height:20px}
-.notif{top:auto;bottom:16px;left:auto;right:16px;width:min(440px,calc(100% - 32px));background:var(--Sup);color:var(--Texto);border:1px solid var(--Divisor);border-left:4px solid var(--Ok);border-radius:var(--rM);box-shadow:var(--SombraC)}
+.notif{top:auto;bottom:16px;left:auto;right:16px;width:min(440px,calc(100% - 32px));background:var(--Sup);color:var(--Texto);border:1px solid var(--Divisor);border-radius:var(--rM);box-shadow:var(--SombraC)}
 @media (max-width:599px){.notif{left:16px;right:16px;width:auto}}
 /* barra de progresso (ProgressBar, espessura large) */
 .barra{height:4px;border-radius:var(--rC)}.barra i{border-radius:var(--rC)}.barra.fina{height:2px}
@@ -688,6 +688,39 @@ tbody tr:hover td{background:var(--Hover)}
 @media (max-width:599px){.etapas{grid-template-columns:minmax(0,1fr)}.et{padding:8px 12px}}
 @media (prefers-reduced-motion:reduce){.b{transition:none}}
 
+/* ===== Avisos calmos + espaço útil (10/12) =====
+   Os avisos deixam de ter fundo e contorno saturados: cartão neutro, ícone na cor do estado e um traço fino à esquerda.
+   O estado não depende só da cor: tem sempre ícone e título. */
+.contaG{margin-left:auto}
+fluent-message-bar{--colorPaletteDarkOrangeBackground1:var(--colorNeutralBackground2);--colorPaletteDarkOrangeBorder1:var(--colorNeutralStroke2);
+ --colorPaletteRedBackground1:var(--colorNeutralBackground2);--colorPaletteRedBorder1:var(--colorNeutralStroke2);
+ --colorPaletteGreenBackground1:var(--colorNeutralBackground2);--colorPaletteGreenBorder1:var(--colorNeutralStroke2);
+ background:var(--colorNeutralBackground2);border-color:var(--colorNeutralStroke2);color:var(--Texto);border-radius:var(--rM)}
+fluent-message-bar svg[slot=icon]{color:var(--colorNeutralForeground3)}
+fluent-message-bar[intent=warning] svg[slot=icon]{color:var(--Aviso)}
+fluent-message-bar[intent=error] svg[slot=icon]{color:var(--Erro)}
+fluent-message-bar[intent=success] svg[slot=icon]{color:var(--Ok)}
+fluent-message-bar .mbm .forte{color:var(--Texto);font-size:var(--fs-sec)}
+fluent-message-bar .mbm .c2{color:var(--Texto2);font-size:var(--fs-sec);line-height:20px}
+fluent-message-bar svg[slot=icon]{align-self:start;margin-top:12px}
+fluent-message-bar .mbac{margin-top:4px}
+.vl{margin-top:0}.vl summary{cursor:pointer;color:var(--Acento);font-weight:600;min-height:32px;display:flex;align-items:center}
+.vlc{max-height:120px;overflow:auto;padding:4px 0 8px;line-height:1.7;color:var(--Texto2)}
+/* aviso de uma linha (Contar) */
+.avl1{padding:8px 16px}.avl1+.split{border-top:0}
+.slim{display:flex;align-items:center;gap:8px;padding:2px 4px 2px 12px;min-height:40px;border-radius:var(--rM);background:var(--colorNeutralBackground2);border:1px solid var(--colorNeutralStroke2);box-shadow:inset 3px 0 0 var(--Aviso);font-size:var(--fs-sec);line-height:20px}
+.slim .sl{flex:1;min-width:0;color:var(--Texto2)}.slim .sl b{color:var(--Texto)}
+.slim .ic{flex:none}
+.ferrQ{padding:16px 24px 0;background:var(--Sup)}
+.ferr{border-top:0;padding-top:12px}
+@media (max-width:599px){.ferrQ{padding:8px 16px 0}.ferr{padding:8px 16px 12px}}
+@media (max-width:899px){
+ .lista{overflow-y:auto;overscroll-behavior:contain}
+ .ferrQ{position:sticky;top:0;z-index:3;padding-bottom:8px;border-bottom:1px solid var(--Divisor)}
+ .lista .itens{overflow:visible;flex:none}
+ .lista .novoRod{position:sticky;bottom:0;z-index:3;background:var(--Sup);margin-top:auto}
+}
+
 /* ===== Componentes Fluent UI Web Components (10/12) ===== */
 fluent-button.fb,fluent-toggle-button,fluent-text-input,fluent-textarea,fluent-dropdown{font-family:var(--fontFamilyBase)}
 fluent-button.fb:not([size=large]){min-height:var(--ctl)}
@@ -711,7 +744,9 @@ fluent-badge{flex:none;white-space:nowrap}
 fluent-badge svg{width:16px;height:16px}
 .it fluent-badge{min-width:0}
 fluent-message-bar{width:100%}
-fluent-message-bar .mbm{display:flex;flex-direction:column;gap:2px;padding:8px 0}
+fluent-message-bar .mbm{display:flex;flex-direction:column;gap:2px;padding:0;min-width:0}
+fluent-message-bar .mbm .forte{line-height:20px}
+fluent-message-bar::part(dismiss),fluent-message-bar [slot=dismiss]{align-self:start}
 fluent-message-bar .mbm .forte{font-weight:600}
 fluent-message-bar .mbm .c2{color:var(--Texto2)}
 fluent-message-bar svg[slot=icon]{width:20px;height:20px}
@@ -4131,7 +4166,9 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
 "Importar":"Import","Contar":"Count","Acertos":"Adjustments","Secções":"Sections","Preferências":"Preferences","Definições":"Settings","Perfil":"Profile","Nome guardado":"Name saved",
 "Começar":"Get started","Antes de contar: diga quem é e importe a lista de stock do SAP deste mês.":"Before counting: tell us who you are and import this month's SAP stock list.",
 "Passos para começar":"Steps to get started","{n}. O seu nome":"{n}. Your name","{n}. Importar MB{n}":"{n}. Import MB{n}","{n}. Contar e aprovar":"{n}. Count and approve",
-"Feito":"Done","{n} linhas em {n} depósito":"{n} rows in {n} storage location","{n} linhas em {n} depósitos":"{n} rows in {n} storage locations","{n} linha em {n} depósito":"{n} row in {n} storage location","Continuar":"Continue","O seu nome":"Your name","Agora":"Now","Depois do passo {n}":"After step {n}","Quem está a contar?":"Who is counting?",
+"Feito":"Done","Definições guardadas.":"Settings saved.","E-mail da empresa (opcional)":"Company email (optional)","Só aparece nos ficheiros Excel, para identificar quem contou e aprovou. Não é verificado.":"Only shown in the Excel files, to identify who counted and approved. Not verified.","Escreva um e-mail válido, como nome@empresa.com, ou deixe em branco.":"Enter a valid email, such as name@company.com, or leave it blank.","Pode contar; só não pode aprovar acertos":"You can count; you just can't approve adjustments","Preencher":"Fill in",
+"Contam-se em unidade base (unidades ou kg) até os acrescentar no Excel e atualizar as unidades":"They are counted in base units (units or kg) until you add them in the Excel and update the units",
+"Ver o material":"Show the material","Ver os {n} materiais":"Show the {n} materials","{n} linhas em {n} depósito":"{n} rows in {n} storage location","{n} linhas em {n} depósitos":"{n} rows in {n} storage locations","{n} linha em {n} depósito":"{n} row in {n} storage location","Continuar":"Continue","O seu nome":"Your name","Agora":"Now","Depois do passo {n}":"After step {n}","Quem está a contar?":"Who is counting?",
 "O seu nome fica registado nas contagens, aprovações e ficheiros que saem deste aparelho.":"Your name is recorded on the counts, approvals and files that leave this device.",
 "Na app em Power Apps vem da sua conta Microsoft 365.":"In the Power Apps app it comes from your Microsoft 365 account.",
 "Escreva o seu nome para continuar.":"Enter your name to continue.","Escreva o seu nome. Fica registado no que conta, aprova e exporta.":"Enter your name. It is recorded on what you count, approve and export.",
@@ -4343,7 +4380,7 @@ try{UNX=JSON.parse(localStorage.getItem(UNK)||'null');
     for(const [k,nk] of Object.entries(ren))if(UNX.base[k]){UNX.base[nk]=UNX.base[k];delete UNX.base[k]}}
   if(UNX&&UNX.base){for(const k of Object.keys(BASE))delete BASE[k];Object.assign(BASE,UNX.base)}}catch(e){UNX=null}
 // Conta Microsoft 365 (na app vem de User(); aqui é simulada).
-const EU={nome:(()=>{try{return localStorage.getItem('se-nome')||''}catch(e){return ''}})(),email:''};
+const EU={nome:(()=>{try{return localStorage.getItem('se-nome')||''}catch(e){return ''}})(),email:(()=>{try{return localStorage.getItem('se-email')||''}catch(e){return ''}})()};
 {
 // ---------- ícones (os mesmos da Fase 3) ----------
 // Ícones: Fluent System Icons (Microsoft, licença MIT), 20 px, regular para ações e filled para estados.
@@ -4457,7 +4494,7 @@ const semRede=()=>false;
 function gravar(){if(S.gravando)return;S.gravando=true;render();const l=S.sel,off=false;
   setTimeout(()=>{const t=totalUn(),rc=l.estado==='Recontar',det=S.un.filter(u=>val(u.txt)>0).map(u=>u.k+':'+val(u.txt)).join(';');
     const d=t-l.sap,fora=Math.abs(d)>Math.abs(l.sap)*TOL/100;S.ult={...l};
-    Object.assign(l,{pend:off,det1:rc?l.det1:det,qtd1:rc?l.qtd1:t,det2:rc?det:'',qtd2:rc?t:null,final:t,dif:d,estado:rc||!fora||l.naoPrev?'Contado':'Recontar',obs:S.obs,por:EU.nome,em:Date.now(),aprov:false,aprovPor:'',movOutro:(d<0)!==((l.dif||0)<0)?null:l.movOutro});
+    Object.assign(l,{pend:off,det1:rc?l.det1:det,qtd1:rc?l.qtd1:t,det2:rc?det:'',qtd2:rc?t:null,final:t,dif:d,estado:rc||!fora||l.naoPrev?'Contado':'Recontar',obs:S.obs,por:EU.nome,mail:EU.email,em:Date.now(),aprov:false,aprovPor:'',movOutro:(d<0)!==((l.dif||0)<0)?null:l.movOutro});
     S.gravando=false;S.msg=null;S.falhaGravar=false;S.orig=snap();guardar();T.gravou();
     const falta=S.L.filter(x=>x.dep===S.dep&&x.estado!=='Contado').length;
     toast(off?`${l.mat} guardado neste dispositivo às ${hh(Date.now())}. Envia-se quando houver rede.`:`${l.mat} guardado às ${hh(Date.now())}.${l.estado==='Recontar'?' Fica por recontar.':''}${falta?'':' '+S.dep+' está todo contado.'}`,'Desfazer',anular);
@@ -4527,8 +4564,7 @@ function vContar(){if(!S.L.length)return vazio('vazio','Ainda não há linhas pa
   const D=S.L.filter(l=>l.dep===S.dep),c=D.filter(l=>l.estado==='Contado').length,r=D.filter(l=>l.estado==='Recontar').length,pc=D.length-c-r,{q,base,itens}=procura(),p=PARAM[S.dep]||{};
   const outros=q&&!base.length?Object.entries(S.L.filter(l=>l.dep!==S.dep&&q.split(/\s+/).every(w=>semAc(l.mat+' '+l.desc+' '+l.lote).includes(w))).reduce((a,l)=>((a[l.dep]=a[l.dep]||[]).push(l),a),{})):[];
   const f=k=>k==='Todos'?base.length:base.filter(l=>l.estado===k).length;
-  const lista=`<div class="lista"><div class="ferr"><label class="rotq" for="q">Procurar</label><div class="pesq">${ic('procurar','var(--Texto3)')}<input class="inp" id="q" type="search" value="${esc(S.q)}" placeholder="Ex.: 2088507, cápsula ou 230mm" aria-describedby="qA" autocomplete="off"></div><span class="sr" id="qA">Código, descrição ou lote</span>
-   <div class="seg" role="group" aria-label="Filtrar por estado">${[['Todos','Todos'],['Por contar','Por contar'],['Recontar','Por recontar'],['Contado','Contados']].map(([k,t])=>`<button data-a="filtro" data-v="${k}" aria-pressed="${S.filtro===k}"><span class="n num">${f(k)}</span><span>${t}</span></button>`).join('')}</div>
+  const lista=`<div class="lista"><div class="ferrQ"><label class="rotq" for="q">Procurar</label><div class="pesq">${ic('procurar','var(--Texto3)')}<input class="inp" id="q" type="search" value="${esc(S.q)}" placeholder="Ex.: 2088507, cápsula ou 230mm" aria-describedby="qA" autocomplete="off"></div><span class="sr" id="qA">Código, descrição ou lote</span></div><div class="ferr"><div class="seg" role="group" aria-label="Filtrar por estado">${[['Todos','Todos'],['Por contar','Por contar'],['Recontar','Por recontar'],['Contado','Contados']].map(([k,t])=>`<button data-a="filtro" data-v="${k}" aria-pressed="${S.filtro===k}"><span class="n num">${f(k)}</span><span>${t}</span></button>`).join('')}</div>
    <div class="linha" style="gap:16px"><span class="leg c3" aria-live="polite" style="flex:1 0 auto;white-space:nowrap">${itens.length===D.length?D.length+' linhas':itens.length+' de '+D.length}</span><span class="ordg"><label for="ordC" class="leg c2">Ordenar por</label><select id="ordC" class="inp sel" data-a="ordC">${[['desc','Descrição'],['cod','Código']].map(([k,t])=>`<option value="${k}" ${S.ordC===k?'selected':''}>${t}</option>`).join('')}</select></span></div></div>
    ${itens.length?`<ul class="itens" aria-label="Materiais do depósito">${itens.map(l=>`<li><button class="it${S.sel&&S.sel.id===l.id?' sel':''}" data-a="abrir" data-v="${l.id}" aria-label="${esc(l.desc+', '+l.mat+', '+(l.lote?'lote '+l.lote:'sem lote')+(linhaTxt(l)?', '+linhaTxt(l):'')+', '+(l.exp?'exportado':l.estado)+(l.pend?', por enviar':'')+(S.sel&&S.sel.id===l.id?', aberto':''))}"><span class="tx"><span class="l1">${esc(l.desc)}</span><span class="l2"><span class="cod">${esc(l.mat)}</span>${l.lote?' · Lote '+esc(l.lote):''}${linhaTxt(l)?' · '+linhaTxt(l):''}${l.pend?' · <b style="color:var(--Aviso)">por enviar</b>':''}${l.corrige?' · Correção':''}${l.naoPrev?' · Não previsto':''}${S.ult&&S.ult.id===l.id?' · guardado agora':''}</span></span>${chip(l.exp?'Exportado':l.estado)}</button></li>`).join('')}</ul>`
    :`<div class="vazio" style="padding-top:32px"><span class="selo">${ic('procurar','currentColor')}</span><h2 aria-live="polite" style="font-size:var(--fs-corpo)">${q?'Nenhum material corresponde a “'+esc(S.q)+'” em '+S.dep:'Não há materiais com este estado.'}</h2><div class="linha" style="justify-content:center">${S.filtro!=='Todos'?'<button class="b" data-a="filtro" data-v="Todos">Mostrar todos os estados</button>':''}${S.q?'<button class="b" data-a="limparQ">Limpar pesquisa</button>':''}</div>${S.q?'<button class="b" data-a="novo" id="btnNovo2">'+ic('mais','currentColor',1)+'Material que não está na lista</button>':''}
@@ -4539,7 +4575,7 @@ function vContar(){if(!S.L.length)return vazio('vazio','Ainda não há linhas pa
     <div class="barra" role="progressbar" aria-label="Progresso do depósito" aria-valuemin="0" aria-valuemax="${D.length}" aria-valuenow="${c}" aria-valuetext="${c} de ${D.length} contados"><i style="width:${D.length?c/D.length*100:0}%"></i></div></div>
    <div class="acsx"><button class="b" data-a="mudarDep" id="btnMudarDep">Mudar depósito</button></div></div>
    ${semRede()||S.L.some(l=>l.pend)?`<div class="avl">${caixa('aviso',semRede()?'Sem rede'+(S.L.some(l=>l.pend)?': '+pl(S.L.filter(l=>l.pend).length,'contagem guardada','contagens guardadas')+' só neste dispositivo':''):'A enviar contagens guardadas sem rede…',semRede()?'Pode continuar a contar. Envia-se tudo quando a rede voltar; não feche a app.':'')}</div>`:''}
-   ${!p.cc?`<div class="avl">${caixa('aviso',esc(S.dep)+' sem centro de custo','Pode contar. Os acertos só se aprovam depois de preencher o centro de custo no ecrã Importar.')}</div>`:''}
+   ${!p.cc?`<div class="avl avl1"><div class="slim" role="status">${ic('aviso','var(--Aviso)',1)}<span class="sl"><b>${esc(S.dep)} sem centro de custo.</b> <span>Pode contar; só não pode aprovar acertos.</span></span><button class="b sub" data-a="ir" data-v="importar">Preencher</button></div></div>`:''}
    <div class="split${S.sel&&S.painelAberto?' aberto':''}">${lista}<div class="det">${S.sel?vDetalhe():vazio('vazio','Escolha um material','Toque no material que tem à sua frente. Depois de guardar, volta à lista para escolher o seguinte.')}</div></div>`}
 function notaD(l,t){const d=t-l.sap,cont=S.un.some(u=>u.txt);
   // Auditoria 9/12 (Norman): o deslize mais provável é um zero a mais/a menos ou a unidade errada. Avisa antes de guardar, sem bloquear.
@@ -4646,15 +4682,13 @@ function vSec(){let t='',c='',p='';
 // ---------- camadas ----------
 function dialogo(t,tx,ok,no,busy){return `<div class="veu d" data-a="dlgNao"></div><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dT" aria-describedby="dX"><h2 id="dT">${t}</h2><div class="c2" id="dX">${tx}</div><div class="bs"><button class="b" id="dlgCancelar" data-a="dlgNao" ${busy?'disabled':''}>${no}</button><button class="b pri" data-a="dlgSim" ${busy?'disabled':''}>${ok}</button></div></div>`}
 // Menu da conta (9/12): em vez do ecrã Preferências. Igual ao Power Apps: fundo transparente que fecha ao tocar fora + cartão com sombra.
-function vMenu(){return S.menu==='def'?vDef():vPerfil()}
-// Perfil (10/12): só a pessoa. As definições da app ficam no botão de engrenagem ao lado.
-function vPerfil(){return `<div class="veu m" data-a="menuFechar"></div><div class="menuC" id="menuC" role="dialog" aria-labelledby="menuT">
-  <h2 id="menuT" class="mnome">Perfil</h2>
-  <div class="campo"><label for="nomeU">O seu nome</label><input class="inp${S.erroNome?' err':''}" id="nomeU" maxlength="40" value="${esc(S.nomeTx!=null?S.nomeTx:EU.nome)}" placeholder="Ex.: João" autocomplete="name" enterkeyhint="done" ${S.erroNome?'aria-invalid="true" aria-describedby="nomeE"':''}>${S.erroNome?`<div class="errl" id="nomeE">${ic('erro','currentColor',1)}${S.erroNome}</div>`:''}<div class="leg c3">Fica registado no que conta, aprova e exporta neste aparelho.</div></div>
-  <button class="b pri" data-a="nomeOk">Guardar</button></div>`}
+function vMenu(){return vDef()}
 // Definições (10/12): idioma, tema e dados deste aparelho.
 function vDef(){return `<div class="veu m" data-a="menuFechar"></div><div class="menuC" id="menuC" role="dialog" aria-labelledby="menuT">
   <h2 id="menuT" class="mnome">Definições</h2>
+  <div class="campo"><label for="nomeU">O seu nome</label><input class="inp${S.erroNome?' err':''}" id="nomeU" maxlength="40" value="${esc(S.nomeTx!=null?S.nomeTx:EU.nome)}" placeholder="Ex.: João" autocomplete="name" enterkeyhint="done" ${S.erroNome?'aria-invalid="true" aria-describedby="nomeE"':''}>${S.erroNome?`<div class="errl" id="nomeE">${ic('erro','currentColor',1)}${S.erroNome}</div>`:''}<div class="leg c3">Fica registado no que conta, aprova e exporta neste aparelho.</div></div>
+  <div class="campo"><label for="mailU">E-mail da empresa (opcional)</label><input class="inp${S.erroMail?' err':''}" id="mailU" type="email" inputmode="email" maxlength="80" value="${esc(S.mailTx!=null?S.mailTx:EU.email)}" placeholder="nome@empresa.com" autocomplete="email" enterkeyhint="done" ${S.erroMail?'aria-invalid="true" aria-describedby="mailE"':''}>${S.erroMail?`<div class="errl" id="mailE">${ic('erro','currentColor',1)}${S.erroMail}</div>`:''}<div class="leg c3">Só aparece nos ficheiros Excel, para identificar quem contou e aprovou. Não é verificado.</div></div>
+  <button class="b pri" data-a="nomeOk">Guardar</button><hr>
   <div class="leg c2">Idioma</div><div class="seg" role="group" aria-label="Idioma">${[['pt','Português'],['en','English']].map(([k,t])=>`<button data-a="idioma" data-v="${k}" aria-pressed="${S.idioma===k}" lang="${k==='en'?'en':'pt-PT'}">${t}</button>`).join('')}</div>
   <div class="leg c2">Tema</div><div class="seg" role="group" aria-label="Tema">${['claro','escuro'].map(k=>`<button data-a="tema" data-v="${k}" aria-pressed="${S.tema===k}">${k==='claro'?'Claro':'Escuro'}</button>`).join('')}</div>
   <hr><button class="b sub" data-a="apagarTudo">Apagar dados deste aparelho</button><div class="leg c3">StockEdge ${VERSAO} · os dados ficam só neste aparelho.</div></div>`}
@@ -4683,10 +4717,10 @@ function detTxt(l,det){if(!det)return '';const us=unidades(l);return det.split('
 const umbX=l=>l.umbS||(l.umb==='KG'?'KG':'UND');
 function livroAcertos(linhas,quando){const mes=S.mes,G={};for(const l of linhas){const k=l.dep+'|'+l.mov;(G[k]=G[k]||{dep:l.dep,mov:l.mov,cc:l.cc,n:0}).n++}
   const res=[['Depósito','Movimento','Centro de custo','Linhas','Lançado (data e n.º de documento)']].concat(Object.values(G).map(g=>[g.dep,g.mov,g.cc,g.n,'']));
-  const ac=[['StockEdge · acertos de inventário'],['Mês',mes],['Criado em',fmtD(quando)+(EU.nome?' por '+EU.nome:'')],[],
-    ['Grupo','Centro','Depósito','Material','Descrição','Lote','Movimento','Quantidade','UMB','Centro de custo','Stock SAP','Físico','Diferença','Contado por','Aprovado por','Observação']]
-   .concat(linhas.map(l=>[l.dep+' · '+l.mov,l.centro||(S.imp&&S.imp.centro)||'',l.dep,l.mat,l.desc,l.lote,l.mov,n3(Math.abs(l.dif)),umbX(l),l.cc,n3(l.sap),n3(l.final),n3(l.dif),l.por||'',l.aprovPor||'',l.obs||'']));
-  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,folha(res,[12,11,16,8,34]),'Resumo');XLSX.utils.book_append_sheet(wb,folha(ac,[14,8,9,10,40,14,10,12,6,14,12,12,12,16,16,30]),'Acertos_'+mes);return wb}
+  const ac=[['StockEdge · acertos de inventário'],['Mês',mes],['Criado em',fmtD(quando)+(EU.nome?' por '+EU.nome+(EU.email?' ('+EU.email+')':''):'')],[],
+    ['Grupo','Centro','Depósito','Material','Descrição','Lote','Movimento','Quantidade','UMB','Centro de custo','Stock SAP','Físico','Diferença','Contado por','E-mail de quem contou','Aprovado por','E-mail de quem aprovou','Observação']]
+   .concat(linhas.map(l=>[l.dep+' · '+l.mov,l.centro||(S.imp&&S.imp.centro)||'',l.dep,l.mat,l.desc,l.lote,l.mov,n3(Math.abs(l.dif)),umbX(l),l.cc,n3(l.sap),n3(l.final),n3(l.dif),l.por||'',l.mail||'',l.aprovPor||'',l.aprovMail||'',l.obs||'']));
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,folha(res,[12,11,16,8,34]),'Resumo');XLSX.utils.book_append_sheet(wb,folha(ac,[14,8,9,10,40,14,10,12,6,14,12,12,12,16,24,16,24,30]),'Acertos_'+mes);return wb}
 function linhasExp(data){return baseA().filter(l=>l.exp&&l.dataExp===data).sort((x,y)=>x.dep.localeCompare(y.dep)||x.mov-y.mov||x.mat.localeCompare(y.mat))}
 async function exportarAcertos(){const a=baseA().filter(l=>l.aprov&&!l.exp&&l.cc);if(!a.length)return;const agora=Date.now();
   a.forEach(l=>Object.assign(S.L.find(x=>x.id===l.id),{exp:true,dataExp:agora}));const L=linhasExp(agora);
@@ -4697,13 +4731,13 @@ async function exportarAcertos(){const a=baseA().filter(l=>l.aprov&&!l.exp&&l.cc
 function baixarAcertos(){const F=S.ficheiro;if(!F)return;const L=linhasExp(F.data);if(!L.length)return toast('As linhas deste ficheiro já não estão neste aparelho.');salvarXlsx(livroAcertos(L,F.data),F.nome)}
 function baixarContagens(){if(!S.L.length)return toast('Ainda não há linhas para exportar.');const agora=Date.now();
   const B=new Map(baseA().map(l=>[l.id,l]));
-  const cab=['Depósito','Material','Descrição','Lote','UMB','Stock SAP','Contado','Diferença','Diferença %','Estado','1.ª contagem','Detalhe 1.ª','2.ª contagem','Detalhe 2.ª','Observação','Contado por','Contado em','Aprovado por','Movimento','Centro de custo','Exportado em','Linha MB52','Tipo'];
+  const cab=['Depósito','Material','Descrição','Lote','UMB','Stock SAP','Contado','Diferença','Diferença %','Estado','1.ª contagem','Detalhe 1.ª','2.ª contagem','Detalhe 2.ª','Observação','Contado por','E-mail de quem contou','Contado em','Aprovado por','E-mail de quem aprovou','Movimento','Centro de custo','Exportado em','Linha MB52','Tipo'];
   const L=[...S.L].sort((a,b)=>a.dep.localeCompare(b.dep)||a.mat.localeCompare(b.mat)||a.lote.localeCompare(b.lote)||a.nl-b.nl);
-  const rows=L.map(l=>{const b=B.get(l.id);return [l.dep,l.mat,l.desc,l.lote,umbX(l),n3(l.sap),n3(l.final),n3(l.dif),l.final!=null&&l.sap?Math.round(l.dif/l.sap*1000)/10:null,l.exp?'Exportado':l.estado==='Recontar'?'Por recontar':l.estado,n3(l.qtd1),detTxt(l,l.det1),n3(l.qtd2),detTxt(l,l.det2),l.obs||'',l.por||'',l.em?fmtD(l.em):'',l.aprovPor||'',b?b.mov:'',b?b.cc:(PARAM[l.dep]||{}).cc||'',l.dataExp?fmtD(l.dataExp):'',l.nl||'',l.corrige?'Correção':l.naoPrev?'Não previsto':'MB52']});
+  const rows=L.map(l=>{const b=B.get(l.id);return [l.dep,l.mat,l.desc,l.lote,umbX(l),n3(l.sap),n3(l.final),n3(l.dif),l.final!=null&&l.sap?Math.round(l.dif/l.sap*1000)/10:null,l.exp?'Exportado':l.estado==='Recontar'?'Por recontar':l.estado,n3(l.qtd1),detTxt(l,l.det1),n3(l.qtd2),detTxt(l,l.det2),l.obs||'',l.por||'',l.mail||'',l.em?fmtD(l.em):'',l.aprovPor||'',l.aprovMail||'',b?b.mov:'',b?b.cc:(PARAM[l.dep]||{}).cc||'',l.dataExp?fmtD(l.dataExp):'',l.nl||'',l.corrige?'Correção':l.naoPrev?'Não previsto':'MB52']});
   const deps=[...new Set(L.map(l=>l.dep))].map(d=>{const g=L.filter(l=>l.dep===d);return [d,g.length,g.filter(l=>l.estado==='Contado').length,g.filter(l=>l.estado==='Recontar').length,g.filter(l=>l.estado==='Por contar').length]});
   const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,folha([['StockEdge · ficheiro de contagens'],['Mês',S.mes],['MB52',S.imp?S.imp.ficheiro:''],['Criado em',fmtD(agora)+(EU.nome?' por '+EU.nome:'')],[],['Depósito','Linhas','Contadas','Por recontar','Por contar']].concat(deps),[16,30,10,12,10]),'Resumo');
-  XLSX.utils.book_append_sheet(wb,folha([cab].concat(rows),[9,10,40,14,6,12,12,12,11,13,12,28,12,28,30,14,16,14,10,14,16,10,12]),'Contagens');
+  XLSX.utils.book_append_sheet(wb,folha([['StockEdge · ficheiro de contagens'],['Mês',S.mes],['MB52',S.imp?S.imp.ficheiro:''],['Criado em',fmtD(agora)+(EU.nome?' por '+EU.nome+(EU.email?' ('+EU.email+')':''):'')],[],['Depósito','Linhas','Contadas','Por recontar','Por contar']].concat(deps),[16,30,10,12,10]),'Resumo');
+  XLSX.utils.book_append_sheet(wb,folha([cab].concat(rows),[9,10,40,14,6,12,12,12,11,13,12,28,12,28,30,14,24,16,14,24,10,14,16,10,12]),'Contagens');
   salvarXlsx(wb,'Contagens_'+S.mes+'_'+fmtD(agora).slice(0,10).split('/').reverse().join('-')+'_'+fmtD(agora).slice(11).replace(':','')+'.xlsx')}
 function vCC(){const deps=[...new Set(S.L.map(l=>l.dep))].sort();if(!deps.length)return '';const sem=deps.filter(d=>!(PARAM[d]||{}).cc).length;
   return `<section class="cartao pad" aria-labelledby="ccT"><div style="display:flex;flex-direction:column;gap:12px">
@@ -4759,10 +4793,10 @@ function FL(root){
   // Mensagens → fluent-message-bar
   const MI={ok:'success',aviso:'warning',erro:'error',info:'info'};
   root.querySelectorAll('.caixa').forEach(c=>{const t=([...c.classList].find(x=>x.startsWith('f-'))||'f-info').slice(2),f=document.createElement('fluent-message-bar');
-    flCopia(c,f,['class']);f.setAttribute('intent',MI[t]||'info');f.setAttribute('layout','multiline');f.className=flClasses(c,['caixa','f-'+t]);
+    flCopia(c,f,['class']);f.setAttribute('intent',MI[t]||'info');f.className=flClasses(c,['caixa','f-'+t]);
     const ic_=c.querySelector(':scope>svg');if(ic_){ic_.setAttribute('slot','icon');f.append(ic_)}
-    const corpo=c.querySelector(':scope>.corpo');if(corpo){const ac=corpo.querySelector(':scope>.acoes');if(ac){ac.setAttribute('slot','actions');ac.classList.remove('acoes');ac.classList.add('mbac')}
-      const m=document.createElement('div');m.className='mbm';m.append(...[...corpo.childNodes].filter(n=>n!==ac));f.append(m);if(ac)f.append(ac)}
+    const corpo=c.querySelector(':scope>.corpo');if(corpo){const ac=corpo.querySelector(':scope>.acoes');if(ac){ac.classList.remove('acoes');ac.classList.add('mbac')}
+      const m=document.createElement('div');m.className='mbm';m.append(...corpo.childNodes);f.append(m)}
     const x=c.querySelector(':scope>button.bi,:scope>fluent-button');if(x){x.setAttribute('slot','dismiss');f.append(x)}
     c.replaceWith(f)});
   // Barras de progresso → fluent-progress-bar
@@ -4806,7 +4840,7 @@ function render(){const a=document.activeElement,id=a&&a.id,ac=a&&(a.control||a)
   const tabs=[['importar',pronto()?'Importar':'Começar','tabImportar'],['contar','Contar','tabContar'],['acertos','Acertos','tabAcertos']];
   const SEC=['deps','novo','acerto','ficheiro'].includes(S.ecra);
   if(SEC){pinta(document.getElementById('app'),vSec());renderCamadas();if(id){const e=document.getElementById(id);if(e&&e!==document.activeElement){e.focus();try{if(ss!=null)(e.control||e).setSelectionRange(ss,se)}catch(x){}}}return}
-  pinta(document.getElementById('app'),`<header class="topo">${LOGO?`<span class="logo" role="img" aria-label="HEINEKEN">${LOGO}</span><span class="sep" aria-hidden="true"></span>`:''}<span class="nome" aria-label="StockEdge"><b>Stock</b>Edge</span><h1 class="tit">${(tabs.find(t=>t[0]===S.ecra)||tabs[1])[1]}</h1><nav class="tabs" aria-label="Secções">${tabs.map(([k,t,i])=>`<button class="tab" data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''} ${k!=='importar'&&!pronto()?`aria-disabled="true" title="${motivoBloq()}"`:''}>${ic(i)}<span>${t}</span></button>`).join('')}</nav><span class="contaG"><button class="defb" data-a="menu" data-v="def" aria-label="Definições" title="Definições" aria-haspopup="dialog" aria-expanded="${S.menu==='def'}" id="btnDef">${ic('def')}</button><button class="pessoa" data-a="menu" data-v="perfil" aria-label="${esc(EU.nome||'Sem nome')}. Perfil" aria-haspopup="dialog" aria-expanded="${S.menu==='perfil'}" id="btnPessoa"><span class="av" aria-hidden="true">${esc((EU.nome||'?').charAt(0).toUpperCase())}</span><span class="nm">${esc(EU.nome||'O seu nome')}</span><span class="sp">${ic('chevBaixo','var(--Texto2)',1)}</span></button></span></header>
+  pinta(document.getElementById('app'),`<header class="topo">${LOGO?`<span class="logo" role="img" aria-label="HEINEKEN">${LOGO}</span><span class="sep" aria-hidden="true"></span>`:''}<span class="nome" aria-label="StockEdge"><b>Stock</b>Edge</span><nav class="tabs" aria-label="Secções">${tabs.map(([k,t,i])=>`<button class="tab" data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''} ${k!=='importar'&&!pronto()?`aria-disabled="true" title="${motivoBloq()}"`:''}>${ic(i)}<span>${t}</span></button>`).join('')}</nav><span class="contaG"><button class="defb" data-a="menu" data-v="def" aria-label="Definições" title="Definições" aria-haspopup="dialog" aria-expanded="${S.menu==='def'}" id="btnDef">${ic('def')}</button></span></header>
    <main class="e-${S.ecra}${S.ecra==='contar'&&S.sel&&S.painelAberto?' ab':''}">${S.ecra==='importar'?vImportar():S.ecra==='contar'?vContar():vAcertos()}</main><nav class="navb" aria-label="Secções">${tabs.map(([k,t,i])=>`<button data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''} ${k!=='importar'&&!pronto()?`aria-disabled="true" title="${motivoBloq()}"`:''}>${ic(i)}<span>${t}</span></button>`).join('')}</nav>`);
   renderCamadas();
   if(id){const e=document.getElementById(id);if(e&&e!==document.activeElement){e.focus();try{if(ss!=null)(e.control||e).setSelectionRange(ss,se)}catch(x){}}}}
@@ -4827,9 +4861,9 @@ function animar(){_mEst=S.est&&S.est.h||null}
 // ---------- eventos ----------
 const A={
  ir:v=>{if(v!=='importar'&&!pronto()){toast(motivoBloq());if(S.ecra!=='importar'){S.ecra='importar'}return foco(etapa()===1?'#nome1':'#fMB52Btn')}pedeDestino(v,()=>{if(S.sujoDescartar)S.sel=null;if(S.ecra!==v&&S.est&&S.est.ac)S.est=null;S.ecra=v;S.menu=false;S.msg=null;if(v==='acertos'){S.selA.clear()}})},
- menu:v=>{v=v==='def'?'def':'perfil';const ant=S.menu;S.menu=ant===v?false:v;foco(S.menu==='def'?'#menuC [aria-pressed=true]':S.menu?'#nomeU':ant==='def'?'#btnDef':'#btnPessoa')},
- menuFechar:()=>{const ant=S.menu;S.menu=false;S.erroNome='';S.nomeTx=null;foco(ant==='def'?'#btnDef':'#btnPessoa')},
- nomeOk:()=>{const e=document.getElementById('nomeU');if(e&&!e.value.trim()){S.erroNome='Escreva o seu nome. Fica registado no que conta, aprova e exporta.';return foco('#nomeU')}if(e)guardaNome(e.value);S.erroNome='';A.menuFechar();toast('Nome guardado: '+EU.nome+'.')},
+ menu:()=>{S.menu=S.menu?false:'def';S.erroNome='';S.erroMail='';S.nomeTx=null;S.mailTx=null;foco(S.menu?'#nomeU':'#btnDef')},
+ menuFechar:()=>{S.menu=false;S.erroNome='';S.erroMail='';S.nomeTx=null;S.mailTx=null;foco('#btnDef')},
+ nomeOk:()=>{const e=document.getElementById('nomeU');if(e&&!e.value.trim()){S.erroNome='Escreva o seu nome. Fica registado no que conta, aprova e exporta.';return foco('#nomeU')}const m=document.getElementById('mailU'),mv=m?m.value.trim():'';if(!mailOk(mv)){S.erroMail='Escreva um e-mail válido, como nome@empresa.com, ou deixe em branco.';S.mailTx=mv;return foco('#mailU')}if(e)guardaNome(e.value);if(m)guardaMail(mv);S.erroNome='';S.erroMail='';A.menuFechar();toast('Definições guardadas.')},
  nome1Ok:()=>{const e=document.getElementById('nome1'),v=e?e.value.trim():'';if(!v){S.erroNome='Escreva o seu nome para continuar.';return foco('#nome1')}guardaNome(v);S.erroNome='';S.nome1='';toast('Olá, '+EU.nome+'. Agora importe a MB52.');foco('#fMB52Btn')},
  voltarSec:()=>{const e=S.ecra;S.erroNovo='';S.ecra=e==='acerto'||e==='ficheiro'?'acertos':'contar';foco(e==='deps'?'#btnMudarDep':e==='novo'?'#btnNovo':e==='ficheiro'?'#btnVerFicheiro':'#ordA')},
  estAc:()=>{const f=S.est&&S.est.fn;S.est=null;clearTimeout(_tT);f&&f()},estFechar:()=>{S.est=null;clearTimeout(_tT)},
@@ -4866,7 +4900,7 @@ const A={
   if(d==='zero'){S.dlg=null;gravar()}
   if(d==='apagar'){S.dlg=null;try{localStorage.removeItem('se-v3-proto');localStorage.removeItem('se-cc')}catch(x){}for(const k of Object.keys(PARAM))delete PARAM[k];S.L=[];S.imp=null;S.ficheiro=null;S.avImp=null;S.msg=null;S.msgA=null;S.sel=null;S.ecra='importar';toast('Dados apagados deste aparelho.')}
   if(d==='sujo'){S.dlg=null;const x=S.destino;S.destino=null;S.orig=snap();if(x.d!=='linha')S.sel=null;x.fn()}
-  if(d==='aprovar'){S.ocupado=true;renderCamadas();setTimeout(()=>{const ids=baseA().filter(l=>S.selA.has(l.id)&&l.cc&&!l.proprio&&!l.inv&&!l.aprov&&!l.exp).map(l=>l.id);ids.forEach(i=>{const x=S.L.find(y=>y.id===i);Object.assign(x,{aprov:true,aprovPor:EU.nome,ccAprov:(PARAM[x.dep]||{}).cc||''})});
+  if(d==='aprovar'){S.ocupado=true;renderCamadas();setTimeout(()=>{const ids=baseA().filter(l=>S.selA.has(l.id)&&l.cc&&!l.proprio&&!l.inv&&!l.aprov&&!l.exp).map(l=>l.id);ids.forEach(i=>{const x=S.L.find(y=>y.id===i);Object.assign(x,{aprov:true,aprovPor:EU.nome,aprovMail:EU.email,ccAprov:(PARAM[x.dep]||{}).cc||''})});
    S.ultAcao='aprovar';S.ultIds=ids;S.selA.clear();S.ocupado=false;S.dlg=null;guardar();toast('Última ação: '+ids.length+' linhas aprovadas.','Desfazer',desfazerA);render();foco('#vPoraprovar')},400)}
   if(d==='exportar'){S.dlg=null;exportarAcertos()}},
  vista:v=>{S.vistaA=v;S.selA.clear()},
@@ -4889,8 +4923,10 @@ const A={
  comoA:()=>{S.comoA=!S.comoA},
  atualizar:v=>{const b=document.activeElement&&document.activeElement.id||'btnAtualizar';if(semRede()){toast('Sem rede: os dados não foram atualizados. As contagens deste dispositivo continuam guardadas.');return}S.carregando=true;render();setTimeout(()=>{S.carregando=false;S.lido=Date.now();toast('Dados atualizados às '+hh(S.lido)+'.');render();foco('#'+b)},600)},
 };
+const mailOk=v=>!v||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+function guardaMail(v){EU.email=String(v||'').trim().slice(0,80);try{localStorage.setItem('se-email',EU.email)}catch(x){}}
 function guardaNome(v){EU.nome=String(v||'').trim().slice(0,40);try{localStorage.setItem('se-nome',EU.nome)}catch(x){}}
-function desfazerA(){const v=S.ultAcao==='aprovar';S.ultIds.filter(i=>!S.L.find(x=>x.id===i).exp).forEach(i=>Object.assign(S.L.find(x=>x.id===i),{aprov:!v,aprovPor:v?'':EU.nome}));S.ultAcao=null;S.ultIds=[];guardar();toast('Ação desfeita.');render()}
+function desfazerA(){const v=S.ultAcao==='aprovar';S.ultIds.filter(i=>!S.L.find(x=>x.id===i).exp).forEach(i=>Object.assign(S.L.find(x=>x.id===i),{aprov:!v,aprovPor:v?'':EU.nome,aprovMail:v?'':EU.email}));S.ultAcao=null;S.ultIds=[];guardar();toast('Ação desfeita.');render()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.tagName==='INPUT'||t.disabled)return;const f=A[t.dataset.a];if(!f)return;e.preventDefault();if(f(t.dataset.v,t)!=='semRender')render()});
 // O "change" de um campo dispara ao tocar noutro sítio (ex.: num botão). Redesenhar nesse instante trocava o botão por baixo do dedo
 // e o clique perdia-se. Com o ponteiro em baixo, o desenho espera pelo fim do toque (o clique também redesenha).
@@ -4907,6 +4943,7 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.un!=null&&S.sel){const i=+t.dataset.un;if(!valido(S.un[i].txt,S.sel.umb)||document.getElementById('e'+i))renderSoon()}
  if(t.id==='fMB52'&&t.files[0]){lerMB52(t.files[0]);t.value=''}
  if(t.id==='nomeU'&&t.value.trim()){guardaNome(t.value);S.erroNome='';renderSoon()}
+ if(t.id==='mailU'&&mailOk(t.value.trim())){guardaMail(t.value);S.erroMail='';renderSoon()}
  if(t.dataset.cc){PARAM[t.dataset.cc]={cc:t.value.trim()};guardarCC();renderSoon()}});
 let qt;document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='q'){S.q=t.value;clearTimeout(qt);qt=setTimeout(render,250)}
@@ -4915,9 +4952,9 @@ let qt;document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='nm'){S.novoMat=t.value;S.erroNovo='';renderCamadas();foco('#nm')}
  if(t.id==='nl'){S.novoLote=t.value}
  if(t.id==='nome1'){S.nome1=t.value;if(S.erroNome){S.erroNome='';render()}}
- if(t.id==='nomeU'){S.nomeTx=t.value}
+ if(t.id==='nomeU'){S.nomeTx=t.value}if(t.id==='mailU'){S.mailTx=t.value}
  if(t.id==='movA'){S.movTxt=t.value;if(S.erroMov){S.erroMov='';render()}}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&(e.target.id==='nomeU'||e.target.id==='nome1')){e.preventDefault();A[e.target.id==='nome1'?'nome1Ok':'nomeOk']();render();return}if(e.key==='Escape'){if(S.menu)A.menuFechar();else if(S.dlg)A.dlgNao();else if(['deps','novo','acerto','ficheiro'].includes(S.ecra))A.voltarSec();else return;render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&(e.target.id==='nomeU'||e.target.id==='mailU'||e.target.id==='nome1')){e.preventDefault();A[e.target.id==='nome1'?'nome1Ok':'nomeOk']();render();return}if(e.key==='Escape'){if(S.menu)A.menuFechar();else if(S.dlg)A.dlgNao();else if(['deps','novo','acerto','ficheiro'].includes(S.ecra))A.voltarSec();else return;render()}});
 
 // ---------- MB52 real (10/12): mesma lógica testada do SE_ImportarMB52 v2.1.3 ----------
 // Formato da fábrica: lista com 2 níveis (linha do material + linhas de stock por depósito), cabeçalhos PT ou EN.
@@ -4995,9 +5032,9 @@ function lerMB52(file){if(!/\.xlsx$/i.test(file.name)){S.impFalhou='O ficheiro t
    for(const a of Object.values(ant))F.push(...a)}
   if(!re)S.mes=mesAtual();
   importar(F,file.name,'mb52');S.imp.centro=R.centro;S.imp.linhas=L.length;if(re)S.imp.re=true;const rr=re?reconciliar():null;S.impFalhou=null;S.lendo=false;
-  const av=[re?mant+' contagens já feitas foram mantidas.':'',semB?pl(semB,'material não está','materiais não estão')+' no Excel de unidades: contam-se em unidade base até os acrescentar.':''].filter(Boolean).concat(R.avisos);
+  const av=[re?mant+' contagens já feitas foram mantidas.':''].filter(Boolean).concat(R.avisos);
   S.avImp=R.avisos.length?R.avisos:null;
-  S.msg=re||semB?{t:re?'info':'aviso',ti:(re?'MB52 reimportada: ':'MB52 importada: ')+L.length+' linhas',tx:av.slice(0,2).join(' ')}:null;
+  S.msg=re?{t:'info',ti:'MB52 reimportada: '+L.length+' linhas',tx:av.slice(0,2).join(' ')}:null;
   if(!S.msg)toast('MB52 importada: '+pl(L.length,'linha','linhas')+' em '+pl(new Set(L.map(l=>l.dep)).size,'depósito','depósitos')+'. Já pode contar.');guardar();render()}
  catch(err){S.lendo=false;S.impFalhou=err.message||String(err);S.msg=null;render()}};fr.readAsArrayBuffer(file)}
 
@@ -5095,9 +5132,9 @@ function lerUnidades(file){if(!window.XLSX){S.unSinc={data:Date.now(),estado:'Er
 // Linhas sem unidades para o seu depósito (chave material + depósito). Uma por material; por material + depósito se o material
 // só tem linhas para outros depósitos (aí a cópia para o Excel já leva o depósito).
 const semUn=()=>{const v=new Map();for(const l of S.L)if(!l.corrige&&!BASE[chaveBase(l)]){const dep=baseMat(l.mat)?l.dep:'',k=l.mat+(dep?' ('+dep+')':'');if(!v.has(k))v.set(k,{...l,depX:dep,k})}return [...v.values()]};
-function unCaixaSem(){const s=semUn();if(!S.L.length||!s.length)return '';
-  return caixa('aviso',s.length+(s.length===1?' material da MB52 não tem':' materiais da MB52 não têm')+' unidades no Excel para o seu depósito',
-   'Contam-se em unidade base (unidades ou kg) até os acrescentar no Excel e atualizar as unidades: '+s.slice(0,12).map(l=>'<span class="mono">'+esc(l.k)+'</span>').join(', ')+(s.length>12?'…':'.'),
+function unCaixaSem(){const s=semUn();if(!S.L.length||!s.length)return '';const n=s.length;
+  return caixa('aviso',n+(n===1?' material da MB52 não tem':' materiais da MB52 não têm')+' unidades no Excel para o seu depósito',
+   'Contam-se em unidade base (unidades ou kg) até os acrescentar no Excel e atualizar as unidades. <details class="vl"><summary>'+(n===1?'Ver o material':'Ver os '+n+' materiais')+'</summary><div class="vlc">'+s.map(l=>'<span class="mono">'+esc(l.k)+'</span>').join(', ')+'</div></details>',
    '<button class="b" data-a="copiarSemUn">Copiar linhas para o Excel</button>')}
 const lst=a=>'<ul class="lista-av">'+a.slice(0,12).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(a.length>12?'<div>… e mais '+(a.length-12)+'.</div>':'');
 function unCartao(){const u=S.unSinc,n=nMats(BASE);
