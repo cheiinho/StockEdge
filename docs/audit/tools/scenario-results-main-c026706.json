@@ -1,0 +1,315 @@
+{
+ "A_xss": {
+  "xss": 0,
+  "errs": []
+ },
+ "B_input_validation": {
+  "abc": {
+   "trio": "Stock SAP 47un Contado · por guardar —un Sobra · NaN % — un Dentro da tolerância de ±5 %",
+   "err": ""
+  },
+  "1,5": {
+   "trio": "Stock SAP 47un Contado · por guardar 1,5un Falta · 96,8 % 45,5 un Fora da tolerância de ±5 %",
+   "err": ""
+  },
+  "-3": {
+   "trio": "Stock SAP 47un Contado · por guardar −3un Falta · 106,4 % 50 un Fora da tolerância de ±5 %",
+   "err": ""
+  },
+  "1.2345": {
+   "trio": "Stock SAP 47un Contado · por guardar 1,235un Falta · 97,4 % 45,766 un Fora da tolerância de ±5 %",
+   "err": ""
+  },
+  "1e3": {
+   "trio": "Stock SAP 47un Contado · por guardar 1 000un Sobra · 2027,7 % 953 un Fora da tolerância de ±5 %",
+   "err": ""
+  },
+  "0012": {
+   "trio": "Stock SAP 47un Contado · por guardar 12un Falta · 74,5 % 35 un Fora da tolerância de ±5 %",
+   "err": ""
+  }
+ },
+ "C_month_rollover_reimport": {
+  "mes": "2026-11",
+  "counted": 1,
+  "msg": "MB52 reimportada: 16 linhas"
+ },
+ "D_reimport_after_approval": {
+  "before": [
+   {
+    "m": "2059816",
+    "aprov": true,
+    "dif": -2
+   },
+   {
+    "m": "2059817",
+    "aprov": false,
+    "dif": null
+   }
+  ],
+  "after": {
+   "L": [
+    {
+     "m": "2059816",
+     "aprov": false,
+     "dif": -1,
+     "sap": 99
+    },
+    {
+     "m": "2059817",
+     "aprov": false,
+     "dif": null,
+     "sap": 100
+    }
+   ],
+   "recalc": {
+    "n": 1,
+    "aprov": 1,
+    "recontar": 0,
+    "semFator": 0,
+    "quando": 1796988051067
+   },
+   "msg": {
+    "t": "info",
+    "ti": "MB52 reimportada: 2 linhas",
+    "tx": "1 contagens já feitas foram mantidas."
+   }
+  }
+ },
+ "E_storage_failure": {
+  "toastShown": "2059817 guardado às 11:20. Fica por recontar.\nDesfazer",
+  "countedAfterReload": 0
+ },
+ "F_two_tabs_last_write_wins": {
+  "countedAfterBothTabsSaved": [
+   "2059819=7"
+  ],
+  "expected": 2
+ },
+ "G_export_file_contents": {
+  "states": [
+   "2059816:Contado:-3",
+   "2059817:Contado:0.5"
+  ],
+  "file": "Acertos_2026-12_1123.xlsx",
+  "wbInfo": {
+   "Resumo": [
+    [
+     "Depósito",
+     "Movimento",
+     "Centro de custo",
+     "Linhas",
+     "Lançado (data e n.º de documento)"
+    ],
+    [
+     "A01C",
+     913,
+     "0410100",
+     1,
+     ""
+    ],
+    [
+     "A01C",
+     914,
+     "0410100",
+     1,
+     ""
+    ]
+   ],
+   "Resumo_formulas": [],
+   "Acertos_2026-12": [
+    [
+     "StockEdge · acertos de inventário"
+    ],
+    [
+     "Mês",
+     "2026-12"
+    ],
+    [
+     "Criado em",
+     "11/12/2026 11:23 por Ana"
+    ],
+    [],
+    [
+     "Grupo",
+     "Centro",
+     "Depósito",
+     "Material",
+     "Descrição",
+     "Lote",
+     "Movimento",
+     "Quantidade",
+     "UMB",
+     "Centro de custo",
+     "Stock SAP",
+     "Físico",
+     "Diferença",
+     "Contado por",
+     "E-mail de quem contou",
+     "Aprovado por",
+     "E-mail de quem aprovou",
+     "Observação"
+    ],
+    [
+     "A01C · 913",
+     "PT10",
+     "A01C",
+     "2059816",
+     "Fita",
+     "",
+     913,
+     3,
+     "UN",
+     "0410100",
+     100,
+     97,
+     -3,
+     "Ana",
+     "",
+     "Ana",
+     "",
+     "=HYPERLINK(\"http://e.x\",\"x\")"
+    ],
+    [
+     "A01C · 914",
+     "PT10",
+     "A01C",
+     "2059817",
+     "Filme",
+     "L1",
+     914,
+     0.5,
+     "KG",
+     "0410100",
+     1234.5,
+     1235,
+     0.5,
+     "Ana",
+     "",
+     "Ana",
+     "",
+     ""
+    ]
+   ],
+   "Acertos_2026-12_formulas": []
+  }
+ },
+ "H_focus_and_keyboard": {
+  "afterOpen": "BODY",
+  "afterSave": "q",
+  "tabSeq": [
+   "filtro:Todos",
+   "filtro:Por contar",
+   "filtro:Recontar",
+   "filtro:Contado",
+   "input-28",
+   "abrir:1",
+   "abrir:2",
+   "abrir:3",
+   "abrir:4",
+   "abrir:5",
+   "abrir:6",
+   "novo"
+  ],
+  "enterOpens": true,
+  "dirtyDlg": "sujo",
+  "afterEsc": {
+   "dlg": null,
+   "focus": "btnGuardar"
+  }
+ },
+ "I_misc_rules": {
+  "ccStored": {
+   "A01C": {
+    "cc": "abc!!"
+   },
+   "A03C": {
+    "cc": ""
+   },
+   "A04C": {
+    "cc": ""
+   },
+   "A07C": {
+    "cc": ""
+   }
+  },
+  "countedAfterDblClick": 1,
+  "line": {
+   "mat": "2059817",
+   "estado": "Recontar",
+   "sap": 47,
+   "final": 4
+  }
+ },
+ "J_performance": {
+  "lines": 3000,
+  "listItemsRenderedInDOM": 300,
+  "importMs": 184,
+  "storageChars": 1038992,
+  "toCountTabMs": 357,
+  "filterClickRenderMs": 86,
+  "openDetailMs": 106,
+  "type4charsSearchMs": 332,
+  "toAdjustmentsWith300DiffsMs": 380,
+  "longTasksMs": [
+   149,
+   63,
+   73,
+   61,
+   83
+  ]
+ },
+ "K_units_excel": {
+  "data": 1796988110655,
+  "por": "Ana",
+  "estado": "Com erros",
+  "resumo": "1 materiais no Excel: 1 novas, 0 alteradas, 0 apagadas; 3 linhas com erro ficaram de fora.",
+  "erros": [
+   "Linha 3 (2059816): a unidade UNIDADE tem quantidade 1.",
+   "Linha 4 (205981): o material tem de ter 7 dígitos, como na MB52. Para quantidades diferentes por depósito, repita o código e preencha a coluna Depósitos.",
+   "Linha 5 (2059819): UMB tem de ser UN ou KG."
+  ],
+  "avisos": [
+   "O Excel tem 1 materiais e a app tinha 164. Por segurança não apaguei nada: confirme o ficheiro."
+  ],
+  "ficheiro": "un.xlsx"
+ },
+ "L_reflow_320_and_zoom": {
+  "list": {
+   "docW": 320,
+   "vw": 320
+  },
+  "detail": {
+   "docW": 320,
+   "vw": 320
+  }
+ },
+ "M_text_spacing_200pct": {
+  "clippedTextElements": 0
+ },
+ "G2_export_then_next_month_reimport": {
+  "mes": "2026-11",
+  "L": [
+   {
+    "m": "2059816",
+    "exp": true,
+    "estado": "Contado",
+    "final": 97,
+    "sap": 100
+   },
+   {
+    "m": "2059817",
+    "exp": true,
+    "estado": "Contado",
+    "final": 1235,
+    "sap": 1234.5
+   }
+  ]
+ },
+ "N_mbNum_exact_source": {
+  "1,234.567": 1.234567,
+  "0.250": 250,
+  "1.234,567": 1234.567,
+  "12,345,678.9": "NaN (import error)"
+ }
+}

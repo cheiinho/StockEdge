@@ -1,5 +1,7 @@
 # StockEdge: audit reference materials
 
+> The full audit built on this pack is in [`AUDIT.md`](AUDIT.md), with the issue register in [`issue-register.csv`](issue-register.csv).
+
 Compiled 11/12/2026 from the repository `cheiinho/StockEdge`, `main` at commit `c026706`, and from the running application.
 
 **How to read this pack**
@@ -435,7 +437,7 @@ Section 1.5 lists every validation rule. Errors from MB52 parsing are concatenat
 | D-01 | High (control) | **Segregation of duties is not enforced.** The UI says lines counted by you must be approved by someone else and filters on `l.proprio`, but `proprio` is never assigned in any commit. Anyone can approve their own counts. | grep `proprio`: 5 reads, 0 writes |
 | D-02 | High (data) | **Data exists only in one browser's localStorage.** Write errors are swallowed; there is no backup except the user-initiated counts file; "Apagar dados" plus a cleared browser loses the month. | `guardar()`, Ficheiros card |
 | D-03 | Medium | **Uncaught exception** when going back from an adjustment detail: `foco('#ordA')` calls `focus()` on a `fluent-dropdown` and Fluent throws `Cannot read properties of undefined (reading 'focus')`. Focus is lost. | Playwright `pageerror`, desktop and mobile |
-| D-04 | Medium | **Offline sync path is dead** (`semRede=()=>false`), yet the copy promises "Envia-se quando houver rede" (sent when the network returns). | 1.7 |
+| D-04 | Low (debt) | **Offline sync path is dead** (`semRede=()=>false`). Its "Envia-se quando houver rede" copy renders only inside that dead branch, so users never see it (corrected in AUDIT.md; now SE-23). | 1.7 |
 | D-05 | Medium | **The toast covers the sticky "Material que não está na lista" button** on mobile for 5–10 s. `posToast` does not consider `.novoRod`. | capture log: the toast had to be closed before tapping `#btnNovo` |
 | D-06 | Low | **Locked-tab reason unreachable on desktop** (see I-3). | screen 03 desktop vs mobile |
 | D-07 | Low | **Adding an empty second location marks the count as unsaved** and triggers the discard dialog. | screen 22b |
