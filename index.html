@@ -52,9 +52,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tab[aria-current=page]{color:var(--Texto);font-weight:600}
 .tab[aria-current=page]::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--Acento)}
 .topo .mes{font-size:var(--fs-sec);color:var(--Texto2);white-space:nowrap}
-.pessoa{height:36px;border:1px solid var(--Borda);background:transparent;color:var(--Texto);padding:0 12px 0 4px;border-radius:18px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
-.pessoa:hover{background:var(--Hover)}
-.pessoa .av{width:28px;height:28px;border-radius:14px;background:var(--Selecao);color:var(--Acento);display:grid;place-items:center;font-size:var(--fs-leg);font-weight:600}
+
+
+
 /* botões */
 .b{height:var(--ctl);padding:0 16px;border-radius:6px;font-weight:600;cursor:pointer;white-space:nowrap;border:1px solid var(--BordaCampo);background:var(--Sup);color:var(--Texto);display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .b:hover{background:var(--Hover)}.b:active{background:var(--Press)}
@@ -73,7 +73,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* texto */
 h1{font-size:var(--fs-num);line-height:1.15;font-weight:600;margin:0;letter-spacing:-.01em}
 h2{font-size:var(--fs-corpo);line-height:1.25;font-weight:600;margin:0}
-h3{font-size:var(--fs-corpo);font-weight:600;margin:0}
+h3,#qT{font-size:var(--fs-corpo);font-weight:600;margin:0}
 .leg{font-size:var(--fs-sec)}.c2{color:var(--Texto2)}.c3{color:var(--Texto3)}.forte{font-weight:600}
 .rot{font-size:var(--fs-leg);color:var(--Texto3);font-weight:600}
 .num{font-variant-numeric:tabular-nums}
@@ -180,7 +180,7 @@ hr{border:0;border-top:1px solid var(--Divisor);margin:0;width:100%}
 .vazio{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:64px 24px;max-width:480px;margin:0 auto}
 .vazio .selo{background:var(--AcentoF);color:var(--Acento)}
 /* acertos */
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+
 .kpi{padding:24px;display:flex;flex-direction:column;gap:8px}
 .kpi .tp{display:flex;align-items:center;gap:12px}
 .kpi .ico{width:36px;height:36px;border-radius:8px;display:grid;place-items:center}
@@ -208,7 +208,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--Acento);margin:10
 .painel.l{width:520px}
 .painel .pt{display:flex;align-items:center;padding:8px 12px 8px 24px;height:64px;border-bottom:1px solid var(--Divisor)}.painel .pt h2{flex:1}
 .painel .pc{flex:1;overflow:auto;padding:24px;display:flex;flex-direction:column;gap:24px}
-.painel .pp{display:flex;justify-content:flex-end;gap:8px;padding:16px 24px;border-top:1px solid var(--Divisor);background:var(--SupAlt)}
+
 .ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 24px}
 .ficha .rot{margin-bottom:2px}
 .dlg{position:fixed;z-index:31;left:50%;top:50%;transform:translate(-50%,-50%);width:480px;max-width:calc(100% - 32px);background:var(--Sup);border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--SombraC)}
@@ -224,23 +224,23 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--Acento);margin:10
 .depr .tp{display:flex;gap:12px;align-items:center}
 .depr .nmd{flex:1;min-width:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.depr .nmd .forte{min-width:64px}.depr .tp>:last-child{flex:none;white-space:nowrap}
 /* modo de teste */
-.tbtn{position:fixed;right:316px;top:10px;z-index:45;height:36px;border-radius:18px;border:1px dashed rgba(255,255,255,.7);background:transparent;color:#FFFFFF;font-size:var(--fs-sec);padding:0 16px;cursor:pointer}.tbtn:hover{background:rgba(255,255,255,.1)}.tbtn:focus-visible{outline-color:#FFFFFF}
-.tpan{position:fixed;right:200px;top:60px;z-index:45;width:400px;max-width:calc(100% - 32px);max-height:70vh;overflow:auto;background:var(--Sup);border:1px dashed var(--BordaForte);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;font-size:var(--fs-sec);box-shadow:var(--SombraC)}
-.tpan ol{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:8px}
-.tpan table th,.tpan table td{height:32px}
+
+
+
+
 
 /* responsivo */
-@media (max-width:1199px){.hl{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ctx .prog{max-width:none}.lista{width:400px}.detc{padding:24px}.acao{padding:12px 24px}}
-@media (max-width:899px){.topo .mes{display:none}.tbtn{right:150px}.tpan{right:8px}.voltar{display:inline-flex!important}.lista{width:100%;border-right:0}.split.aberto .lista{display:none}.split:not(.aberto) .det{display:none}.ctx{flex-wrap:wrap;gap:12px 24px}.ctx .prog{order:3;flex-basis:100%}}
-@media (max-width:599px){.topo{padding:0 12px;gap:8px}.topo .mes,.topo .nome,.topo .sep,.tabs{margin-left:0}.topo .mes,.topo .sep,.topo .nome{display:none}.topo .logo{padding:0 12px;margin-right:4px}.topo .logo svg{height:14px}.tab{padding:0 8px;flex-direction:column;gap:2px;justify-content:center;font-size:var(--fs-leg);line-height:16px}.tab .ic{width:20px;height:20px}.tab[aria-current=page]::after{left:4px;right:4px}.ctx{padding:12px 16px}.ferr{padding:12px 16px}.detc{padding:16px}.acao{padding:12px 16px}.subt{display:none}.painel,.painel.l{width:100%}.col{padding:24px 16px 64px}.menu{right:8px}.trio .v{font-size:var(--fs-tit)}.trio>div{padding:12px}.kpis{grid-template-columns:minmax(0,1fr)}.stats .v{font-size:var(--fs-tit)}.un .q{width:96px}.tbtn{top:auto;bottom:96px;right:auto;left:8px;background:var(--Sup);color:var(--Texto);border-color:var(--BordaForte)}.tpan{top:auto;bottom:140px;left:8px;right:8px;width:auto}.pessoa .nm{display:none}}
+@media (max-width:1199px){.hl{display:none}.ctx .prog{max-width:none}.lista{width:400px}.detc{padding:24px}.acao{padding:12px 24px}}
+@media (max-width:899px){.topo .mes{display:none}.voltar{display:inline-flex!important}.lista{width:100%;border-right:0}.split.aberto .lista{display:none}.split:not(.aberto) .det{display:none}.ctx{flex-wrap:wrap;gap:12px 24px}.ctx .prog{order:3;flex-basis:100%}}
+@media (max-width:599px){.topo{padding:0 12px;gap:8px}.topo .mes,.topo .nome,.topo .sep,.tabs{margin-left:0}.topo .mes,.topo .sep,.topo .nome{display:none}.topo .logo{padding:0 12px;margin-right:4px}.topo .logo svg{height:14px}.tab{padding:0 8px;flex-direction:column;gap:2px;justify-content:center;font-size:var(--fs-leg);line-height:16px}.tab .ic{width:20px;height:20px}.tab[aria-current=page]::after{left:4px;right:4px}.ctx{padding:12px 16px}.ferr{padding:12px 16px}.detc{padding:16px}.acao{padding:12px 16px}.subt{display:none}.painel,.painel.l{width:100%}.col{padding:24px 16px 64px}.menu{right:8px}.trio .v{font-size:var(--fs-tit)}.trio>div{padding:12px}.stats .v{font-size:var(--fs-tit)}.un .q{width:96px}}
 
 /* revisão 7/12: ecrãs secundários, linha de estado, lista de acertos */
 .topo.sec{gap:12px;padding:0 24px 0 8px}.topo.sec h1{font-size:var(--fs-corpo);font-weight:600;color:var(--Texto);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topo .vt{height:44px;min-width:44px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:var(--Texto);font-weight:600;cursor:pointer}.topo .vt:hover{background:var(--Hover)}
 .colsec{max-width:640px;margin:0 auto;padding:24px 24px 48px;display:flex;flex-direction:column;gap:16px}
 .pesec{flex:none;display:flex;justify-content:flex-end;gap:8px;padding:16px 24px;border-top:1px solid var(--Divisor);background:var(--Sup)}
-.estlin{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 4px 4px 16px;border-radius:6px;background:var(--OkF);color:var(--Texto)}.estlin>span{flex:1}.estlin.vazio{display:none}
-@media (max-width:599px){.estlin{flex-wrap:wrap;padding:8px 4px 4px 12px;gap:4px 8px}.estlin>span{flex:1 1 calc(100% - 64px);font-size:var(--fs-sec)}.estlin>.b.sub{margin-left:20px}}
+
+
 .bi.s{width:36px;height:36px}
 .rotq{display:block;font-weight:600;margin-bottom:8px}
 .lacert{list-style:none;margin:0;padding:0}
@@ -259,9 +259,9 @@ select.inp.sel{height:44px;padding:0 12px;width:auto;min-width:200px}
 .ctx .t{flex-direction:row;align-items:baseline;gap:8px;min-width:0}.ctx .t .rot{font-size:var(--fs-leg)}.ctx h1{font-size:var(--fs-tit)}
 .ctx .fim{margin:0;height:40px;padding:0 16px;font-size:var(--fs-sec)}
 .ctx .prog{grid-column:1/-1;gap:8px}.ctx .prog .linha{gap:12px;font-size:var(--fs-leg)}
-#btnAtualizarC{grid-column:1/-1;justify-self:start;height:32px;padding:0 4px;font-size:var(--fs-leg);order:4}
+
 .detc>.voltar{width:auto;height:36px;padding:0 8px;margin:-6px 0 -6px -8px}
-.ctx[data-esc-estreito] .prog,.ctx[data-esc-estreito] #btnAtualizarC{display:none}
+.ctx[data-esc-estreito] .prog{display:none}
 .detc{gap:16px}.dcab h2{font-size:var(--fs-tit)}.meta{gap:4px 16px;font-size:var(--fs-leg)}
 .trio>div{padding:12px 12px}.trio .rot{font-size:var(--fs-leg)}.trio .v{font-size:var(--fs-corpo)}.trio .v small{font-size:var(--fs-leg)}.trio .leg{font-size:var(--fs-leg);line-height:1.3}.trio{grid-template-columns:1fr 1fr}.trio>.dif{grid-column:1/-1;border-left:0!important;border-top:1px solid var(--Divisor)}.trio .v{font-size:var(--fs-tit);overflow:visible;text-overflow:clip}.ficha{grid-template-columns:1fr 1fr}
 .ctit{padding:12px 16px 0!important}.unc{padding:0 16px}
@@ -270,22 +270,22 @@ select.inp.sel{height:44px;padding:0 12px;width:auto;min-width:200px}
 .acao{flex-wrap:wrap;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.acao .res{flex-basis:100%;font-size:var(--fs-leg)}.acao .b.big{width:100%;height:52px}
 .estado{gap:12px}.estado .selo{width:40px;height:40px}.estado h2{font-size:var(--fs-corpo)!important}
 .stats{margin:0 -16px;padding:12px 16px 0}.stats>div+div{padding-left:12px}
-.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kpi{padding:16px}.kpi .v{font-size:var(--fs-tit)}.kpi .tp .ico{display:none}
-.tbtn{display:none}.tbtn.ativa{display:block;top:auto;bottom:auto;top:64px;right:8px;left:auto;height:30px;font-size:var(--fs-leg);padding:0 12px;background:var(--Sup);color:var(--Texto);border-color:var(--BordaForte)}
-.tpan{top:56px;bottom:0;left:0;right:0;width:auto;max-width:none;max-height:none;border-radius:0;border:0;z-index:46}
+.kpi{padding:16px}.kpi .v{font-size:var(--fs-tit)}.kpi .tp .ico{display:none}
+
+
 .colsec{gap:12px}.pesec .b{flex:1}
 .ferrA{gap:12px}.ferrA .b.pri{width:100%}
 }
-.tfechar{align-self:flex-end}
+
 
 /* ===== Uniformização 8/12: um só tamanho de controlo, navegação e zonas fixas ===== */
 :root{--ctl:44px}
 @media (pointer:fine) and (min-width:1200px){:root{--ctl:44px}}
-.b,.b.big,.b.sub,.b.pri,.vt,.pessoa,.inp,select.inp.sel,.ctx .fim,#btnAtualizarC,.detc>.voltar,.dbar .voltar,.toast .b.sub,.pesec .b,.acao .b.big{height:44px!important;min-height:44px;font-size:var(--fs-corpo)}
+.b,.b.big,.b.sub,.b.pri,.vt,.inp,select.inp.sel,.ctx .fim,.detc>.voltar,.dbar .voltar,.toast .b.sub,.pesec .b,.acao .b.big{height:44px!important;min-height:44px;font-size:var(--fs-corpo)}
 .b,.b.big,.b.pri{padding:0 16px}.b.sub{padding:0 12px}
 .bi,.bi.t48,.bi.s,.un .bi.t48{width:44px!important;height:44px!important}
 .un .q{height:44px!important;font-size:var(--fs-corpo)}
-.pessoa{padding:0 12px 0 8px;border-radius:22px}.pessoa .av{width:32px;height:32px;border-radius:16px}
+
 .seg{padding:4px;min-height:44px;align-items:stretch}
 .seg button{height:36px!important;min-height:36px!important;padding:0 12px;line-height:1.05}
 .lista .seg button{font-size:var(--fs-leg);padding:0 4px}.lista .seg button .n{font-size:var(--fs-sec)}
@@ -293,10 +293,10 @@ select.inp.sel{height:44px;padding:0 12px;width:auto;min-width:200px}
 input[type=checkbox]{width:22px;height:22px}
 .chkt{min-height:44px}
 /* teste: só aparece com uma tarefa ativa */
-.tbtn{display:none}.tbtn.ativa{display:inline-flex;align-items:center;height:44px}
+
 /* contexto do depósito: ações à direita, mesmo tamanho */
 .ctx .acsx{display:flex;gap:8px;margin-left:auto;flex:none}
-#btnAtualizarC .ic{width:18px;height:18px}
+
 /* barra do detalhe: só no ecrã estreito */
 .dbar{display:none}
 /* ecrãs secundários: rodapé alinhado com a coluna de conteúdo */
@@ -317,7 +317,7 @@ input[type=checkbox]{width:22px;height:22px}
  .acs{flex-direction:column;align-items:stretch}.acs .b{width:100%}
  .ctx{display:grid;grid-template-columns:minmax(0,1fr) auto}
  .ctx .acsx{grid-column:2}
- #btnAtualizarC{width:44px;padding:0!important;order:0;grid-column:auto;justify-self:auto}#btnAtualizarC .tx{display:none}
+ 
  .ferr .leg{white-space:nowrap}
  .acA{flex-wrap:wrap}.acA .res{flex-basis:100%}.acA .b{flex:1}
  .ferrA .ordA{margin-left:0;width:100%}.ferrA .ordA select{flex:1}
@@ -345,7 +345,7 @@ input[type=checkbox]{width:22px;height:22px}
  .ctx h1{font-size:var(--fs-corpo);line-height:24px}
  .ctx .t .cnt{display:block;font-size:var(--fs-sec);line-height:20px;color:var(--Texto2);white-space:nowrap}
  .ctx .prog{display:none}
- #btnMudarDep .lg{display:none}#btnMudarDep .ct{display:inline}
+ #btnMudarDep .ct{display:inline}
  .ferr{padding:8px 16px;gap:8px}
  .novoRod{display:none}
 }
@@ -370,26 +370,26 @@ input[type=checkbox]{width:22px;height:22px}
  .ferrA2{gap:8px;padding-left:1px}
  .ferrA2 .chkt{display:grid;grid-template-columns:44px auto;column-gap:8px;align-items:center}
  .ferrA2 .chkt input{justify-self:center;margin:0}
- .estlin{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;column-gap:8px;row-gap:0;align-items:start;padding:0 0 0 1px}
- .estlin>.ic{margin-top:12px;justify-self:center}
- .estlin>span{padding:12px 0;font-size:var(--fs-sec)}
- .estlin>.b.sub{grid-column:2;justify-self:start;margin:0 0 4px -12px}
- .estlin>.bi{grid-column:3;grid-row:1}
+ 
+ 
+ 
+ 
+ 
 }
 /* tablet e PC: "Selecionar todas" na mesma coluna de 48 px das caixas das linhas */
 @media (min-width:600px){.ferrA2{padding-left:1px}.ferrA2 .chkt{display:grid;grid-template-columns:48px auto;column-gap:12px;align-items:center}.ferrA2 .chkt input{justify-self:center;margin:0}}
 
 /* ===== Telemóvel (9/12): padrão das apps do dia a dia. Barra de topo simples + navegação em baixo com ícone e nome ===== */
-.tit,.navb{display:none}
+.navb{display:none}
 @media (min-width:720px) and (max-width:899px){.topo .mes{display:none}.topo .nome{display:none}}
 @media (max-width:719px){
  .topo{gap:12px;padding-right:12px}
  .topo .tabs{display:none}
  .topo .nome{display:none}
- .topo .tit{display:block;flex:1;min-width:0;font-size:var(--fs-corpo);font-weight:600;line-height:24px;color:var(--Texto);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .topo:not(:has(.logo)) .tit{padding-left:0}
+ 
+ 
  .topo .logo{margin-right:0}
- .pessoa{width:44px;padding:0;justify-content:center;border-radius:22px;gap:0}.pessoa .nm{display:none}.pessoa .sp{display:none}
+ 
  .navb{display:flex;flex:none;background:var(--Sup);border-top:1px solid var(--Borda);padding-bottom:env(safe-area-inset-bottom)}
  .navb button{flex:1;min-width:0;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;color:var(--Texto2);font-size:var(--fs-leg);line-height:16px;font-weight:400;cursor:pointer;position:relative;border-radius:0}
  .navb button .ic{width:24px;height:24px}
@@ -397,7 +397,7 @@ input[type=checkbox]{width:22px;height:22px}
  .navb button[aria-current=page]::before{content:"";position:absolute;top:0;left:24%;right:24%;height:3px;border-radius:0 0 3px 3px;background:var(--Acento)}
  body.contar .navb{display:none}
  .toast{bottom:calc(72px + env(safe-area-inset-bottom))}
- .tbtn{bottom:calc(120px + env(safe-area-inset-bottom))}
+ 
 }
 
 /* ===== Auditoria total 9/12 (P1 e P2) ===== */
@@ -425,7 +425,7 @@ textarea.inp{height:auto;min-height:72px;field-sizing:content;max-height:200px}
 .intro{max-width:65ch}
 .como{max-width:65ch;padding:12px 16px;border-left:3px solid var(--Divisor)}
 @media (max-width:599px){
- #btnAtualizarC{width:auto;padding:0 8px!important;gap:4px}#btnAtualizarC .tx{display:inline}#btnAtualizarC .lg{display:none}
+ 
  #btnMudarDep{padding:0 12px!important}.ctx .acsx{gap:8px}
  .pagA .cab h1{font-size:var(--fs-tit)}
  .ctitA h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -454,16 +454,16 @@ select.inp{-webkit-appearance:none;appearance:none;padding:0 40px 0 12px!importa
 /* Alinhamento: texto da lista na mesma margem da pesquisa (24 no tablet/PC, 16 no telemóvel). */
 .itens{padding:8px}.it{padding:8px 15px}
 @media (max-width:599px){.itens{padding:8px 4px}.it{padding:8px 11px}}
-.colsec h2.grp{margin-top:16px}
+
 @media (max-width:599px){.ordg select.inp{width:160px!important;min-width:0!important;flex:none}}
 /* Cabeçalho 9/12: uma só marca (logótipo + StockEdge), separadores a 32 px da marca, sem mês (já está no título de cada ecrã),
    conta sem contorno com a mesma seta das listas. */
 @media (min-width:720px){.topo .logo{margin-right:-8px}.tabs{margin-left:-8px}}
-.pessoa{border:0!important;padding:0 8px 0 4px!important;gap:8px;border-radius:8px!important}
-.pessoa:hover{background:var(--Hover)}
-.pessoa .sp{display:inline-flex;align-items:center}.pessoa .sp .ic{width:16px;height:16px}
-@media (max-width:719px){.pessoa{padding:0!important;border-radius:22px!important}.pessoa .sp{display:none}}
-.pessoa .av{flex:none}
+
+
+
+
+
 /* Aviso temporário (9/12): largura útil, texto à esquerda, ✕ com contraste. */
 .toast{width:max-content;min-width:min(320px,calc(100% - 32px));max-width:min(560px,calc(100% - 32px));padding:4px 4px 4px 16px;min-height:48px}
 .toast>span{flex:1;min-width:0;line-height:1.4;padding:8px 0}
@@ -474,7 +474,7 @@ body.contar .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 /* Revisão 9/12 tarde: margem interior única. PC/tablet: cartões e avisos a 24 px; telemóvel: tudo a 16 px. */
 .caixa{padding:16px 24px}
 @media (max-width:599px){.cartao.pad{padding:16px;gap:16px}.caixa{padding:16px}.disc{padding:12px 16px}
- .campo select.inp,#selMes{width:100%!important}
+ .campo select.inp{width:100%!important}
  .disc h2{justify-self:start;text-align:left}}
 .campo.cmp{width:100%;max-width:400px}.campo.cmp .inp{width:100%}
 @media (max-width:599px){.trio>div{padding:12px 16px}.campo.cmp{max-width:none}}
@@ -506,7 +506,7 @@ details summary{font-weight:600}
 /* Menu da conta (9/12): cartão por baixo do botão da conta, fecha ao tocar fora ou com Esc. Igual ao Power Apps (conMenu*). */
 .veu.m{background:transparent;z-index:24;top:56px}
 .menuC{position:fixed;z-index:46;top:60px;right:24px;width:320px;max-width:calc(100vw - 16px);box-sizing:border-box;background:var(--Sup);border:1px solid var(--Divisor);border-radius:8px;box-shadow:var(--SombraC);padding:16px;display:flex;flex-direction:column;gap:8px}
-.menuC .mconta{display:flex;flex-direction:column;gap:2px}
+
 .menuC .mnome{font-weight:600;font-size:var(--fs-corpo)}
 .menuC hr{border:0;border-top:1px solid var(--Divisor);margin:4px 0;width:100%}
 .menuC .seg{width:100%}
@@ -514,10 +514,10 @@ details summary{font-weight:600}
 .contaG{display:flex;align-items:center;gap:4px;flex:none}
 .defb{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;border-radius:8px;color:var(--Texto2);cursor:pointer;flex:none;padding:0}
 .defb:hover{background:var(--Hover);color:var(--Texto)}.defb .ic{width:22px;height:22px}
-.defb[aria-expanded=true],.pessoa[aria-expanded=true]{background:var(--Selecao)}
+.defb[data-aberto]{background:var(--Selecao)}
 .menuC h2.mnome{margin:0}
 .menuC>.b.pri{align-self:flex-end}
-.menuC .mteste{align-self:flex-start;padding:0 8px;margin-left:-8px}
+
 @media (max-width:719px){.menuC{right:8px}}
 </style>
 <style id="marca-nome">
@@ -538,7 +538,7 @@ details summary{font-weight:600}
 .avl:has(+ .split){border-bottom:1px solid var(--Divisor)}
 @media (max-width:719px){.avl{padding:12px 16px 0}.avl:has(+ .split){border-bottom:0}
  /* o aviso "Sem rede" já diz que não há rede: o botão fica só com a hora */
- #btnAtualizarC .semr{display:none}}
+ }
 </style>
 <style id="lista-limpa">
 /* 9/12 14:50: sem divisor no "Ordenar por" (ficava solto quando passava a outra linha); "Procurar" só para leitores de ecrã
@@ -552,20 +552,20 @@ details summary{font-weight:600}
 <style id="ctx-atualizar-discreto">
 /* 9/12 noite, pedido do João: Atualizar é secundário. Sem caixa, cor de texto secundário, mesma altura (44).
    Telemóvel: só o ícone ↻ (44×44); a hora fica no nome acessível e no aviso depois de atualizar. */
-#btnAtualizarC.gh{background:transparent;border-color:transparent;color:var(--Texto2);font-weight:400;padding:0 8px!important;gap:6px}
-#btnAtualizarC.gh:hover{background:var(--Hover);color:var(--Texto)}
-#btnAtualizarC.gh:disabled{background:transparent}
+
+
+
 .ctx .acsx{align-items:center;gap:8px}
 @media (max-width:599px){
- #btnAtualizarC.gh{width:44px;padding:0!important;justify-content:center}
- #btnAtualizarC.gh .tx{display:none}
- #btnAtualizarC.gh .ic{width:20px;height:20px}
+ 
+ 
+ 
  .ctx .acsx{gap:4px}
  .ctx .t{min-width:0}
  .ctx h1,.ctx .t .cnt{overflow:hidden;text-overflow:ellipsis}
 }
 </style>
-<style id="fluent2">
+<style id="fluent2-app">
 /* ===== Fluent 2 (10/12) =====
    Design system da app: Fluent 2 (Microsoft), o mesmo da Power App (controlos modernos).
    Tokens: neutros e estados do Fluent 2 (light/dark), marca = rampa de verde HEINEKEN (brand80 = #005127).
@@ -668,11 +668,11 @@ tbody tr:hover td{background:var(--Hover)}
 .toast .b.sub,:root.escuro .toast .b.sub{color:var(--Acento)}
 .toast .bi{color:var(--Texto2)}
 /* topo e conta (Avatar) */
-.pessoa{border-radius:var(--rM)!important}
-.pessoa .av{border-radius:var(--rC);background:var(--b160);color:var(--b80)}
-:root.escuro .pessoa .av{background:var(--b40);color:var(--b150)}
+
+
+
 .defb{border-radius:var(--rM)}
-.defb[aria-expanded=true],.pessoa[aria-expanded=true]{background:var(--Press)}
+.defb[data-aberto]{background:var(--Press)}
 .passos li::before{background:var(--b160);color:var(--b80);border-radius:var(--rC)}
 :root.escuro .passos li::before{background:var(--b40);color:var(--b150)}
 .vazio .selo{background:var(--NeutroF);color:var(--Texto3)}
@@ -750,6 +750,7 @@ fluent-badge svg{width:16px;height:16px}
 .un fluent-text-input.q::part(root){height:52px;min-height:52px;box-sizing:border-box}
 .un fluent-text-input.q input{height:100%;text-align:right;font-size:var(--fs-tit);font-weight:600;font-variant-numeric:tabular-nums}
 .un fluent-text-input.q input::placeholder{color:var(--Texto3);font-weight:400}
+@media (pointer:coarse),(max-width:719px){.seg fluent-toggle-button,fluent-toggle-button.ftb{height:44px!important;min-height:44px!important}.vl summary,details>summary{min-height:44px}}
 fluent-message-bar{width:100%}
 fluent-message-bar .mbm{display:flex;flex-direction:column;gap:2px;padding:0;min-width:0}
 fluent-message-bar .mbm .forte{line-height:20px}
@@ -771,18 +772,18 @@ nav.tabsNav{flex:1;height:100%;display:flex;align-items:stretch;margin-left:4px;
 fluent-tablist.tabs{height:100%;align-items:center;margin-left:0;gap:0}
 fluent-tab svg{width:20px;height:20px}
 fluent-dialog.fdlg #dX{color:var(--Texto2)}
-.topo fluent-button.pessoa{min-height:40px;padding:0 8px 0 4px;gap:8px}
-.topo fluent-button.pessoa{display:inline-flex;align-items:center;height:40px;border:0}
-.topo fluent-button.pessoa::part(content){display:inline-flex;align-items:center;gap:8px}
-.topo fluent-button.pessoa .nm{line-height:20px}
+
+
+
+
 .pesq fluent-text-input .ic{position:static;transform:none;width:20px;height:20px;margin-right:4px}
 fluent-badge svg[slot=start]{margin-right:4px}
 .seg fluent-toggle-button::part(content){display:flex;flex-direction:column;align-items:center;line-height:1.15}
 .ferrA .seg fluent-toggle-button::part(content){flex-direction:row;gap:8px}
 fluent-textarea.fin{display:block;width:100%;--inline-size:100%;inline-size:100%}
 fluent-textarea.fin::part(control){min-height:64px}
-@media (max-width:719px){.topo fluent-button.pessoa{padding:0;min-width:44px}nav.tabsNav{display:none}}
-@media (max-width:599px){.acao fluent-button[size=large]{width:100%}.pesec .fb{flex:1}.acs .fb{width:100%}.acA .fb{flex:1}.estlin>.fb{margin-left:20px}fluent-text-input.fin[data-un]{width:96px}}
+@media (max-width:719px){nav.tabsNav{display:none}}
+@media (max-width:599px){.acao fluent-button[size=large]{width:100%}.pesec .fb{flex:1}.acs .fb{width:100%}.acA .fb{flex:1}fluent-text-input.fin[data-un]{width:96px}}
 </style>
 <script>/*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
 var XLSX={};function make_xlsx_lib(e){e.version="0.18.5";var r=1200,t=1252;var a=[874,932,936,949,950,1250,1251,1252,1253,1254,1255,1256,1257,1258,1e4];var n={0:1252,1:65001,2:65001,77:1e4,128:932,129:949,130:1361,134:936,136:950,161:1253,162:1254,163:1258,177:1255,178:1256,186:1257,204:1251,222:874,238:1250,255:1252,69:6969};var i=function(e){if(a.indexOf(e)==-1)return;t=n[0]=e};function s(){i(1252)}var l=function(e){r=e;i(e)};function o(){l(1200);s()}function c(e){var r=[];for(var t=0,a=e.length;t<a;++t)r[t]=e.charCodeAt(t);return r}function f(e){var r=[];for(var t=0;t<e.length>>1;++t)r[t]=String.fromCharCode(e.charCodeAt(2*t)+(e.charCodeAt(2*t+1)<<8));return r.join("")}function u(e){var r=[];for(var t=0;t<e.length>>1;++t)r[t]=String.fromCharCode(e.charCodeAt(2*t+1)+(e.charCodeAt(2*t)<<8));return r.join("")}var h=function(e){var r=e.charCodeAt(0),t=e.charCodeAt(1);if(r==255&&t==254)return f(e.slice(2));if(r==254&&t==255)return u(e.slice(2));if(r==65279)return e.slice(1);return e};var p=function xc(e){return String.fromCharCode(e)};var d=function Sc(e){return String.fromCharCode(e)};var m=null;var v=true;var g="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";function b(e){var r="";var t=0,a=0,n=0,i=0,s=0,l=0,o=0;for(var c=0;c<e.length;){t=e.charCodeAt(c++);i=t>>2;a=e.charCodeAt(c++);s=(t&3)<<4|a>>4;n=e.charCodeAt(c++);l=(a&15)<<2|n>>6;o=n&63;if(isNaN(a)){l=o=64}else if(isNaN(n)){o=64}r+=g.charAt(i)+g.charAt(s)+g.charAt(l)+g.charAt(o)}return r}function w(e){var r="";var t=0,a=0,n=0,i=0,s=0,l=0,o=0;e=e.replace(/[^\w\+\/\=]/g,"");for(var c=0;c<e.length;){i=g.indexOf(e.charAt(c++));s=g.indexOf(e.charAt(c++));t=i<<2|s>>4;r+=String.fromCharCode(t);l=g.indexOf(e.charAt(c++));a=(s&15)<<4|l>>2;if(l!==64){r+=String.fromCharCode(a)}o=g.indexOf(e.charAt(c++));n=(l&3)<<6|o;if(o!==64){r+=String.fromCharCode(n)}}return r}var y=function(){return typeof Buffer!=="undefined"&&typeof undefined!=="undefined"&&typeof{}!=="undefined"&&!!{}.node}();var k=function(){if(typeof Buffer!=="undefined"){var e=!Buffer.from;if(!e)try{Buffer.from("foo","utf8")}catch(r){e=true}return e?function(e,r){return r?new Buffer(e,r):new Buffer(e)}:Buffer.from.bind(Buffer)}return function(){}}();function x(e){if(y)return Buffer.alloc?Buffer.alloc(e):new Buffer(e);return typeof Uint8Array!="undefined"?new Uint8Array(e):new Array(e)}function S(e){if(y)return Buffer.allocUnsafe?Buffer.allocUnsafe(e):new Buffer(e);return typeof Uint8Array!="undefined"?new Uint8Array(e):new Array(e)}var C=function Cc(e){if(y)return k(e,"binary");return e.split("").map(function(e){return e.charCodeAt(0)&255})};function _(e){if(typeof ArrayBuffer==="undefined")return C(e);var r=new ArrayBuffer(e.length),t=new Uint8Array(r);for(var a=0;a!=e.length;++a)t[a]=e.charCodeAt(a)&255;return r}function A(e){if(Array.isArray(e))return e.map(function(e){return String.fromCharCode(e)}).join("");var r=[];for(var t=0;t<e.length;++t)r[t]=String.fromCharCode(e[t]);return r.join("")}function T(e){if(typeof Uint8Array==="undefined")throw new Error("Unsupported");return new Uint8Array(e)}function E(e){if(typeof ArrayBuffer=="undefined")throw new Error("Unsupported");if(e instanceof ArrayBuffer)return E(new Uint8Array(e));var r=new Array(e.length);for(var t=0;t<e.length;++t)r[t]=e[t];return r}var F=y?function(e){return Buffer.concat(e.map(function(e){return Buffer.isBuffer(e)?e:k(e)}))}:function(e){if(typeof Uint8Array!=="undefined"){var r=0,t=0;for(r=0;r<e.length;++r)t+=e[r].length;var a=new Uint8Array(t);var n=0;for(r=0,t=0;r<e.length;t+=n,++r){n=e[r].length;if(e[r]instanceof Uint8Array)a.set(e[r],t);else if(typeof e[r]=="string"){throw"wtf"}else a.set(new Uint8Array(e[r]),t)}return a}return[].concat.apply([],e.map(function(e){return Array.isArray(e)?e:[].slice.call(e)}))};function D(e){var r=[],t=0,a=e.length+250;var n=x(e.length+255);for(var i=0;i<e.length;++i){var s=e.charCodeAt(i);if(s<128)n[t++]=s;else if(s<2048){n[t++]=192|s>>6&31;n[t++]=128|s&63}else if(s>=55296&&s<57344){s=(s&1023)+64;var l=e.charCodeAt(++i)&1023;n[t++]=240|s>>8&7;n[t++]=128|s>>2&63;n[t++]=128|l>>6&15|(s&3)<<4;n[t++]=128|l&63}else{n[t++]=224|s>>12&15;n[t++]=128|s>>6&63;n[t++]=128|s&63}if(t>a){r.push(n.slice(0,t));t=0;n=x(65535);a=65530}}r.push(n.slice(0,t));return F(r)}var O=/\u0000/g,M=/[\u0001-\u0006]/g;function N(e){var r="",t=e.length-1;while(t>=0)r+=e.charAt(t--);return r}function P(e,r){var t=""+e;return t.length>=r?t:br("0",r-t.length)+t}function I(e,r){var t=""+e;return t.length>=r?t:br(" ",r-t.length)+t}function R(e,r){var t=""+e;return t.length>=r?t:t+br(" ",r-t.length)}function L(e,r){var t=""+Math.round(e);return t.length>=r?t:br("0",r-t.length)+t}function B(e,r){var t=""+e;return t.length>=r?t:br("0",r-t.length)+t}var z=Math.pow(2,32);function U(e,r){if(e>z||e<-z)return L(e,r);var t=Math.round(e);return B(t,r)}function W(e,r){r=r||0;return e.length>=7+r&&(e.charCodeAt(r)|32)===103&&(e.charCodeAt(r+1)|32)===101&&(e.charCodeAt(r+2)|32)===110&&(e.charCodeAt(r+3)|32)===101&&(e.charCodeAt(r+4)|32)===114&&(e.charCodeAt(r+5)|32)===97&&(e.charCodeAt(r+6)|32)===108}var j=[["Sun","Sunday"],["Mon","Monday"],["Tue","Tuesday"],["Wed","Wednesday"],["Thu","Thursday"],["Fri","Friday"],["Sat","Saturday"]];var H=[["J","Jan","January"],["F","Feb","February"],["M","Mar","March"],["A","Apr","April"],["M","May","May"],["J","Jun","June"],["J","Jul","July"],["A","Aug","August"],["S","Sep","September"],["O","Oct","October"],["N","Nov","November"],["D","Dec","December"]];function V(e){if(!e)e={};e[0]="General";e[1]="0";e[2]="0.00";e[3]="#,##0";e[4]="#,##0.00";e[9]="0%";e[10]="0.00%";e[11]="0.00E+00";e[12]="# ?/?";e[13]="# ??/??";e[14]="m/d/yy";e[15]="d-mmm-yy";e[16]="d-mmm";e[17]="mmm-yy";e[18]="h:mm AM/PM";e[19]="h:mm:ss AM/PM";e[20]="h:mm";e[21]="h:mm:ss";e[22]="m/d/yy h:mm";e[37]="#,##0 ;(#,##0)";e[38]="#,##0 ;[Red](#,##0)";e[39]="#,##0.00;(#,##0.00)";e[40]="#,##0.00;[Red](#,##0.00)";e[45]="mm:ss";e[46]="[h]:mm:ss";e[47]="mmss.0";e[48]="##0.0E+0";e[49]="@";e[56]='"上午/下午 "hh"時"mm"分"ss"秒 "';return e}var X={0:"General",1:"0",2:"0.00",3:"#,##0",4:"#,##0.00",9:"0%",10:"0.00%",11:"0.00E+00",12:"# ?/?",13:"# ??/??",14:"m/d/yy",15:"d-mmm-yy",16:"d-mmm",17:"mmm-yy",18:"h:mm AM/PM",19:"h:mm:ss AM/PM",20:"h:mm",21:"h:mm:ss",22:"m/d/yy h:mm",37:"#,##0 ;(#,##0)",38:"#,##0 ;[Red](#,##0)",39:"#,##0.00;(#,##0.00)",40:"#,##0.00;[Red](#,##0.00)",45:"mm:ss",46:"[h]:mm:ss",47:"mmss.0",48:"##0.0E+0",49:"@",56:'"上午/下午 "hh"時"mm"分"ss"秒 "'};var G={5:37,6:38,7:39,8:40,23:0,24:0,25:0,26:0,27:14,28:14,29:14,30:14,31:14,50:14,51:14,52:14,53:14,54:14,55:14,56:14,57:14,58:14,59:1,60:2,61:3,62:4,67:9,68:10,69:12,70:13,71:14,72:14,73:15,74:16,75:17,76:20,77:21,78:22,79:45,80:46,81:47,82:0};var Y={5:'"$"#,##0_);\\("$"#,##0\\)',63:'"$"#,##0_);\\("$"#,##0\\)',6:'"$"#,##0_);[Red]\\("$"#,##0\\)',64:'"$"#,##0_);[Red]\\("$"#,##0\\)',7:'"$"#,##0.00_);\\("$"#,##0.00\\)',65:'"$"#,##0.00_);\\("$"#,##0.00\\)',8:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',66:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',41:'_(* #,##0_);_(* \\(#,##0\\);_(* "-"_);_(@_)',42:'_("$"* #,##0_);_("$"* \\(#,##0\\);_("$"* "-"_);_(@_)',43:'_(* #,##0.00_);_(* \\(#,##0.00\\);_(* "-"??_);_(@_)',44:'_("$"* #,##0.00_);_("$"* \\(#,##0.00\\);_("$"* "-"??_);_(@_)'};function J(e,r,t){var a=e<0?-1:1;var n=e*a;var i=0,s=1,l=0;var o=1,c=0,f=0;var u=Math.floor(n);while(c<r){u=Math.floor(n);l=u*s+i;f=u*c+o;if(n-u<5e-8)break;n=1/(n-u);i=s;s=l;o=c;c=f}if(f>r){if(c>r){f=o;l=i}else{f=c;l=s}}if(!t)return[0,a*l,f];var h=Math.floor(a*l/f);return[h,a*l-h*f,f]}function K(e,r,t){if(e>2958465||e<0)return null;var a=e|0,n=Math.floor(86400*(e-a)),i=0;var s=[];var l={D:a,T:n,u:86400*(e-a)-n,y:0,m:0,d:0,H:0,M:0,S:0,q:0};if(Math.abs(l.u)<1e-6)l.u=0;if(r&&r.date1904)a+=1462;if(l.u>.9999){l.u=0;if(++n==86400){l.T=n=0;++a;++l.D}}if(a===60){s=t?[1317,10,29]:[1900,2,29];i=3}else if(a===0){s=t?[1317,8,29]:[1900,1,0];i=6}else{if(a>60)--a;var o=new Date(1900,0,1);o.setDate(o.getDate()+a-1);s=[o.getFullYear(),o.getMonth()+1,o.getDate()];i=o.getDay();if(a<60)i=(i+6)%7;if(t)i=le(o,s)}l.y=s[0];l.m=s[1];l.d=s[2];l.S=n%60;n=Math.floor(n/60);l.M=n%60;n=Math.floor(n/60);l.H=n;l.q=i;return l}var q=new Date(1899,11,31,0,0,0);var Z=q.getTime();var Q=new Date(1900,2,1,0,0,0);function ee(e,r){var t=e.getTime();if(r)t-=1461*24*60*60*1e3;else if(e>=Q)t+=24*60*60*1e3;return(t-(Z+(e.getTimezoneOffset()-q.getTimezoneOffset())*6e4))/(24*60*60*1e3)}function re(e){return e.indexOf(".")==-1?e:e.replace(/(?:\.0*|(\.\d*[1-9])0+)$/,"$1")}function te(e){if(e.indexOf("E")==-1)return e;return e.replace(/(?:\.0*|(\.\d*[1-9])0+)[Ee]/,"$1E").replace(/(E[+-])(\d)$/,"$10$2")}function ae(e){var r=e<0?12:11;var t=re(e.toFixed(12));if(t.length<=r)return t;t=e.toPrecision(10);if(t.length<=r)return t;return e.toExponential(5)}function ne(e){var r=re(e.toFixed(11));return r.length>(e<0?12:11)||r==="0"||r==="-0"?e.toPrecision(6):r}function ie(e){var r=Math.floor(Math.log(Math.abs(e))*Math.LOG10E),t;if(r>=-4&&r<=-1)t=e.toPrecision(10+r);else if(Math.abs(r)<=9)t=ae(e);else if(r===10)t=e.toFixed(10).substr(0,12);else t=ne(e);return re(te(t.toUpperCase()))}function se(e,r){switch(typeof e){case"string":return e;case"boolean":return e?"TRUE":"FALSE";case"number":return(e|0)===e?e.toString(10):ie(e);case"undefined":return"";case"object":if(e==null)return"";if(e instanceof Date)return Be(14,ee(e,r&&r.date1904),r);}throw new Error("unsupported value in General format: "+e)}function le(e,r){r[0]-=581;var t=e.getDay();if(e<60)t=(t+6)%7;return t}function oe(e,r,t,a){var n="",i=0,s=0,l=t.y,o,c=0;switch(e){case 98:l=t.y+543;case 121:switch(r.length){case 1:;case 2:o=l%100;c=2;break;default:o=l%1e4;c=4;break;}break;case 109:switch(r.length){case 1:;case 2:o=t.m;c=r.length;break;case 3:return H[t.m-1][1];case 5:return H[t.m-1][0];default:return H[t.m-1][2];}break;case 100:switch(r.length){case 1:;case 2:o=t.d;c=r.length;break;case 3:return j[t.q][0];default:return j[t.q][1];}break;case 104:switch(r.length){case 1:;case 2:o=1+(t.H+11)%12;c=r.length;break;default:throw"bad hour format: "+r;}break;case 72:switch(r.length){case 1:;case 2:o=t.H;c=r.length;break;default:throw"bad hour format: "+r;}break;case 77:switch(r.length){case 1:;case 2:o=t.M;c=r.length;break;default:throw"bad minute format: "+r;}break;case 115:if(r!="s"&&r!="ss"&&r!=".0"&&r!=".00"&&r!=".000")throw"bad second format: "+r;if(t.u===0&&(r=="s"||r=="ss"))return P(t.S,r.length);if(a>=2)s=a===3?1e3:100;else s=a===1?10:1;i=Math.round(s*(t.S+t.u));if(i>=60*s)i=0;if(r==="s")return i===0?"0":""+i/s;n=P(i,2+a);if(r==="ss")return n.substr(0,2);return"."+n.substr(2,r.length-1);case 90:switch(r){case"[h]":;case"[hh]":o=t.D*24+t.H;break;case"[m]":;case"[mm]":o=(t.D*24+t.H)*60+t.M;break;case"[s]":;case"[ss]":o=((t.D*24+t.H)*60+t.M)*60+Math.round(t.S+t.u);break;default:throw"bad abstime format: "+r;}c=r.length===3?1:2;break;case 101:o=l;c=1;break;}var f=c>0?P(o,c):"";return f}function ce(e){var r=3;if(e.length<=r)return e;var t=e.length%r,a=e.substr(0,t);for(;t!=e.length;t+=r)a+=(a.length>0?",":"")+e.substr(t,r);return a}var fe=/%/g;function ue(e,r,t){var a=r.replace(fe,""),n=r.length-a.length;return De(e,a,t*Math.pow(10,2*n))+br("%",n)}function he(e,r,t){var a=r.length-1;while(r.charCodeAt(a-1)===44)--a;return De(e,r.substr(0,a),t/Math.pow(10,3*(r.length-a)))}function pe(e,r){var t;var a=e.indexOf("E")-e.indexOf(".")-1;if(e.match(/^#+0.0E\+0$/)){if(r==0)return"0.0E+0";else if(r<0)return"-"+pe(e,-r);var n=e.indexOf(".");if(n===-1)n=e.indexOf("E");var i=Math.floor(Math.log(r)*Math.LOG10E)%n;if(i<0)i+=n;t=(r/Math.pow(10,i)).toPrecision(a+1+(n+i)%n);if(t.indexOf("e")===-1){var s=Math.floor(Math.log(r)*Math.LOG10E);if(t.indexOf(".")===-1)t=t.charAt(0)+"."+t.substr(1)+"E+"+(s-t.length+i);else t+="E+"+(s-i);while(t.substr(0,2)==="0."){t=t.charAt(0)+t.substr(2,n)+"."+t.substr(2+n);t=t.replace(/^0+([1-9])/,"$1").replace(/^0+\./,"0.")}t=t.replace(/\+-/,"-")}t=t.replace(/^([+-]?)(\d*)\.(\d*)[Ee]/,function(e,r,t,a){return r+t+a.substr(0,(n+i)%n)+"."+a.substr(i)+"E"})}else t=r.toExponential(a);if(e.match(/E\+00$/)&&t.match(/e[+-]\d$/))t=t.substr(0,t.length-1)+"0"+t.charAt(t.length-1);if(e.match(/E\-/)&&t.match(/e\+/))t=t.replace(/e\+/,"e");return t.replace("e","E")}var de=/# (\?+)( ?)\/( ?)(\d+)/;function me(e,r,t){var a=parseInt(e[4],10),n=Math.round(r*a),i=Math.floor(n/a);var s=n-i*a,l=a;return t+(i===0?"":""+i)+" "+(s===0?br(" ",e[1].length+1+e[4].length):I(s,e[1].length)+e[2]+"/"+e[3]+P(l,e[4].length))}function ve(e,r,t){return t+(r===0?"":""+r)+br(" ",e[1].length+2+e[4].length)}var ge=/^#*0*\.([0#]+)/;var be=/\).*[0#]/;var we=/\(###\) ###\\?-####/;function ye(e){var r="",t;for(var a=0;a!=e.length;++a)switch(t=e.charCodeAt(a)){case 35:break;case 63:r+=" ";break;case 48:r+="0";break;default:r+=String.fromCharCode(t);}return r}function ke(e,r){var t=Math.pow(10,r);return""+Math.round(e*t)/t}function xe(e,r){var t=e-Math.floor(e),a=Math.pow(10,r);if(r<(""+Math.round(t*a)).length)return 0;return Math.round(t*a)}function Se(e,r){if(r<(""+Math.round((e-Math.floor(e))*Math.pow(10,r))).length){return 1}return 0}function Ce(e){if(e<2147483647&&e>-2147483648)return""+(e>=0?e|0:e-1|0);return""+Math.floor(e)}function _e(e,r,t){if(e.charCodeAt(0)===40&&!r.match(be)){var a=r.replace(/\( */,"").replace(/ \)/,"").replace(/\)/,"");if(t>=0)return _e("n",a,t);return"("+_e("n",a,-t)+")"}if(r.charCodeAt(r.length-1)===44)return he(e,r,t);if(r.indexOf("%")!==-1)return ue(e,r,t);if(r.indexOf("E")!==-1)return pe(r,t);if(r.charCodeAt(0)===36)return"$"+_e(e,r.substr(r.charAt(1)==" "?2:1),t);var n;var i,s,l,o=Math.abs(t),c=t<0?"-":"";if(r.match(/^00+$/))return c+U(o,r.length);if(r.match(/^[#?]+$/)){n=U(t,0);if(n==="0")n="";return n.length>r.length?n:ye(r.substr(0,r.length-n.length))+n}if(i=r.match(de))return me(i,o,c);if(r.match(/^#+0+$/))return c+U(o,r.length-r.indexOf("0"));if(i=r.match(ge)){n=ke(t,i[1].length).replace(/^([^\.]+)$/,"$1."+ye(i[1])).replace(/\.$/,"."+ye(i[1])).replace(/\.(\d*)$/,function(e,r){return"."+r+br("0",ye(i[1]).length-r.length)});return r.indexOf("0.")!==-1?n:n.replace(/^0\./,".")}r=r.replace(/^#+([0.])/,"$1");if(i=r.match(/^(0*)\.(#*)$/)){return c+ke(o,i[2].length).replace(/\.(\d*[1-9])0*$/,".$1").replace(/^(-?\d*)$/,"$1.").replace(/^0\./,i[1].length?"0.":".")}if(i=r.match(/^#{1,3},##0(\.?)$/))return c+ce(U(o,0));if(i=r.match(/^#,##0\.([#0]*0)$/)){return t<0?"-"+_e(e,r,-t):ce(""+(Math.floor(t)+Se(t,i[1].length)))+"."+P(xe(t,i[1].length),i[1].length)}if(i=r.match(/^#,#*,#0/))return _e(e,r.replace(/^#,#*,/,""),t);if(i=r.match(/^([0#]+)(\\?-([0#]+))+$/)){n=N(_e(e,r.replace(/[\\-]/g,""),t));s=0;return N(N(r.replace(/\\/g,"")).replace(/[0#]/g,function(e){return s<n.length?n.charAt(s++):e==="0"?"0":""}))}if(r.match(we)){n=_e(e,"##########",t);return"("+n.substr(0,3)+") "+n.substr(3,3)+"-"+n.substr(6)}var f="";if(i=r.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(i[4].length,7);l=J(o,Math.pow(10,s)-1,false);n=""+c;f=De("n",i[1],l[1]);if(f.charAt(f.length-1)==" ")f=f.substr(0,f.length-1)+"0";n+=f+i[2]+"/"+i[3];f=R(l[2],s);if(f.length<i[4].length)f=ye(i[4].substr(i[4].length-f.length))+f;n+=f;return n}if(i=r.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(Math.max(i[1].length,i[4].length),7);l=J(o,Math.pow(10,s)-1,true);return c+(l[0]||(l[1]?"":"0"))+" "+(l[1]?I(l[1],s)+i[2]+"/"+i[3]+R(l[2],s):br(" ",2*s+1+i[2].length+i[3].length))}if(i=r.match(/^[#0?]+$/)){n=U(t,0);if(r.length<=n.length)return n;return ye(r.substr(0,r.length-n.length))+n}if(i=r.match(/^([#0?]+)\.([#0]+)$/)){n=""+t.toFixed(Math.min(i[2].length,10)).replace(/([^0])0+$/,"$1");s=n.indexOf(".");var u=r.indexOf(".")-s,h=r.length-n.length-u;return ye(r.substr(0,u)+n+r.substr(r.length-h))}if(i=r.match(/^00,000\.([#0]*0)$/)){s=xe(t,i[1].length);return t<0?"-"+_e(e,r,-t):ce(Ce(t)).replace(/^\d,\d{3}$/,"0$&").replace(/^\d*$/,function(e){return"00,"+(e.length<3?P(0,3-e.length):"")+e})+"."+P(s,i[1].length)}switch(r){case"###,##0.00":return _e(e,"#,##0.00",t);case"###,###":;case"##,###":;case"#,###":var p=ce(U(o,0));return p!=="0"?c+p:"";case"###,###.00":return _e(e,"###,##0.00",t).replace(/^0\./,".");case"#,###.00":return _e(e,"#,##0.00",t).replace(/^0\./,".");default:;}throw new Error("unsupported format |"+r+"|")}function Ae(e,r,t){var a=r.length-1;while(r.charCodeAt(a-1)===44)--a;return De(e,r.substr(0,a),t/Math.pow(10,3*(r.length-a)))}function Te(e,r,t){var a=r.replace(fe,""),n=r.length-a.length;return De(e,a,t*Math.pow(10,2*n))+br("%",n)}function Ee(e,r){var t;var a=e.indexOf("E")-e.indexOf(".")-1;if(e.match(/^#+0.0E\+0$/)){if(r==0)return"0.0E+0";else if(r<0)return"-"+Ee(e,-r);var n=e.indexOf(".");if(n===-1)n=e.indexOf("E");var i=Math.floor(Math.log(r)*Math.LOG10E)%n;if(i<0)i+=n;t=(r/Math.pow(10,i)).toPrecision(a+1+(n+i)%n);if(!t.match(/[Ee]/)){var s=Math.floor(Math.log(r)*Math.LOG10E);if(t.indexOf(".")===-1)t=t.charAt(0)+"."+t.substr(1)+"E+"+(s-t.length+i);else t+="E+"+(s-i);t=t.replace(/\+-/,"-")}t=t.replace(/^([+-]?)(\d*)\.(\d*)[Ee]/,function(e,r,t,a){return r+t+a.substr(0,(n+i)%n)+"."+a.substr(i)+"E"})}else t=r.toExponential(a);if(e.match(/E\+00$/)&&t.match(/e[+-]\d$/))t=t.substr(0,t.length-1)+"0"+t.charAt(t.length-1);if(e.match(/E\-/)&&t.match(/e\+/))t=t.replace(/e\+/,"e");return t.replace("e","E")}function Fe(e,r,t){if(e.charCodeAt(0)===40&&!r.match(be)){var a=r.replace(/\( */,"").replace(/ \)/,"").replace(/\)/,"");if(t>=0)return Fe("n",a,t);return"("+Fe("n",a,-t)+")"}if(r.charCodeAt(r.length-1)===44)return Ae(e,r,t);if(r.indexOf("%")!==-1)return Te(e,r,t);if(r.indexOf("E")!==-1)return Ee(r,t);if(r.charCodeAt(0)===36)return"$"+Fe(e,r.substr(r.charAt(1)==" "?2:1),t);var n;var i,s,l,o=Math.abs(t),c=t<0?"-":"";if(r.match(/^00+$/))return c+P(o,r.length);if(r.match(/^[#?]+$/)){n=""+t;if(t===0)n="";return n.length>r.length?n:ye(r.substr(0,r.length-n.length))+n}if(i=r.match(de))return ve(i,o,c);if(r.match(/^#+0+$/))return c+P(o,r.length-r.indexOf("0"));if(i=r.match(ge)){n=(""+t).replace(/^([^\.]+)$/,"$1."+ye(i[1])).replace(/\.$/,"."+ye(i[1]));n=n.replace(/\.(\d*)$/,function(e,r){return"."+r+br("0",ye(i[1]).length-r.length)});return r.indexOf("0.")!==-1?n:n.replace(/^0\./,".")}r=r.replace(/^#+([0.])/,"$1");if(i=r.match(/^(0*)\.(#*)$/)){return c+(""+o).replace(/\.(\d*[1-9])0*$/,".$1").replace(/^(-?\d*)$/,"$1.").replace(/^0\./,i[1].length?"0.":".")}if(i=r.match(/^#{1,3},##0(\.?)$/))return c+ce(""+o);if(i=r.match(/^#,##0\.([#0]*0)$/)){return t<0?"-"+Fe(e,r,-t):ce(""+t)+"."+br("0",i[1].length)}if(i=r.match(/^#,#*,#0/))return Fe(e,r.replace(/^#,#*,/,""),t);if(i=r.match(/^([0#]+)(\\?-([0#]+))+$/)){n=N(Fe(e,r.replace(/[\\-]/g,""),t));s=0;return N(N(r.replace(/\\/g,"")).replace(/[0#]/g,function(e){return s<n.length?n.charAt(s++):e==="0"?"0":""}))}if(r.match(we)){n=Fe(e,"##########",t);return"("+n.substr(0,3)+") "+n.substr(3,3)+"-"+n.substr(6)}var f="";if(i=r.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(i[4].length,7);l=J(o,Math.pow(10,s)-1,false);n=""+c;f=De("n",i[1],l[1]);if(f.charAt(f.length-1)==" ")f=f.substr(0,f.length-1)+"0";n+=f+i[2]+"/"+i[3];f=R(l[2],s);if(f.length<i[4].length)f=ye(i[4].substr(i[4].length-f.length))+f;n+=f;return n}if(i=r.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)){s=Math.min(Math.max(i[1].length,i[4].length),7);l=J(o,Math.pow(10,s)-1,true);return c+(l[0]||(l[1]?"":"0"))+" "+(l[1]?I(l[1],s)+i[2]+"/"+i[3]+R(l[2],s):br(" ",2*s+1+i[2].length+i[3].length))}if(i=r.match(/^[#0?]+$/)){n=""+t;if(r.length<=n.length)return n;return ye(r.substr(0,r.length-n.length))+n}if(i=r.match(/^([#0]+)\.([#0]+)$/)){n=""+t.toFixed(Math.min(i[2].length,10)).replace(/([^0])0+$/,"$1");s=n.indexOf(".");var u=r.indexOf(".")-s,h=r.length-n.length-u;return ye(r.substr(0,u)+n+r.substr(r.length-h))}if(i=r.match(/^00,000\.([#0]*0)$/)){return t<0?"-"+Fe(e,r,-t):ce(""+t).replace(/^\d,\d{3}$/,"0$&").replace(/^\d*$/,function(e){return"00,"+(e.length<3?P(0,3-e.length):"")+e})+"."+P(0,i[1].length)}switch(r){case"###,###":;case"##,###":;case"#,###":var p=ce(""+o);return p!=="0"?c+p:"";default:if(r.match(/\.[0#?]*$/))return Fe(e,r.slice(0,r.lastIndexOf(".")),t)+ye(r.slice(r.lastIndexOf(".")));}throw new Error("unsupported format |"+r+"|")}function De(e,r,t){return(t|0)===t?Fe(e,r,t):_e(e,r,t)}function Oe(e){var r=[];var t=false;for(var a=0,n=0;a<e.length;++a)switch(e.charCodeAt(a)){case 34:t=!t;break;case 95:;case 42:;case 92:++a;break;case 59:r[r.length]=e.substr(n,a-n);n=a+1;}r[r.length]=e.substr(n);if(t===true)throw new Error("Format |"+e+"| unterminated string ");return r}var Me=/\[[HhMmSs\u0E0A\u0E19\u0E17]*\]/;function Ne(e){var r=0,t="",a="";while(r<e.length){switch(t=e.charAt(r)){case"G":if(W(e,r))r+=6;r++;break;case'"':for(;e.charCodeAt(++r)!==34&&r<e.length;){}++r;break;case"\\":r+=2;break;case"_":r+=2;break;case"@":++r;break;case"B":;case"b":if(e.charAt(r+1)==="1"||e.charAt(r+1)==="2")return true;case"M":;case"D":;case"Y":;case"H":;case"S":;case"E":;case"m":;case"d":;case"y":;case"h":;case"s":;case"e":;case"g":return true;case"A":;case"a":;case"上":if(e.substr(r,3).toUpperCase()==="A/P")return true;if(e.substr(r,5).toUpperCase()==="AM/PM")return true;if(e.substr(r,5).toUpperCase()==="上午/下午")return true;++r;break;case"[":a=t;while(e.charAt(r++)!=="]"&&r<e.length)a+=e.charAt(r);if(a.match(Me))return true;break;case".":;case"0":;case"#":while(r<e.length&&("0#?.,E+-%".indexOf(t=e.charAt(++r))>-1||t=="\\"&&e.charAt(r+1)=="-"&&"0#".indexOf(e.charAt(r+2))>-1)){}break;case"?":while(e.charAt(++r)===t){}break;case"*":++r;if(e.charAt(r)==" "||e.charAt(r)=="*")++r;break;case"(":;case")":++r;break;case"1":;case"2":;case"3":;case"4":;case"5":;case"6":;case"7":;case"8":;case"9":while(r<e.length&&"0123456789".indexOf(e.charAt(++r))>-1){}break;case" ":++r;break;default:++r;break;}}return false}function Pe(e,r,t,a){var n=[],i="",s=0,l="",o="t",c,f,u;var h="H";while(s<e.length){switch(l=e.charAt(s)){case"G":if(!W(e,s))throw new Error("unrecognized character "+l+" in "+e);n[n.length]={t:"G",v:"General"};s+=7;break;case'"':for(i="";(u=e.charCodeAt(++s))!==34&&s<e.length;)i+=String.fromCharCode(u);n[n.length]={t:"t",v:i};++s;break;case"\\":var p=e.charAt(++s),d=p==="("||p===")"?p:"t";n[n.length]={t:d,v:p};++s;break;case"_":n[n.length]={t:"t",v:" "};s+=2;break;case"@":n[n.length]={t:"T",v:r};++s;break;case"B":;case"b":if(e.charAt(s+1)==="1"||e.charAt(s+1)==="2"){if(c==null){c=K(r,t,e.charAt(s+1)==="2");if(c==null)return""}n[n.length]={t:"X",v:e.substr(s,2)};o=l;s+=2;break};case"M":;case"D":;case"Y":;case"H":;case"S":;case"E":l=l.toLowerCase();case"m":;case"d":;case"y":;case"h":;case"s":;case"e":;case"g":if(r<0)return"";if(c==null){c=K(r,t);if(c==null)return""}i=l;while(++s<e.length&&e.charAt(s).toLowerCase()===l)i+=l;if(l==="m"&&o.toLowerCase()==="h")l="M";if(l==="h")l=h;n[n.length]={t:l,v:i};o=l;break;case"A":;case"a":;case"上":var m={t:l,v:l};if(c==null)c=K(r,t);if(e.substr(s,3).toUpperCase()==="A/P"){if(c!=null)m.v=c.H>=12?"P":"A";m.t="T";h="h";s+=3}else if(e.substr(s,5).toUpperCase()==="AM/PM"){if(c!=null)m.v=c.H>=12?"PM":"AM";m.t="T";s+=5;h="h"}else if(e.substr(s,5).toUpperCase()==="上午/下午"){if(c!=null)m.v=c.H>=12?"下午":"上午";m.t="T";s+=5;h="h"}else{m.t="t";++s}if(c==null&&m.t==="T")return"";n[n.length]=m;o=l;break;case"[":i=l;while(e.charAt(s++)!=="]"&&s<e.length)i+=e.charAt(s);if(i.slice(-1)!=="]")throw'unterminated "[" block: |'+i+"|";if(i.match(Me)){if(c==null){c=K(r,t);if(c==null)return""}n[n.length]={t:"Z",v:i.toLowerCase()};o=i.charAt(1)}else if(i.indexOf("$")>-1){i=(i.match(/\$([^-\[\]]*)/)||[])[1]||"$";if(!Ne(e))n[n.length]={t:"t",v:i}}break;case".":if(c!=null){i=l;while(++s<e.length&&(l=e.charAt(s))==="0")i+=l;n[n.length]={t:"s",v:i};break};case"0":;case"#":i=l;while(++s<e.length&&"0#?.,E+-%".indexOf(l=e.charAt(s))>-1)i+=l;n[n.length]={t:"n",v:i};break;case"?":i=l;while(e.charAt(++s)===l)i+=l;n[n.length]={t:l,v:i};o=l;break;case"*":++s;if(e.charAt(s)==" "||e.charAt(s)=="*")++s;break;case"(":;case")":n[n.length]={t:a===1?"t":l,v:l};++s;break;case"1":;case"2":;case"3":;case"4":;case"5":;case"6":;case"7":;case"8":;case"9":i=l;while(s<e.length&&"0123456789".indexOf(e.charAt(++s))>-1)i+=e.charAt(s);n[n.length]={t:"D",v:i};break;case" ":n[n.length]={t:l,v:l};++s;break;case"$":n[n.length]={t:"t",v:"$"};++s;break;default:if(",$-+/():!^&'~{}<>=€acfijklopqrtuvwxzP".indexOf(l)===-1)throw new Error("unrecognized character "+l+" in "+e);n[n.length]={t:"t",v:l};++s;break;}}var v=0,g=0,b;for(s=n.length-1,o="t";s>=0;--s){switch(n[s].t){case"h":;case"H":n[s].t=h;o="h";if(v<1)v=1;break;case"s":if(b=n[s].v.match(/\.0+$/))g=Math.max(g,b[0].length-1);if(v<3)v=3;case"d":;case"y":;case"M":;case"e":o=n[s].t;break;case"m":if(o==="s"){n[s].t="M";if(v<2)v=2}break;case"X":break;case"Z":if(v<1&&n[s].v.match(/[Hh]/))v=1;if(v<2&&n[s].v.match(/[Mm]/))v=2;if(v<3&&n[s].v.match(/[Ss]/))v=3;}}switch(v){case 0:break;case 1:if(c.u>=.5){c.u=0;++c.S}if(c.S>=60){c.S=0;++c.M}if(c.M>=60){c.M=0;++c.H}break;case 2:if(c.u>=.5){c.u=0;++c.S}if(c.S>=60){c.S=0;++c.M}break;}var w="",y;for(s=0;s<n.length;++s){switch(n[s].t){case"t":;case"T":;case" ":;case"D":break;case"X":n[s].v="";n[s].t=";";break;case"d":;case"m":;case"y":;case"h":;case"H":;case"M":;case"s":;case"e":;case"b":;case"Z":n[s].v=oe(n[s].t.charCodeAt(0),n[s].v,c,g);n[s].t="t";break;case"n":;case"?":y=s+1;while(n[y]!=null&&((l=n[y].t)==="?"||l==="D"||(l===" "||l==="t")&&n[y+1]!=null&&(n[y+1].t==="?"||n[y+1].t==="t"&&n[y+1].v==="/")||n[s].t==="("&&(l===" "||l==="n"||l===")")||l==="t"&&(n[y].v==="/"||n[y].v===" "&&n[y+1]!=null&&n[y+1].t=="?"))){n[s].v+=n[y].v;n[y]={v:"",t:";"};++y}w+=n[s].v;s=y-1;break;case"G":n[s].t="t";n[s].v=se(r,t);break;}}var k="",x,S;if(w.length>0){if(w.charCodeAt(0)==40){x=r<0&&w.charCodeAt(0)===45?-r:r;S=De("n",w,x)}else{x=r<0&&a>1?-r:r;S=De("n",w,x);if(x<0&&n[0]&&n[0].t=="t"){S=S.substr(1);n[0].v="-"+n[0].v}}y=S.length-1;var C=n.length;for(s=0;s<n.length;++s)if(n[s]!=null&&n[s].t!="t"&&n[s].v.indexOf(".")>-1){C=s;break}var _=n.length;if(C===n.length&&S.indexOf("E")===-1){for(s=n.length-1;s>=0;--s){if(n[s]==null||"n?".indexOf(n[s].t)===-1)continue;if(y>=n[s].v.length-1){y-=n[s].v.length;n[s].v=S.substr(y+1,n[s].v.length)}else if(y<0)n[s].v="";else{n[s].v=S.substr(0,y+1);y=-1}n[s].t="t";_=s}if(y>=0&&_<n.length)n[_].v=S.substr(0,y+1)+n[_].v}else if(C!==n.length&&S.indexOf("E")===-1){y=S.indexOf(".")-1;for(s=C;s>=0;--s){if(n[s]==null||"n?".indexOf(n[s].t)===-1)continue;f=n[s].v.indexOf(".")>-1&&s===C?n[s].v.indexOf(".")-1:n[s].v.length-1;k=n[s].v.substr(f+1);for(;f>=0;--f){if(y>=0&&(n[s].v.charAt(f)==="0"||n[s].v.charAt(f)==="#"))k=S.charAt(y--)+k}n[s].v=k;n[s].t="t";_=s}if(y>=0&&_<n.length)n[_].v=S.substr(0,y+1)+n[_].v;y=S.indexOf(".")+1;for(s=C;s<n.length;++s){if(n[s]==null||"n?(".indexOf(n[s].t)===-1&&s!==C)continue;f=n[s].v.indexOf(".")>-1&&s===C?n[s].v.indexOf(".")+1:0;k=n[s].v.substr(0,f);for(;f<n[s].v.length;++f){if(y<S.length)k+=S.charAt(y++)}n[s].v=k;n[s].t="t";_=s}}}for(s=0;s<n.length;++s)if(n[s]!=null&&"n?".indexOf(n[s].t)>-1){x=a>1&&r<0&&s>0&&n[s-1].v==="-"?-r:r;n[s].v=De(n[s].t,n[s].v,x);n[s].t="t"}var A="";for(s=0;s!==n.length;++s)if(n[s]!=null)A+=n[s].v;return A}var Ie=/\[(=|>[=]?|<[>=]?)(-?\d+(?:\.\d*)?)\]/;function Re(e,r){if(r==null)return false;var t=parseFloat(r[2]);switch(r[1]){case"=":if(e==t)return true;break;case">":if(e>t)return true;break;case"<":if(e<t)return true;break;case"<>":if(e!=t)return true;break;case">=":if(e>=t)return true;break;case"<=":if(e<=t)return true;break;}return false}function Le(e,r){var t=Oe(e);var a=t.length,n=t[a-1].indexOf("@");if(a<4&&n>-1)--a;if(t.length>4)throw new Error("cannot find right format for |"+t.join("|")+"|");if(typeof r!=="number")return[4,t.length===4||n>-1?t[t.length-1]:"@"];switch(t.length){case 1:t=n>-1?["General","General","General",t[0]]:[t[0],t[0],t[0],"@"];break;case 2:t=n>-1?[t[0],t[0],t[0],t[1]]:[t[0],t[1],t[0],"@"];break;case 3:t=n>-1?[t[0],t[1],t[0],t[2]]:[t[0],t[1],t[2],"@"];break;case 4:break;}var i=r>0?t[0]:r<0?t[1]:t[2];if(t[0].indexOf("[")===-1&&t[1].indexOf("[")===-1)return[a,i];if(t[0].match(/\[[=<>]/)!=null||t[1].match(/\[[=<>]/)!=null){var s=t[0].match(Ie);var l=t[1].match(Ie);return Re(r,s)?[a,t[0]]:Re(r,l)?[a,t[1]]:[a,t[s!=null&&l!=null?2:1]]}return[a,i]}function Be(e,r,t){if(t==null)t={};var a="";switch(typeof e){case"string":if(e=="m/d/yy"&&t.dateNF)a=t.dateNF;else a=e;break;case"number":if(e==14&&t.dateNF)a=t.dateNF;else a=(t.table!=null?t.table:X)[e];if(a==null)a=t.table&&t.table[G[e]]||X[G[e]];if(a==null)a=Y[e]||"General";break;}if(W(a,0))return se(r,t);if(r instanceof Date)r=ee(r,t.date1904);var n=Le(a,r);if(W(n[1]))return se(r,t);if(r===true)r="TRUE";else if(r===false)r="FALSE";else if(r===""||r==null)return"";return Pe(n[1],r,t,n[0])}function $e(e,r){if(typeof r!="number"){r=+r||-1;for(var t=0;t<392;++t){if(X[t]==undefined){if(r<0)r=t;continue}if(X[t]==e){r=t;break}}if(r<0)r=391}X[r]=e;return r}function ze(e){for(var r=0;r!=392;++r)if(e[r]!==undefined)$e(e[r],r)}function Ue(){X=V()}var We={format:Be,load:$e,_table:X,load_table:ze,parse_date_code:K,is_date:Ne,get_table:function _c(){return We._table=X}};var je={5:'"$"#,##0_);\\("$"#,##0\\)',6:'"$"#,##0_);[Red]\\("$"#,##0\\)',7:'"$"#,##0.00_);\\("$"#,##0.00\\)',8:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',23:"General",24:"General",25:"General",26:"General",27:"m/d/yy",28:"m/d/yy",29:"m/d/yy",30:"m/d/yy",31:"m/d/yy",32:"h:mm:ss",33:"h:mm:ss",34:"h:mm:ss",35:"h:mm:ss",36:"m/d/yy",41:'_(* #,##0_);_(* (#,##0);_(* "-"_);_(@_)',42:'_("$"* #,##0_);_("$"* (#,##0);_("$"* "-"_);_(@_)',43:'_(* #,##0.00_);_(* (#,##0.00);_(* "-"??_);_(@_)',44:'_("$"* #,##0.00_);_("$"* (#,##0.00);_("$"* "-"??_);_(@_)',50:"m/d/yy",51:"m/d/yy",52:"m/d/yy",53:"m/d/yy",54:"m/d/yy",55:"m/d/yy",56:"m/d/yy",57:"m/d/yy",58:"m/d/yy",59:"0",60:"0.00",61:"#,##0",62:"#,##0.00",63:'"$"#,##0_);\\("$"#,##0\\)',64:'"$"#,##0_);[Red]\\("$"#,##0\\)',65:'"$"#,##0.00_);\\("$"#,##0.00\\)',66:'"$"#,##0.00_);[Red]\\("$"#,##0.00\\)',67:"0%",68:"0.00%",69:"# ?/?",70:"# ??/??",71:"m/d/yy",72:"m/d/yy",73:"d-mmm-yy",74:"d-mmm",75:"mmm-yy",76:"h:mm",77:"h:mm:ss",78:"m/d/yy h:mm",79:"mm:ss",80:"[h]:mm:ss",81:"mmss.0"};var He=/[dD]+|[mM]+|[yYeE]+|[Hh]+|[Ss]+/g;function Ve(e){var r=typeof e=="number"?X[e]:e;r=r.replace(He,"(\\d+)");return new RegExp("^"+r+"$")}function Xe(e,r,t){var a=-1,n=-1,i=-1,s=-1,l=-1,o=-1;(r.match(He)||[]).forEach(function(e,r){var c=parseInt(t[r+1],10);switch(e.toLowerCase().charAt(0)){case"y":a=c;break;case"d":i=c;break;case"h":s=c;break;case"s":o=c;break;case"m":if(s>=0)l=c;else n=c;break;}});if(o>=0&&l==-1&&n>=0){l=n;n=-1}var c=(""+(a>=0?a:(new Date).getFullYear())).slice(-4)+"-"+("00"+(n>=1?n:1)).slice(-2)+"-"+("00"+(i>=1?i:1)).slice(-2);if(c.length==7)c="0"+c;if(c.length==8)c="20"+c;var f=("00"+(s>=0?s:0)).slice(-2)+":"+("00"+(l>=0?l:0)).slice(-2)+":"+("00"+(o>=0?o:0)).slice(-2);if(s==-1&&l==-1&&o==-1)return c;if(a==-1&&n==-1&&i==-1)return f;return c+"T"+f}var Ge=function(){var e={};e.version="1.2.0";function r(){var e=0,r=new Array(256);for(var t=0;t!=256;++t){e=t;e=e&1?-306674912^e>>>1:e>>>1;e=e&1?-306674912^e>>>1:e>>>1;e=e&1?-306674912^e>>>1:e>>>1;e=e&1?-306674912^e>>>1:e>>>1;e=e&1?-306674912^e>>>1:e>>>1;e=e&1?-306674912^e>>>1:e>>>1;e=e&1?-306674912^e>>>1:e>>>1;e=e&1?-306674912^e>>>1:e>>>1;r[t]=e}return typeof Int32Array!=="undefined"?new Int32Array(r):r}var t=r();function a(e){var r=0,t=0,a=0,n=typeof Int32Array!=="undefined"?new Int32Array(4096):new Array(4096);for(a=0;a!=256;++a)n[a]=e[a];for(a=0;a!=256;++a){t=e[a];for(r=256+a;r<4096;r+=256)t=n[r]=t>>>8^e[t&255]}var i=[];for(a=1;a!=16;++a)i[a-1]=typeof Int32Array!=="undefined"?n.subarray(a*256,a*256+256):n.slice(a*256,a*256+256);return i}var n=a(t);var i=n[0],s=n[1],l=n[2],o=n[3],c=n[4];var f=n[5],u=n[6],h=n[7],p=n[8],d=n[9];var m=n[10],v=n[11],g=n[12],b=n[13],w=n[14];function y(e,r){var a=r^-1;for(var n=0,i=e.length;n<i;)a=a>>>8^t[(a^e.charCodeAt(n++))&255];return~a}function k(e,r){var a=r^-1,n=e.length-15,y=0;for(;y<n;)a=w[e[y++]^a&255]^b[e[y++]^a>>8&255]^g[e[y++]^a>>16&255]^v[e[y++]^a>>>24]^m[e[y++]]^d[e[y++]]^p[e[y++]]^h[e[y++]]^u[e[y++]]^f[e[y++]]^c[e[y++]]^o[e[y++]]^l[e[y++]]^s[e[y++]]^i[e[y++]]^t[e[y++]];n+=15;while(y<n)a=a>>>8^t[(a^e[y++])&255];return~a}function x(e,r){var a=r^-1;for(var n=0,i=e.length,s=0,l=0;n<i;){
@@ -4173,7 +4174,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
 "Importar":"Import","Contar":"Count","Acertos":"Adjustments","Secções":"Sections","Preferências":"Preferences","Definições":"Settings","Perfil":"Profile","Nome guardado":"Name saved",
 "Começar":"Get started","Antes de contar: diga quem é e importe a lista de stock do SAP deste mês.":"Before counting: tell us who you are and import this month's SAP stock list.",
 "Passos para começar":"Steps to get started","{n}. O seu nome":"{n}. Your name","{n}. Importar MB{n}":"{n}. Import MB{n}","{n}. Contar e aprovar":"{n}. Count and approve",
-"Feito":"Done","Definições guardadas.":"Settings saved.","E-mail da empresa (opcional)":"Company email (optional)","Só aparece nos ficheiros Excel, para identificar quem contou e aprovou. Não é verificado.":"Only shown in the Excel files, to identify who counted and approved. Not verified.","Escreva um e-mail válido, como nome@empresa.com, ou deixe em branco.":"Enter a valid email, such as name@company.com, or leave it blank.","Pode contar; só não pode aprovar acertos":"You can count; you just can't approve adjustments","Preencher":"Fill in",
+"Feito":"Done","Escreva um número inteiro, sem decimais. Ex.: 12.":"Enter a whole number, without decimals. E.g.: 12.","Definições guardadas.":"Settings saved.","E-mail da empresa (opcional)":"Company email (optional)","Só aparece nos ficheiros Excel, para identificar quem contou e aprovou. Não é verificado.":"Only shown in the Excel files, to identify who counted and approved. Not verified.","Escreva um e-mail válido, como nome@empresa.com, ou deixe em branco.":"Enter a valid email, such as name@company.com, or leave it blank.","Pode contar; só não pode aprovar acertos":"You can count; you just can't approve adjustments","Preencher":"Fill in",
 "Contam-se em unidade base (unidades ou kg) até os acrescentar no Excel e atualizar as unidades":"They are counted in base units (units or kg) until you add them in the Excel and update the units",
 "Ver o material":"Show the material","Ver os {n} materiais":"Show the {n} materials","{n} linhas em {n} depósito":"{n} rows in {n} storage location","{n} linhas em {n} depósitos":"{n} rows in {n} storage locations","{n} linha em {n} depósito":"{n} row in {n} storage location","Continuar":"Continue","O seu nome":"Your name","Agora":"Now","Depois do passo {n}":"After step {n}","Quem está a contar?":"Who is counting?",
 "O seu nome fica registado nas contagens, aprovações e ficheiros que saem deste aparelho.":"Your name is recorded on the counts, approvals and files that leave this device.",
@@ -4377,7 +4378,6 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
 "O Excel de unidades tem este código só para outros depósitos. Acrescente lá linhas com este depósito na coluna Depósitos e carregue em Atualizar unidades (ecrã Importar).":"The units Excel has this code only for other storage locations. Add rows with this storage location in its Depósitos column and select Update units (Import screen)."
 };
 </script><script>const BASE={"2059816":{"d":"Fita Impressao Carbono A5","u":"UN","c":[["UNIDADE",1]]},"2059817":{"d":"Filme Estiravel 40µm 230mm","u":"KG","c":[["UNIDADE",1]]},"2059819":{"d":"Poliprocinta PP 6x0,65mm","u":"UN","c":[["UNIDADE",1]]},"2060029":{"d":"Fita Auto Adesiva Transp 6500mx25mm","u":"UN","c":[["UNIDADE",1]]},"2060186":{"d":"Palete OW Madeira Exp 1200x800mm","u":"UN","c":[["UNIDADE",1]]},"2060256":{"d":"Separador Cartao 1200x720mm Fo","u":"UN","c":[["PALETE",250],["UNIDADE",1]]},"2078396":{"d":"Filme Pebd 520mmx0,07mm","u":"KG","c":[["UNIDADE",1]]},"2086623":{"d":"Filme Pebd 520x0,09mm","u":"KG","c":[["UNIDADE",1]]},"2086923":{"d":"Tab Gfo CRUZEIRO 144x5,4L","u":"UN","c":[["PALETE",250],["UNIDADE",1]]},"2088346":{"d":"Preforma RPET Azul 82,8g 7L","u":"UN","c":[["MAG",3040],["UNIDADE",1]]},"2088399":{"d":"Filme Pebd N/Aderente 480mmx0,05mm","u":"KG","c":[["UNIDADE",1]]},"2088405":{"d":"Filme Pebd Inc 1600mmx30µm","u":"KG","c":[["UNIDADE",1]]},"2088406":{"d":"Filme Estiravel 23µm 500mm","u":"UN","c":[["UNIDADE",1]]},"2088417":{"d":"Etiq Auto-Ad S/Impressao 148x210mm Zebra","u":"UN","c":[["CAIXA",2100],["UNIDADE",1]]},"2088420":{"d":"Agrafos 32/15","u":"UN","c":[["UNIDADE",1]]},"2088507":{"d":"Capsula Garrafao Azul Sem Impressao","u":"UN","c":[["PALETE",56000],["CAIXA",2800],["UNIDADE",1]]},"2088635":{"d":"Separador Cartao 1200x760mm","u":"UN","c":[["PALETE",250],["UNIDADE",1]]},"2089131":{"d":"Separador Cartao 1000x760mm","u":"UN","c":[["PALETE",250],["UNIDADE",1]]},"2089165":{"d":"Cantoneira Cartao 1400x180mm","u":"UN","c":[["PALETE",640],["UNIDADE",1]]},"2089167":{"d":"Cantoneira Cartao 1530x180mm","u":"UN","c":[["PALETE",640],["UNIDADE",1]]},"2090924":{"d":"Separador Cartao 800x600mm","u":"UN","c":[["PALETE",500],["UNIDADE",1]]},"2091015":{"d":"Etiq Auto-Ad Sem Impressao 50x30mm","u":"UN","c":[["CAIXA",74760],["UNIDADE",1]]},"2091018":{"d":"Fita Imp Preta Domino W2 60mmx450m","u":"UN","c":[["UNIDADE",1]]},"2091033":{"d":"Capsula Rosca LUSO Sw","u":"UN","c":[["PALETE",124800],["CAIXA",5200],["UNIDADE",1]]},"2091034":{"d":"Capsula Al Rosca LUSO Gas","u":"UN","c":[["PALETE",124800],["CAIXA",5200],["UNIDADE",1]]},"2091042":{"d":"Gfa OW Azul LUSO 1L SW-01 Rel SC","u":"UN","c":[["PALETE",676],["UNIDADE",1]]},"2091499":{"d":"Cola Rotulo Vidro Swiftak 3313","u":"KG","c":[["BALDE",30],["UNIDADE",1]]},"2091784":{"d":"Cola Hot Melt PET/Vidro Clarity PHL 4169","u":"KG","c":[["CAIXA",15],["UNIDADE",1]]},"2091797":{"d":"Preforma RPET 70g Azul 38","u":"UN","c":[["MAG",3104],["UNIDADE",1]]},"2091805":{"d":"Separador Cartao 1130x780mm","u":"UN","c":[["PALETE",250],["UNIDADE",1]]},"2092010":{"d":"Hidroxido Sodio FG Liquido 50%","u":"KG","c":[["UNIDADE",1]]},"2093557":{"d":"Cola Hot Melt Cx/Tb Swift Advantage 7711","u":"KG","c":[["CAIXA",25],["UNIDADE",1]]},"2093623":{"d":"Dioxido De Carbono","u":"KG","c":[["UNIDADE",1]]},"2093699":{"d":"Azoto/Nitrogenio FG","u":"KG","c":[["UNIDADE",1]]},"2094445":{"d":"Filme Retractil PET 60µm 290mm","u":"KG","c":[["UNIDADE",1]]},"2094583":{"d":"Filme Retractil PET 60µm 470mm","u":"KG","c":[["UNIDADE",1]]},"2094584":{"d":"Filme Estiravel 12µm 500mm","u":"KG","c":[["UNIDADE",1]]},"2094585":{"d":"Filme Topo 30µm 1500x1100mm","u":"KG","c":[["UNIDADE",1]]},"2094594":{"d":"Filme Retractil PET 40µm 740mm","u":"KG","c":[["UNIDADE",1]]},"2094694":{"d":"Pega Filme PET LUSO 6x1,5L PT 2016","u":"UN","c":[["CAIXA",13000],["UNIDADE",1]]},"2094695":{"d":"Pega Filme PET LUSO 6x1,5L Exp 2016","u":"UN","c":[["CAIXA",13000],["UNIDADE",1]]},"2097404":{"d":"Rot LUSO Gas 1L 2018","u":"UN","c":[["CAIXA",64000],["UNIDADE",1]]},"2097485":{"d":"Filme Retractil 60µm 350mm","u":"KG","c":[["UNIDADE",1]]},"2102387":{"d":"FilmeR PET 50µm 500mm LUSO 6x330 Junior","u":"KG","c":[["UNIDADE",1]]},"2103059":{"d":"Saco 10L BIB","u":"UN","c":[["CAIXA",1700],["UNIDADE",1]]},"2103236":{"d":"FilmeR Retractil PET 60µm 540mm","u":"KG","c":[["UNIDADE",1]]},"2103248":{"d":"FilmeR PET 50µm 570mm LUSO 6x500ml","u":"KG","c":[["UNIDADE",1]]},"2103249":{"d":"Filme Retractil PET 50µm 570mm","u":"KG","c":[["UNIDADE",1]]},"2104995":{"d":"Filme Retractil 60µm 530mm","u":"KG","c":[["UNIDADE",1]]},"2105241":{"d":"Caixa WA PET LUSO 12x1,5L 2021","u":"UN","c":[["UNIDADE",1]]},"2105242":{"d":"Caixa WA PET LUSO 24x330ml 2021","u":"UN","c":[["PALETE",600],["UNIDADE",1]]},"2105248":{"d":"Caixa WA Gfa LUSO 12x1L Divisoria 2021","u":"UN","c":[["PALETE",250]]},"2105254":{"d":"CRot LUSO Agua Gaseificada 1L 2021","u":"UN","c":[["CAIXA",64000],["UNIDADE",1]]},"2105263":{"d":"Filme PET 50µm LUSO Fruta Maca 4x1L 2021","u":"KG","c":[["UNIDADE",1]]},"2105281":{"d":"Rot PET CRUZEIRO 5,4L 2021","u":"UN","c":[["CAIXA",10000],["UNIDADE",1]]},"2105286":{"d":"Filme PET 50µm LUSO Fr FVerm 4x1L 2021","u":"KG","c":[["UNIDADE",1]]},"2105287":{"d":"Filme PET 50µm LUSO Fruta Limao 4x1L 21","u":"KG","c":[["UNIDADE",1]]},"2105289":{"d":"Filme PET 50µm LUSO Fr Melancia 4x1L 21","u":"KG","c":[["UNIDADE",1]]},"2105291":{"d":"Rot PET CRUZEIRO 1,5L 2021","u":"UN","c":[["CAIXA",18000],["UNIDADE",1]]},"2105292":{"d":"Rot PET LUSO Fruta Melancia 1L 2021","u":"UN","c":[["UNIDADE",1]]},"2105293":{"d":"Rot PET LUSO Fruta Limao 2L 2021","u":"UN","c":[["UNIDADE",1]]},"2105295":{"d":"Rot PET LUSO Fruta Limao 1L 2021","u":"UN","c":[["UNIDADE",1]]},"2105296":{"d":"Rot PET LUSO Fruta Maca 1L 2021","u":"UN","c":[["UNIDADE",1]]},"2106546":{"d":"Tab PET LUSO 24x5,4L 2022 (Meio tabuleiro)","u":"UN","c":[["PALETE",250],["UNIDADE",1]]},"2106547":{"d":"Tab PET LUSO 35x7L 2022","u":"UN","c":[["PALETE",250],["UNIDADE",1]]},"2106549":{"d":"Tab PET LUSO 48x5,4L 2022","u":"UN","c":[["PALETE",250],["UNIDADE",1]]},"2106566":{"d":"CRot LUSO 1L PT 2022","u":"UN","c":[["CAIXA",64000],["UNIDADE",1]]},"2106567":{"d":"CRot LUSO 250ml 2022","u":"UN","c":[["CAIXA",110000]]},"2106568":{"d":"CRot LUSO 500ml PT 2022","u":"UN","c":[["CAIXA",100000],["UNIDADE",1]]},"2106569":{"d":"CRot LUSO 1L Exp 2022","u":"UN","c":[["CAIXA",64000],["UNIDADE",1]]},"2106574":{"d":"Rot PET LUSO 7L 2022","u":"UN","c":[["CAIXA",6000],["UNIDADE",1]]},"2106588":{"d":"Rot PET LUSO 5,4L 2022","u":"UN","c":[["CAIXA",10000],["UNIDADE",1]]},"2106589":{"d":"Rot PET LUSO 5,4L Ferma 2022","u":"UN","c":[["CAIXA",10000],["UNIDADE",1]]},"2106591":{"d":"Rot PET LUSO 1,5L Ferma 2022","u":"UN","c":[["CAIXA",18000],["UNIDADE",1]]},"2106592":{"d":"Rot PET LUSO 1,5L Triunfo 2022","u":"UN","c":[["CAIXA",18000],["UNIDADE",1]]},"2106593":{"d":"Rot PET LUSO 330ml Ferma 2022","u":"UN","c":[["CAIXA",34000],["UNIDADE",1]]},"2106594":{"d":"Rot PET LUSO 330ml Triunfo 2022","u":"UN","c":[["CAIXA",34000],["UNIDADE",1]]},"2106598":{"d":"Rot LUSO 250ml 2022","u":"UN","c":[["CAIXA",140000],["UNIDADE",1]]},"2106599":{"d":"Rot PET LUSO 5,4L Triunfo 2022","u":"UN","c":[["CAIXA",10000],["UNIDADE",1]]},"2106600":{"d":"Rot LUSO 500ml 2022","u":"UN","c":[["CAIXA",100000],["UNIDADE",1]]},"2106601":{"d":"Rot LUSO 1L 2022","u":"UN","c":[["CAIXA",64000],["UNIDADE",1]]},"2107007":{"d":"Pega PET Garrafao 2022","u":"UN","c":[["PALETE",26400],["CAIXA",1100],["UNIDADE",1]]},"2108249@A06C;AXAR":{"d":"Capsula Pl Azul TO29/25 1PC Tet","u":"UN","c":[["PALETE",130000],["CAIXA",6500],["UNIDADE",1]]},"2108249@A03C":{"d":"Capsula Pl Azul TO29/25 1PC Tet","u":"UN","c":[["PALETE",136000],["CAIXA",6800],["UNIDADE",1]]},"2108397":{"d":"Capsula Pl Azul LUSO 29/25Sport 1PC","u":"UN","c":[["PALETE",95000],["CAIXA",3800],["UNIDADE",1]]},"2108838":{"d":"Filme Estiravel 30µm 1000mm","u":"KG","c":[["UNIDADE",1]]},"2110148":{"d":"FilmeR PET 40µm 620mm LUSO 6x750ml","u":"KG","c":[["UNIDADE",1]]},"2110250":{"d":"Capsula Pl Verde 1810 1PC Tet","u":"UN","c":[["PALETE",90000],["CAIXA",4500],["UNIDADE",1]]},"2110410":{"d":"Capsula Pl Amarela 1810 1PC Tet","u":"UN","c":[["PALETE",90000],["CAIXA",4500],["UNIDADE",1]]},"2110429":{"d":"Capsula Pl Vermelha 1810 1PC Tet","u":"UN","c":[["PALETE",90000],["CAIXA",4500],["UNIDADE",1]]},"2110454":{"d":"Rot PET CRUZEIRO 330ml 2024","u":"UN","c":[["CAIXA",34000],["UNIDADE",1]]},"2110472":{"d":"Rot PET CRUZEIRO 500ml 2024","u":"UN","c":[["CAIXA",28000],["UNIDADE",1]]},"2110473":{"d":"Rot PET LUSO 500ml 2024","u":"UN","c":[["CAIXA",28000],["UNIDADE",1]]},"2110474":{"d":"Rot PET LUSO 330ml 2024","u":"UN","c":[["CAIXA",34000],["UNIDADE",1]]},"2110475":{"d":"Rot PET LUSO 1,5L 2024","u":"UN","c":[["CAIXA",18000],["UNIDADE",1]]},"2110488":{"d":"Rot PET LUSO 330ml Kids 2024","u":"UN","c":[["CAIXA",34000],["UNIDADE",1]]},"2110489":{"d":"Rot PET LUSO 750ml Sport 2024","u":"UN","c":[["CAIXA",26000],["UNIDADE",1]]},"2110754":{"d":"Rot PET LUSO Fruta Limao 330ml 2024","u":"UN","c":[["UNIDADE",1]]},"2110763":{"d":"Rot PET LUSO Fruta Limao 500ml 2024","u":"UN","c":[["UNIDADE",1]]},"2110766":{"d":"Rot PET LUSO Fr FVerm 500ml 2024","u":"UN","c":[["UNIDADE",1]]},"2110767":{"d":"Rot PET LUSO Fr FVerm 1L 2024","u":"UN","c":[["UNIDADE",1]]},"2110773":{"d":"Rot PET LUSO Fr FVerm 2L 2024","u":"UN","c":[["UNIDADE",1]]},"2110774":{"d":"Rot PET LUSO Fr FVerm 330ml 2024","u":"UN","c":[["UNIDADE",1]]},"2110962":{"d":"Caixa RS BIB LUSO 10L 2024","u":"UN","c":[["PALETE",600],["UNIDADE",1]]},"2111318":{"d":"Preforma 30%RPET 11g Azul 72,9mm TO29/25","u":"UN","c":[["MAG",20736],["UNIDADE",1]]},"2111319":{"d":"Preforma 30%RPET 14,6gAzul 87,7mmTO29/25","u":"UN","c":[["MAG",16800],["UNIDADE",1]]},"2111320":{"d":"Preforma 30%RPET 8,5gAzul 65,3mm TO29/25","u":"UN","c":[["MAG",23688],["UNIDADE",1]]},"2111321":{"d":"Preforma30%RPET 23,5gAzul 100,7mmTO29/25","u":"UN","c":[["MAG",10296],["UNIDADE",1]]},"2111322":{"d":"Preforma 30%RPET 21gCristal 90mm PCO1810","u":"UN","c":[["MAG",15264],["UNIDADE",1]]},"2111323":{"d":"Preforma30%RPET 18,5gCristal 90mmPCO1810","u":"UN","c":[["MAG",15264],["UNIDADE",1]]},"2111324":{"d":"Preforma30%RPET28gCristal 105,1mmPCO1810","u":"UN","c":[["MAG",12480],["UNIDADE",1]]},"2111325":{"d":"Preforma30%RPET 43gCristal 148mm PCO1810","u":"UN","c":[["MAG",6768],["UNIDADE",1]]},"2111728":{"d":"FilmeR Retractil 60µm 530mm","u":"KG","c":[["UNIDADE",1]]},"2070775":{"d":"Acido Citrico Anidro FG","u":"KG","c":[["SACO",25]]},"2083742":{"d":"CP Wild Fruit-Up 3529000018 (VAL. 6M)","u":"KG","c":[["PALETE",1350],["UNIDADE",1]]},"2083743":{"d":"Aroma Wild Limao 3182000789","u":"KG","c":[["POTE",10],["UNIDADE",1]]},"2084596":{"d":"CP Wild Maca-Limao 3529100127 (VAL. 6M)","u":"KG","c":[["PALETE",1300],["UNIDADE",1]]},"2084601":{"d":"CP Wild Maca-Frutos Vermelhos 3529100131 (VAL.6M)","u":"KG","c":[["PALETE",1300],["UNIDADE",1]]},"2086120":{"d":"Aroma Wild Yellow Apple 3182080051","u":"KG","c":[["POTE",10],["UNIDADE",1]]},"2091054":{"d":"Fosfato Dissodico Alimentar","u":"KG","c":[["SACO",25],["UNIDADE",1]]},"2091055":{"d":"Fosfato Tripotassico Alimentar","u":"KG","c":[["SACO",25],["UNIDADE",1]]},"2093870":{"d":"Cloreto Sodio FG 25kg Saco","u":"KG","c":[["SACO",25],["UNIDADE",1]]},"2096141":{"d":"Aroma Doeh Multisense Sweet 839613 (VAL. 12M)","u":"KG","c":[["POTE",20],["UNIDADE",1]]},"2096144":{"d":"Aroma Doeh Multisense Mouth 841178 (VAL. 12M)","u":"KG","c":[["POTE",20],["UNIDADE",1]]},"2096216":{"d":"CP Wild Maca 35000473221153 (VAL. 6M)","u":"KG","c":[["PALETE",1150],["UNIDADE",1]]},"2097143":{"d":"Aroma Doeh Natural Pitaia 583473 (VAL. 6M)","u":"KG","c":[["POTE",20],["UNIDADE",1]]},"2097163":{"d":"Aroma Doeh Natural Melancia 586876 (VAL. 6M)","u":"KG","c":[["POTE",20],["UNIDADE",1]]},"2097266":{"d":"CP Doeh Maca Melancia Base 875544 (VAL. 2M)","u":"KG","c":[["POTE",20],["UNIDADE",1]]},"2105963":{"d":"Aroma Wild Frutos Vermelhos 3930004097 (VAL. 12M)","u":"KG","c":[["POTE",20],["UNIDADE",1]]},"2112065":{"d":"Separador Cartao  1200x800MM","u":"UN","c":[["PALETE",250],["UNIDADE",1]]},"2110775":{"d":"ROT PET Luso Fruta Limão 1L 2024","u":"UN","c":[["UNIDADE",1]]},"2110765":{"d":"Rot PET LUSO Fruta Melancia 1L 2021","u":"UN","c":[["UNIDADE",1]]},"2109491":{"d":"Aroma Wild Tahiti Lima 3930006641","u":"KG","c":[["POTE",10]]},"2103489":{"d":"Fita Impressão Termica Preta 50mmx450m","u":"UN","c":[["UNIDADE",1]]},"2060028":{"d":"Fita Auto Adesiva Transp 66mx50mm","u":"UN","c":[["CAIXA",36],["UNIDADE",1]]},"2093629":{"d":"Hipoclorito Sodio","u":"KG","c":[["POTE",25]]},"2110458":{"d":"Rot PET CRUZEIRO 1,5L 2024","u":"UN","c":[["CAIXA",18000],["UNIDADE",1]]},"2093493":{"d":"Ethyl Alcohol FG Liquid 96% 20kg Jerry","u":"KG","c":[["POTE",20],["UNIDADE",1]]},"2112488":{"d":"Rot PET LUSO 1,5L SDR","u":"","c":[["UNIDADE",1]]},"2112499":{"d":"Rot PET LUSO Fruta Melancia 1L SDR","u":"UN","c":[["UNIDADE",1]]},"2112500":{"d":"Rot PET LUSO Fruta Limao 2L SDR","u":"UN","c":[["UNIDADE",1]]},"2112503":{"d":"Rot PET LUSO Fruta Limao 1L SDR","u":"UN","c":[["UNIDADE",1]]},"2112504":{"d":"Rot PET LUSO 500ml SDR","u":"UN","c":[["UNIDADE",1]]},"2112506":{"d":"Rot PET LUSO Fruta Maca 1L SDR","u":"UN","c":[["UNIDADE",1]]},"2112508":{"d":"Rot PET LUSO 330ml Kids SDR","u":"UN","c":[["UNIDADE",1]]},"2112509":{"d":"Rot PET LUSO 330ml SDR","u":"UN","c":[["UNIDADE",1]]},"2112517":{"d":"Rot PET LUSO 750ml Sport SDR","u":"UN","c":[["UNIDADE",1]]},"2112524":{"d":"Rot PET LUSO Fruta Limao 330ml SDR","u":"UN","c":[["UNIDADE",1]]},"2112527":{"d":"Rot PET LUSO Fr FVerm 500ml SDR","u":"UN","c":[["UNIDADE",1]]},"2112529":{"d":"Rot PET LUSO Fr FVerm 1L SDR","u":"UN","c":[["UNIDADE",1]]},"2112539":{"d":"Rot PET LUSO Fruta Limao 500ml SDR","u":"UN","c":[["UNIDADE",1]]},"2112540":{"d":"Rot PET LUSO Fr FVerm 2L SDR","u":"UN","c":[["UNIDADE",1]]},"2112541":{"d":"Rot PET LUSO Fr FVerm 330ml SDR","u":"UN","c":[["UNIDADE",1]]},"2112543":{"d":"Rot PET CRUZEIRO 330ml SDR","u":"UN","c":[["UNIDADE",1]]},"2112549":{"d":"Rot PET CRUZEIRO 1,5L SDR","u":"UN","c":[["UNIDADE",1]]},"2112550":{"d":"Rot PET CRUZEIRO 500ml SDR","u":"UN","c":[["UNIDADE",1]]},"2112611":{"d":"FilmeR PET 40µm 620mm LUSO 6x750ml SDR","u":"KG","c":[["UNIDADE",1]]},"2113161":{"d":"FilmeR PET 50µm 500mm LUSO 6x330 Jun SDR","u":"KG","c":[["UNIDADE",1]]},"2113162":{"d":"FilmeR PET 50µm 570mm LUSO 6x500ml SDR","u":"KG","c":[["UNIDADE",1]]},"2113431":{"d":"Filme PET 50µm LUSO Fruta Maca 4x1L 2025 SDR","u":"KG","c":[["UNIDADE",1]]},"2113432":{"d":"Filme PET 50µm LUSO Fr FVerm 4x1L 2025 SDR","u":"KG","c":[["UNIDADE",1]]},"2113433":{"d":"Filme PET 50µm LUSO Fr Melancia 4x1L 25 SDR","u":"KG","c":[["UNIDADE",1]]},"2113434":{"d":"Filme PET 50µm LUSO Fruta Limao 4x1L 25 SDR","u":"KG","c":[["UNIDADE",1]]},"2113061":{"d":"Caixa RS BIB LUSO 10L 2025","u":"UN","c":[["PALETE",600],["UNIDADE",1]]},"2113152":{"d":"Pega Filme PET LUSO 6x1,5L PT SDR","u":"UN","c":[["UNIDADE",1]]}};
-const DEPS={"A01C":["2059817","2059819","2091033","2091034","2091499","2092010","2093623","2097404","2105254","2106566","2106567","2106568","2106569","2106598","2106600","2106601"],"A03C":["2059816","2060029","2060256","2078396","2086623","2088405","2088406","2088417","2088635","2090924","2091015","2091784","2094594","2094694","2094695","2103489","2106591","2106592","2108249","2108397","2108838","2110148","2110458","2110475","2110489","2111728","2112065"],"A04C":["2078396","2086923","2088507","2105281","2106546","2106547","2106549","2106574","2106588","2106589","2106599","2107007"],"A07C":["2093557","2094585","2103059","2110962"],"AXAR":["2108249"]};
 // ---------- unidades de contagem vindas do Excel (8/12; por depósito a 9/12) ----------
 var UNK='se-v3-un',UNX=null;
 try{UNX=JSON.parse(localStorage.getItem(UNK)||'null');
@@ -4431,7 +4431,6 @@ const guardarCC=()=>{try{localStorage.setItem('se-cc',JSON.stringify(PARAM))}cat
 const um=l=>l.umb==='KG'?'kg':'un';
 
 // ---------- dados ----------
-function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 // Unidades por material + depósito (9/12): BASE['2108249@A03C'] = linhas do Excel com Depósitos preenchido (prioridade);
 // BASE['2108249'] = linhas com Depósitos vazio (todos os outros depósitos). VAR[material][depósito] = chave a usar.
 const VAR={'2108249':{A03C:'2108249@A03C',A06C:'2108249@A06C;AXAR',AXAR:'2108249@A06C;AXAR'}};
@@ -4440,16 +4439,8 @@ function chaveBase(l){const v=VAR[l.mat];return v&&v[l.dep]?v[l.dep]:l.mat}
 const baseMat=m=>BASE[m]||BASE[Object.keys(BASE).find(k=>k.startsWith(m+'@'))]||null;
 function unidades(l){const b=BASE[chaveBase(l)];let c=(b&&b.c||[]).map(([u,f])=>({u,f}));if(!c.some(x=>x.u==='UNIDADE'))c.push({u:'UNIDADE',f:1});
   c.sort((a,b)=>b.f-a.f);const n=c.length;return c.map((x,i)=>({...x,lab:x.u==='UNIDADE'?(l.umb==='KG'?'Quilos':n>1?'Unidades soltas':'Unidades'):(UNL[x.u]||x.u),ord:i,extra:i>0&&x.u!=='UNIDADE'}))}
-function sapSim(dep,mat,umb,us){const h=hash(dep+mat);const g=us.filter(x=>x.f>1);
-  if(g.length){let s=(1+h%6)*g[0].f;if(g[1])s+=((h>>3)%5)*g[1].f;if((h>>5)%3)s+=h%97;return s}
-  return umb==='KG'?Math.round(((h%1500)+40+(h%10)/10)*10)/10:(h%900)+10}
 let seq=1;
 function novaLinha(o){return Object.assign({id:seq++,nl:0,dep:'',mat:'',desc:'',lote:'',umb:'UN',sap:0,estado:'Por contar',det1:'',qtd1:null,det2:'',qtd2:null,final:null,dif:null,obs:'',aprov:false,aprovPor:'',exp:false,dataExp:null,naoPrev:false,corrige:null,por:'',em:null},o)}
-function linhasExcel(){const L=[];for(const [dep,cods] of Object.entries(DEPS))for(const cod of cods){let mat=String(cod),lote='';
-  const m=mat.match(/^(\d{7})([A-Z])$/);if(m)mat=m[1];
-  const b=BASE[chaveBase({mat,dep})]||baseMat(mat)||{d:'',u:'UN'};const l=novaLinha({nl:L.length+1,dep,mat,desc:b.d,lote,umb:b.u==='KG'?'KG':'UN'});l.sap=sapSim(dep,cod,l.umb,unidades(l));L.push(l);
-  // exemplo de duas linhas iguais no MB52 (mesmo material, depósito e lote): contam-se em separado
-  if(dep==='A03C'&&cod==='2088405'){const d=novaLinha({nl:L.length+1,dep,mat,desc:b.d,lote,umb:l.umb});d.sap=sapSim(dep,cod+'#2',d.umb,unidades(d));L.push(d)}}return L}
 // n.º de linhas do MB52 com o mesmo material, lote e depósito (para as distinguir no ecrã)
 const gemeas=l=>S.L.filter(x=>x.dep===l.dep&&x.mat===l.mat&&x.lote===l.lote&&!x.corrige&&!x.naoPrev);
 const linhaTxt=l=>{const g=gemeas(l);return g.length>1&&l.nl?'Linha '+l.nl+' da MB52':''};
@@ -4467,8 +4458,8 @@ function carregar(){try{const o=JSON.parse(localStorage.getItem('se-v3-proto')||
 
 // ---------- contagem ----------
 const ro=()=>S.sel&&(S.sel.aprov||S.sel.exp);
-const valido=(t,umb)=>!t||/^\d+([.,]\d{1,3})?$/.test(t);
-const val=t=>t?parseFloat(t.replace(',','.')):0;
+const valido=(t,umb)=>!t||(umb==='KG'?/^\d+([.,]\d{1,3})?$/:/^\d+$/).test(t);
+const val=t=>{const n=t?parseFloat(t.replace(',','.')):0;return isNaN(n)?0:n};
 const totalUn=()=>S.un.reduce((s,u)=>s+val(u.txt)*u.f,0);
 const snap=()=>S.un.map(u=>u.k+':'+u.txt).join(';')+'|'+S.obs;
 const sujo=()=>S.sel&&!ro()&&snap()!==S.orig;
@@ -4520,7 +4511,7 @@ const hh=d=>{d=new Date(d);const p=n=>String(n).padStart(2,'0');return p(d.getHo
 // Erros e mensagens que pedem uma ação continuam em faixa fixa (S.msg, S.msgA, caixas).
 let _tT=null;
 // Sem ação: imita o Notify() nativo do Power Apps (faixa no topo, verde, 5 s, ✕). Com ação (Desfazer): aviso em baixo (cmpToast), 10 s.
-function vEstado(){const e=S.est;if(!e)return '';if(!e.ac)return `<div class="notif" data-toast>${ic('ok','var(--Ok)',1)}<span>${esc(e.tx)}</span><button class="bi s" data-a="estFechar" aria-label="Fechar aviso">${ic('fechar','currentColor')}</button></div>`;return `<div class="toast" data-toast>${ic('ok','currentColor',1)}<span>${esc(e.tx)}</span>${e.ac?`<button class="b sub" data-a="estAc">${e.ac}</button>`:''}<button class="bi s" data-a="estFechar" aria-label="Fechar aviso">${ic('fechar','currentColor')}</button></div>`}
+function vEstado(){const e=S.est;if(!e)return '';if(!e.ac)return `<div class="notif" data-toast role="region" aria-label="Aviso">${ic('ok','var(--Ok)',1)}<span>${esc(e.tx)}</span><button class="bi s" data-a="estFechar" aria-label="Fechar aviso">${ic('fechar','currentColor')}</button></div>`;return `<div class="toast" data-toast>${ic('ok','currentColor',1)}<span>${esc(e.tx)}</span>${e.ac?`<button class="b sub" data-a="estAc">${e.ac}</button>`:''}<button class="bi s" data-a="estFechar" aria-label="Fechar aviso">${ic('fechar','currentColor')}</button></div>`}
 function agendarToast(){clearTimeout(_tT);const e=S.est;if(!e||e.pausa)return;_tT=setTimeout(()=>{if(S.est===e){S.est=null;renderCamadas()}},e.ac?10000:5000)}
 function toast(tx,ac,fn){S.est={tx,ac,fn,h:new Date()};anunciar(ac?String(tx).replace(/[.!?…]\s*$/,'')+'. '+ac+' disponível.':tx);setTimeout(agendarToast,0)}
 function anunciar(t,a){const el=document.getElementById(a?'vivoA':'vivo');el.textContent='';setTimeout(()=>el.textContent=t,30)}
@@ -4573,7 +4564,7 @@ function vContar(){if(!S.L.length)return vazio('vazio','Ainda não há linhas pa
   const f=k=>k==='Todos'?base.length:base.filter(l=>l.estado===k).length;
   const lista=`<div class="lista"><div class="ferrQ"><label class="rotq" for="q">Procurar</label><div class="pesq">${ic('procurar','var(--Texto3)')}<input class="inp" id="q" type="search" value="${esc(S.q)}" placeholder="Ex.: 2088507, cápsula ou 230mm" aria-describedby="qA" autocomplete="off"></div><span class="sr" id="qA">Código, descrição ou lote</span></div><div class="ferr"><div class="seg" role="group" aria-label="Filtrar por estado">${[['Todos','Todos'],['Por contar','Por contar'],['Recontar','Por recontar'],['Contado','Contados']].map(([k,t])=>`<button data-a="filtro" data-v="${k}" aria-pressed="${S.filtro===k}"><span class="n num">${f(k)}</span><span>${t}</span></button>`).join('')}</div>
    <div class="linha" style="gap:16px"><span class="leg c3" aria-live="polite" style="flex:1 0 auto;white-space:nowrap">${itens.length===D.length?D.length+' linhas':itens.length+' de '+D.length}</span><span class="ordg"><label for="ordC" class="leg c2">Ordenar por</label><select id="ordC" class="inp sel" data-a="ordC">${[['desc','Descrição'],['cod','Código']].map(([k,t])=>`<option value="${k}" ${S.ordC===k?'selected':''}>${t}</option>`).join('')}</select></span></div></div>
-   ${itens.length?`<ul class="itens" aria-label="Materiais do depósito">${itens.map(l=>`<li><button class="it${S.sel&&S.sel.id===l.id?' sel':''}" data-a="abrir" data-v="${l.id}" aria-label="${esc(l.desc+', '+l.mat+', '+(l.lote?'lote '+l.lote:'sem lote')+(linhaTxt(l)?', '+linhaTxt(l):'')+', '+(l.exp?'exportado':l.estado)+(l.pend?', por enviar':'')+(S.sel&&S.sel.id===l.id?', aberto':''))}"><span class="tx"><span class="l1">${esc(l.desc)}</span><span class="l2"><span class="cod">${esc(l.mat)}</span>${l.lote?' · Lote '+esc(l.lote):''}${linhaTxt(l)?' · '+linhaTxt(l):''}${l.pend?' · <b style="color:var(--Aviso)">por enviar</b>':''}${l.corrige?' · Correção':''}${l.naoPrev?' · Não previsto':''}${S.ult&&S.ult.id===l.id?' · guardado agora':''}</span></span>${chip(l.exp?'Exportado':l.estado)}</button></li>`).join('')}</ul>`
+   ${itens.length?`<ul class="itens" aria-label="Materiais do depósito">${itens.map(l=>`<li><button class="it${S.sel&&S.sel.id===l.id?' sel':''}" data-a="abrir" data-v="${l.id}"${S.sel&&S.sel.id===l.id?' aria-current="true"':''}><span class="tx"><span class="l1">${esc(l.desc)}</span><span class="l2"><span class="cod">${esc(l.mat)}</span>${l.lote?' · Lote '+esc(l.lote):''}${linhaTxt(l)?' · '+linhaTxt(l):''}${l.pend?' · <b style="color:var(--Aviso)">por enviar</b>':''}${l.corrige?' · Correção':''}${l.naoPrev?' · Não previsto':''}${S.ult&&S.ult.id===l.id?' · guardado agora':''}</span></span>${chip(l.exp?'Exportado':l.estado)}</button></li>`).join('')}</ul>`
    :`<div class="vazio" style="padding-top:32px"><span class="selo">${ic('procurar','currentColor')}</span><h2 aria-live="polite" style="font-size:var(--fs-corpo)">${q?'Nenhum material corresponde a “'+esc(S.q)+'” em '+S.dep:'Não há materiais com este estado.'}</h2><div class="linha" style="justify-content:center">${S.filtro!=='Todos'?'<button class="b" data-a="filtro" data-v="Todos">Mostrar todos os estados</button>':''}${S.q?'<button class="b" data-a="limparQ">Limpar pesquisa</button>':''}</div>${S.q?'<button class="b" data-a="novo" id="btnNovo2">'+ic('mais','currentColor',1)+'Material que não está na lista</button>':''}
      ${outros.length?`<div class="leg c2">Encontrado noutro depósito:</div>${outros.map(([d,g])=>`<button class="b" data-a="outroDep" data-v="${d}">Está em ${d} (${g.length})</button>`).join('')}`:''}</div>`}
    <div class="novoRod" style="padding:12px;border-top:1px solid var(--Divisor);box-sizing:border-box;display:flex;align-items:center"><button class="b sub" data-a="novo" id="btnNovo">${ic('mais','currentColor',1)}Material que não está na lista</button></div></div>`;
@@ -4590,7 +4581,7 @@ function notaD(l,t){const d=t-l.sap,cont=S.un.some(u=>u.txt);
   if(l.sap>0&&t>l.sap*5)return gr&&val(gr.txt)*gr.f>l.sap*5?'Valor muito alto: '+Math.round(t/l.sap)+' vezes o stock SAP. Confirme as '+num(val(gr.txt))+' <b>'+esc(gr.lab)+'</b> (1 = '+num(gr.f)+' '+um(l)+').':'Valor muito alto: '+Math.round(t/l.sap)+' vezes o stock SAP. Confirme a unidade.';
   if(l.sap>0&&cont&&t>0&&t<l.sap/5)return 'Valor muito baixo: só '+Math.max(1,Math.round(t/l.sap*100))+' % do stock SAP. Falta um zero ou é outra unidade?';
   return l.estado!=='Recontar'&&cont&&Math.abs(d)>Math.abs(l.sap)*TOL/100?'Acima de ±'+TOL+' %: ao guardar, fica por recontar.':''}
-function vTrio(){const l=S.sel,t=totalUn(),d=t-l.sap,cont=S.un.some(u=>u.txt),u=um(l),fora=cont&&Math.abs(d)>Math.abs(l.sap)*TOL/100,cls=!cont?'':fora?'aviso':'ok';
+function vTrio(){const l=S.sel,t=totalUn(),d=t-l.sap,cont=S.un.some(u=>u.txt)&&S.un.every(u=>valido(u.txt,l.umb)),u=um(l),fora=cont&&Math.abs(d)>Math.abs(l.sap)*TOL/100,cls=!cont?'':fora?'aviso':'ok';
   // VIS-04 (9/12): antes do primeiro valor, só uma linha compacta; o cartão SAP / Contado / Diferença aparece quando há contagem.
   if(!cont)return `<div class="sapc" id="trio"><span class="rot">Stock SAP</span><span class="v">${num(l.sap)} <small class="c2" style="font-size:var(--fs-sec);font-weight:400">${u}</small></span><span class="leg c3">Tolerância ±${TOL} %</span></div>`;
   const pct=l.sap?(Math.abs(d)/l.sap*100).toFixed(1).replace('.',','):'';
@@ -4600,21 +4591,21 @@ function vTrio(){const l=S.sel,t=totalUn(),d=t-l.sap,cont=S.un.some(u=>u.txt),u=
 function vDetalhe(){const l=S.sel,R=ro(),t=totalUn(),cont=S.un.some(u=>u.txt),u=um(l);
   const unH=S.un.map((x,i)=>{if(x.extra&&!S.maisOp&&!x.txt)return '';const err=!valido(x.txt,l.umb);return `<div class="unw"><div class="un"><div class="r"><div class="forte">${x.lab}${S.locais>1?' · local '+x.local:''}</div>${x.f===1?(l.umb==='KG'?'<div class="leg c3">Pode ter decimais, ex.: 412,5</div>':S.un.filter(y=>y.local===x.local).length>1?'<div class="leg c3">Paletes incompletas e caixas abertas</div>':''):'<div class="leg c3">1 '+x.lab.toLowerCase().replace(/s$/,'')+' = '+num(x.f)+' '+u+'</div>'}</div>
    ${R?'':`<button class="bi t48" data-a="passo" data-v="${i}" data-s="-1" aria-label="Menos ${x.lab.toLowerCase()}${S.locais>1?' (local '+x.local+')':''}" ${val(x.txt)<=0?'disabled':''}>${ic('menos')}</button>`}
-   <input class="inp q${err?' err':''}" id="un${i}" data-un="${i}" inputmode="decimal" placeholder="0" value="${esc(x.txt)}" ${R?'readonly':''} aria-label="${x.lab}${S.locais>1?', local '+x.local:''}${x.f!==1?', 1 = '+num(x.f)+' '+u:''}" ${err?`aria-invalid="true" aria-describedby="e${i}"`:''} autocomplete="off">
+   <input class="inp q${err?' err':''}" id="un${i}" data-un="${i}" inputmode="${l.umb==='KG'?'decimal':'numeric'}" placeholder="0" value="${esc(x.txt)}" ${R?'readonly':''} aria-label="${x.lab}${S.locais>1?', local '+x.local:''}${x.f!==1?', 1 = '+num(x.f)+' '+u:''}" ${err?`aria-invalid="true" aria-describedby="e${i}"`:''} autocomplete="off">
    ${R?'':`<button class="bi t48" data-a="passo" data-v="${i}" data-s="1" aria-label="Mais ${x.lab.toLowerCase()}${S.locais>1?' (local '+x.local+')':''}">${ic('mais')}</button>`}
    <span class="subt num" id="s${i}">${x.f!==1&&val(x.txt)>0?'= '+num(val(x.txt)*x.f)+' '+u:''}</span></div>
-   ${err?`<div class="errl" id="e${i}">${ic('erro',COR.erro,1)}Escreva um número com até 3 casas decimais. Ex.: 412,5.</div>`:''}</div>`}).join('');
+   ${err?`<div class="errl" id="e${i}">${ic('erro',COR.erro,1)}${l.umb==='KG'?'Escreva um número com até 3 casas decimais. Ex.: 412,5.':'Escreva um número inteiro, sem decimais. Ex.: 12.'}</div>`:''}</div>`}).join('');
   const temCorr=S.L.some(x=>x.corrige===l.id);
   return `<div class="dbar"><button class="b sub voltar" data-a="voltar" id="btnVoltarL" aria-label="Voltar à lista de ${esc(l.dep)}">← Lista</button></div><div class="detc">
    <div class="dcab"><div class="linha" style="gap:12px"><span class="forte mono c2">${esc(l.mat)}</span>${chip(l.exp?'Exportado':l.estado)}</div>
-   <h2 id="detT" tabindex="-1" aria-live="polite">${esc(l.desc)}</h2><div class="meta"><span>${l.lote?'Lote <b>'+esc(l.lote)+'</b>':'<b>Sem lote</b>'}</span><span>Unidade base <b>${u}</b></span><span>Depósito <b>${esc(l.dep)}</b></span>${linhaTxt(l)?`<span><b>${linhaTxt(l)}</b> · conta-se em separado</span>`:''}${l.final!=null&&l.por?`<span>Última contagem <b>${esc(l.por)} · ${fmtD(l.em).slice(0,5)} ${fmtD(l.em).slice(11)}</b></span>`:''}</div></div>
+   <h2 id="detT" role="heading" aria-level="1" tabindex="-1" aria-live="polite">${esc(l.desc)}</h2><div class="meta"><span>${l.lote?'Lote <b>'+esc(l.lote)+'</b>':'<b>Sem lote</b>'}</span><span>Unidade base <b>${u}</b></span><span>Depósito <b>${esc(l.dep)}</b></span>${linhaTxt(l)?`<span><b>${linhaTxt(l)}</b> · conta-se em separado</span>`:''}${l.final!=null&&l.por?`<span>Última contagem <b>${esc(l.por)} · ${fmtD(l.em).slice(0,5)} ${fmtD(l.em).slice(11)}</b></span>`:''}</div></div>
    ${S.msg?banner(S.msg,S.falhaGravar?'<button class="b" data-a="tentar">Tentar de novo</button>':''):''}
    ${R?caixa('info',l.exp?'Linha exportada':'Linha aprovada',l.exp?'Esta linha já foi exportada no ficheiro de acertos a '+fmtD(l.dataExp).slice(0,10)+'. Para a corrigir, crie uma correção: conte de novo e o acerto sai só com a diferença.'+(temCorr?' Já existe uma correção desta linha.':''):'Esta linha está aprovada para acerto. Para mudar a contagem, retire primeiro a aprovação.',
      l.exp?(temCorr?'':'<button class="b" data-a="corrigir">Corrigir contagem</button>'):'<button class="b" data-a="retirar1">Retirar aprovação</button>'):''}
    ${R?'':unCaixaDet(l)}
    ${l.estado==='Recontar'&&!R?caixa('aviso','Recontagem pedida','A 1.ª contagem deu '+num(l.qtd1)+' '+u+' para um stock SAP de '+num(l.sap)+'. Conte de novo e registe a 2.ª contagem.'):''}
    ${vTrio()}
-   <section class="cartao" aria-labelledby="qT"><div class="ctit" style="padding:16px 24px 0"><h3 id="qT">${l.estado==='Recontar'?'2.ª contagem':'Quantas encontrou?'}</h3>${cont&&!R?'<button class="b sub" data-a="limpar">Limpar</button>':''}</div>
+   <section class="cartao" aria-labelledby="qT"><div class="ctit" style="padding:16px 24px 0"><h2 id="qT">${l.estado==='Recontar'?'2.ª contagem':'Quantas encontrou?'}</h2>${cont&&!R?'<button class="b sub" data-a="limpar">Limpar</button>':''}</div>
    <div class="unc" role="group" aria-labelledby="qT">${unH}</div>
    ${R?'':`<div class="linha" style="padding:8px 16px 12px;border-top:1px solid var(--Divisor)"><button class="b sub" data-a="maisOp" aria-expanded="${!!S.maisOp}">${ic(S.maisOp?'chevBaixo':'abrir','currentColor',1)}Outra unidade ou outro local</button>${S.maisOp?`<span class="leg c3" style="flex:1 1 100%;order:9;padding:0 8px">${S.un.some(u=>u.extra)?'Caixas aparecem acima. ':''}Use outro local só se o material estiver em dois sítios.</span><button class="b sub" data-a="local">${ic('mais','currentColor',1)}Outro local</button>${S.locais>1?`<button class="b sub" data-a="tirarLocal">Remover local ${S.locais}</button><span class="leg c3">O total soma os ${S.locais} locais.</span>`:''}`:''}</div>`}</section>
    <div class="campo"><label for="obs">Observação <span class="c3" style="font-weight:400">(opcional)</span></label><textarea class="inp" id="obs" maxlength="250" placeholder="${R?'':'Ex.: palete danificada ou material fora do sítio'}" ${R?'readonly':''}>${esc(S.obs)}</textarea>
@@ -4760,7 +4751,6 @@ function vFicheiros(){return `<section class="cartao pad" aria-labelledby="fichT
 // ---------- Fluent UI Web Components (10/12) ----------
 // Os modelos continuam a escrever HTML simples (button.b, input.inp, .chip, .caixa…); FL() troca-os pelos componentes
 // Fluent 2 oficiais (@fluentui/web-components) antes de entrarem no ecrã. Os eventos (data-a, input, change) continuam iguais.
-const FLB={pri:'primary',sub:'transparent'};
 function flCopia(de,para,fora=[]){for(const a of de.attributes)if(!fora.includes(a.name))para.setAttribute(a.name,a.value)}
 function flClasses(el,tirar){return [...el.classList].filter(c=>!tirar.includes(c)).join(' ')}
 function FL(root){
@@ -4836,7 +4826,11 @@ function flFicheiro(inp){let x=document.getElementById(inp.id);if(x&&!x.isConnec
 function pinta(el,html){const t=document.createElement('template');t.innerHTML=html;FL(t.content);el.replaceChildren(t.content);flDepois(el)}
 function pintaFora(el,html){const t=document.createElement('template');t.innerHTML=html;FL(t.content);const n=t.content.firstElementChild;el.replaceWith(t.content);if(n)flDepois(n.parentElement||document)}
 // Depois de entrar no documento: teclado numérico nos campos de quantidade, diálogos abertos.
-function flDepois(el){el.querySelectorAll('fluent-text-input[inputmode],fluent-text-input[enterkeyhint]').forEach(i=>{const c=i.control;if(c){if(i.getAttribute('inputmode'))c.inputMode=i.getAttribute('inputmode');if(i.getAttribute('enterkeyhint'))c.enterKeyHint=i.getAttribute('enterkeyhint')}});
+function flAria(el){// ARIA que o componente Fluent só aceita no elemento interno (não no hospedeiro)
+  customElements.whenDefined('fluent-button').then(()=>requestAnimationFrame(()=>{
+    el.querySelectorAll('fluent-dropdown[id]').forEach(d=>{const lb=document.querySelector('label[for="'+d.id+'"]'),b=d.querySelector('button[role=combobox]');if(b&&lb&&!b.hasAttribute('aria-label'))b.setAttribute('aria-label',lb.textContent.trim())});
+    el.querySelectorAll('fluent-button[aria-expanded]').forEach(h=>{const v=h.getAttribute('aria-expanded'),b=h.shadowRoot&&h.shadowRoot.querySelector('button');h.removeAttribute('aria-expanded');if(b)b.setAttribute('aria-expanded',v)})}))}
+function flDepois(el){flAria(el);el.querySelectorAll('fluent-text-input[inputmode],fluent-text-input[enterkeyhint]').forEach(i=>{const c=i.control;if(c){if(i.getAttribute('inputmode'))c.inputMode=i.getAttribute('inputmode');if(i.getAttribute('enterkeyhint'))c.enterKeyHint=i.getAttribute('enterkeyhint')}});
   el.querySelectorAll('fluent-dialog').forEach(d=>{if(!d.dialog||!d.dialog.open)d.show()})}
 // Fechar um diálogo com Esc chega aqui como "toggle": a app trata como Cancelar.
 document.addEventListener('toggle',e=>{if(e.target&&e.target.tagName==='FLUENT-DIALOG'&&e.detail&&e.detail.newState==='closed'&&S.dlg&&document.contains(e.target)){A.dlgNao();render()}},true);
@@ -4847,7 +4841,7 @@ function render(){const a=document.activeElement,id=a&&a.id,ac=a&&(a.control||a)
   const tabs=[['importar',pronto()?'Importar':'Começar','tabImportar'],['contar','Contar','tabContar'],['acertos','Acertos','tabAcertos']];
   const SEC=['deps','novo','acerto','ficheiro'].includes(S.ecra);
   if(SEC){pinta(document.getElementById('app'),vSec());renderCamadas();if(id){const e=document.getElementById(id);if(e&&e!==document.activeElement){e.focus();try{if(ss!=null)(e.control||e).setSelectionRange(ss,se)}catch(x){}}}return}
-  pinta(document.getElementById('app'),`<header class="topo">${LOGO?`<span class="logo" role="img" aria-label="HEINEKEN">${LOGO}</span><span class="sep" aria-hidden="true"></span>`:''}<span class="nome" aria-label="StockEdge"><b>Stock</b>Edge</span><nav class="tabs" aria-label="Secções">${tabs.map(([k,t,i])=>`<button class="tab" data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''} ${k!=='importar'&&!pronto()?`aria-disabled="true" title="${motivoBloq()}"`:''}>${ic(i)}<span>${t}</span></button>`).join('')}</nav><span class="contaG"><button class="defb" data-a="menu" data-v="def" aria-label="Definições" title="Definições" aria-haspopup="dialog" aria-expanded="${S.menu==='def'}" id="btnDef">${ic('def')}</button></span></header>
+  pinta(document.getElementById('app'),`<header class="topo">${LOGO?`<span class="logo" role="img" aria-label="HEINEKEN">${LOGO}</span><span class="sep" aria-hidden="true"></span>`:''}<span class="nome" aria-label="StockEdge"><b>Stock</b>Edge</span><nav class="tabs" aria-label="Secções">${tabs.map(([k,t,i])=>`<button class="tab" data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''} ${k!=='importar'&&!pronto()?`aria-disabled="true" title="${motivoBloq()}"`:''}>${ic(i)}<span>${t}</span></button>`).join('')}</nav><span class="contaG"><button class="defb" data-a="menu" data-v="def" aria-label="Definições" title="Definições" aria-haspopup="dialog" ${S.menu==='def'?'data-aberto="1"':''} id="btnDef">${ic('def')}</button></span></header>
    <main class="e-${S.ecra}${S.ecra==='contar'&&S.sel&&S.painelAberto?' ab':''}">${S.ecra==='importar'?vImportar():S.ecra==='contar'?vContar():vAcertos()}</main><nav class="navb" aria-label="Secções">${tabs.map(([k,t,i])=>`<button data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''} ${k!=='importar'&&!pronto()?`aria-disabled="true" title="${motivoBloq()}"`:''}>${ic(i)}<span>${t}</span></button>`).join('')}</nav>`);
   renderCamadas();
   if(id){const e=document.getElementById(id);if(e&&e!==document.activeElement){e.focus();try{if(ss!=null)(e.control||e).setSelectionRange(ss,se)}catch(x){}}}}
@@ -4928,7 +4922,6 @@ const A={
  abrirContagem:()=>{const l=S.L.find(x=>x.id===S.abrirA);S.ecra='contar';abrir(l)},
  como:()=>{S.comoAberto=!S.comoAberto},
  comoA:()=>{S.comoA=!S.comoA},
- atualizar:v=>{const b=document.activeElement&&document.activeElement.id||'btnAtualizar';if(semRede()){toast('Sem rede: os dados não foram atualizados. As contagens deste dispositivo continuam guardadas.');return}S.carregando=true;render();setTimeout(()=>{S.carregando=false;S.lido=Date.now();toast('Dados atualizados às '+hh(S.lido)+'.');render();foco('#'+b)},600)},
 };
 const mailOk=v=>!v||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 function guardaMail(v){EU.email=String(v||'').trim().slice(0,80);try{localStorage.setItem('se-email',EU.email)}catch(x){}}
@@ -5031,14 +5024,13 @@ function lerMB52(file){if(!/\.xlsx$/i.test(file.name)){S.impFalhou='O ficheiro t
  fr.onload=()=>{try{const R=mbProcessar(fr.result);if(R.erros.length)throw new Error(R.erros.slice(0,3).join(' ')+(R.erros.length>3?' (e mais '+(R.erros.length-3)+')':''));
   const L=R.linhas.map((x,i)=>{const b=BASE[chaveBase({mat:x.mat,dep:x.dep})]||baseMat(x.mat);return novaLinha({nl:x.linha,dep:x.dep,mat:x.mat,desc:x.desc||(b&&b.d)||'',lote:x.lote,umb:x.umb,umbS:x.umbS,sap:x.sap,centro:x.centro})});
   for(const d of new Set(L.map(l=>l.dep)))if(!PARAM[d])PARAM[d]={cc:''};guardarCC();
-  const semB=new Set(L.filter(l=>!BASE[chaveBase(l)]&&!baseMat(l.mat)).map(l=>l.mat)).size;
   const kk=l=>l.dep+'|'+l.mat+'|'+l.lote;
   const contadas=S.L.filter(l=>l.final!=null||l.exp||l.naoPrev||l.corrige);let mant=0,re=false,F=L;
   if(S.imp&&contadas.length){re=true;const ant={};for(const l of contadas)(ant[kk(l)]=ant[kk(l)]||[]).push(l);
    F=L.map(n=>{const o=(ant[kk(n)]||[]).shift();if(!o)return n;mant++;if(!o.exp)Object.assign(o,{nl:n.nl,sap:n.sap,desc:n.desc||o.desc,umb:n.umb,umbS:n.umbS,centro:n.centro});return o});
    for(const a of Object.values(ant))F.push(...a)}
   if(!re)S.mes=mesAtual();
-  importar(F,file.name,'mb52');S.imp.centro=R.centro;S.imp.linhas=L.length;if(re)S.imp.re=true;const rr=re?reconciliar():null;S.impFalhou=null;S.lendo=false;
+  importar(F,file.name,'mb52');S.imp.centro=R.centro;S.imp.linhas=L.length;if(re)S.imp.re=true;if(re)reconciliar();S.impFalhou=null;S.lendo=false;
   const av=[re?mant+' contagens já feitas foram mantidas.':''].filter(Boolean).concat(R.avisos);
   S.avImp=R.avisos.length?R.avisos:null;
   S.msg=re?{t:'info',ti:'MB52 reimportada: '+L.length+' linhas',tx:av.slice(0,2).join(' ')}:null;
@@ -5052,8 +5044,14 @@ const EN=window.__EN||{};const NUMRE=/\d[\d,.   ]*\d|\d/g;
 const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT']);
 const SEPS=[' · ',' — ','… ',': ','. ',', ','; ',' – '];
 function trK(s){const nums=[];const k=s.replace(NUMRE,m=>{nums.push(m);return '{n}'});const v=EN[k];if(v==null)return null;let i=0;return v.replace(/\{n\}/g,()=>nums[i++]??'')}
+// Frases com partes variáveis (nomes, datas, códigos) que o dicionário fixo não apanha
+const PADROES=[[/^Importada a (.+?) por (.+)$/,'Imported on $1 by $2'],[/^Ficheiro (\S+\.xlsx?)$/i,'File $1'],[/^(\S+) sem centro de custo\.?$/,'$1 has no cost centre.'],
+ [/^Escolher ficheiro MB52 \(\.xlsx\)$/,'Choose MB52 file (.xlsx)'],[/^Importar outra MB52$/,'Import another MB52'],
+ [/^StockEdge ([\d.]+) · os dados ficam só neste aparelho\.?$/,'StockEdge $1 · data stays only on this device.'],
+ [/^Contagem por guardar\.?$/,'Count not saved yet.'],[/^Sem alterações por guardar\.?$/,'No unsaved changes.']];
 function tr(s){if(S.idioma!=='en'||!s)return s;const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);const core=m[2];if(!core||!/[A-Za-zÀ-ÿ]/.test(core))return s;
-  let r=trK(core);if(r==null&&/[.!?:…]$/.test(core)){const t=trK(core.slice(0,-1));if(t!=null)r=/[.!?:…]$/.test(t)?t:t+core.slice(-1)}
+  let r=trK(core);if(r==null)for(const [re,to] of PADROES)if(re.test(core)){r=core.replace(re,to);break}
+  if(r==null&&/[.!?:…]$/.test(core)){const t=trK(core.slice(0,-1));if(t!=null)r=/[.!?:…]$/.test(t)?t:t+core.slice(-1)}
   const lead=core.match(/^([·,—–]\s+)([\s\S]+)$/);if(r==null&&lead){const t=tr(lead[2]);if(t!==lead[2])r=lead[1]+t}
   if(r==null){r=core;for(const sep of SEPS){if(core.includes(sep)){const parts=core.split(sep);const t=parts.map(p=>p?tr(p):p);if(t.some((x,i)=>x!==parts[i])){r=t.map((x,i)=>i<t.length-1&&sep==='. '?x.replace(/[.]$/,''):x).join(sep);break}}}}
   return m[1]+r+m[3]}
