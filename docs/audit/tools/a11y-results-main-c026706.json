@@ -1,0 +1,184 @@
+{
+ "mobile:start": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "n": 1,
+   "help": "Elements must only use supported ARIA attributes",
+   "t": [
+    "#btnDef"
+   ]
+  }
+ ],
+ "mobile:small:start": [],
+ "mobile:import": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "n": 1,
+   "help": "Elements must only use supported ARIA attributes",
+   "t": [
+    "#btnDef"
+   ]
+  }
+ ],
+ "mobile:countList": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "n": 1,
+   "help": "Elements must only use supported ARIA attributes",
+   "t": [
+    "#btnDef"
+   ]
+  },
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "n": 1,
+   "help": "Buttons must have discernible text",
+   "t": [
+    "#input-5"
+   ]
+  }
+ ],
+ "mobile:small:countList": [
+  "input-5 116x30"
+ ],
+ "mobile:detail": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "n": 2,
+   "help": "Elements must only use supported ARIA attributes",
+   "t": [
+    "#btnDef",
+    "fluent-button[data-a=\"maisOp\"]"
+   ]
+  }
+ ],
+ "mobile:small:detail": [],
+ "mobile:adjust": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "n": 2,
+   "help": "Elements must only use supported ARIA attributes",
+   "t": [
+    "#btnDef",
+    "fluent-button[data-a=\"maisOp\"]"
+   ]
+  }
+ ],
+ "mobile:small:adjust": [],
+ "desktop:start": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "n": 1,
+   "help": "Elements must only use supported ARIA attributes",
+   "t": [
+    "#btnDef"
+   ]
+  }
+ ],
+ "desktop:small:start": [
+  "menu 32x44",
+  "nome1 400x32",
+  "nome1Ok 93x32"
+ ],
+ "desktop:import": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "n": 1,
+   "help": "Elements must only use supported ARIA attributes",
+   "t": [
+    "#btnDef"
+   ]
+  }
+ ],
+ "desktop:countList": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "n": 1,
+   "help": "Elements must only use supported ARIA attributes",
+   "t": [
+    "#btnDef"
+   ]
+  },
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "n": 1,
+   "help": "Buttons must have discernible text",
+   "t": [
+    "#input-5"
+   ]
+  }
+ ],
+ "desktop:small:countList": [
+  "menu 32x44",
+  "mudarDep 132x32",
+  "ir 96x32",
+  "q 391x32",
+  "ordC 160x34",
+  "input-5 116x20",
+  "novo 245x32",
+  "estFechar 32x32"
+ ],
+ "desktop:detail": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "n": 2,
+   "help": "Elements must only use supported ARIA attributes",
+   "t": [
+    "#btnDef",
+    "fluent-button[data-a=\"maisOp\"]"
+   ]
+  },
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "n": 1,
+   "help": "Buttons must have discernible text",
+   "t": [
+    "#input-11"
+   ]
+  }
+ ],
+ "desktop:small:detail": [
+  "menu 32x44",
+  "mudarDep 132x32",
+  "ir 96x32",
+  "q 391x32",
+  "ordC 160x34",
+  "input-11 116x20",
+  "novo 245x32",
+  "maisOp 240x32",
+  "estFechar 32x32"
+ ],
+ "desktop:adjust": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "n": 2,
+   "help": "Elements must only use supported ARIA attributes",
+   "t": [
+    "#btnDef",
+    ".sub"
+   ]
+  }
+ ],
+ "desktop:small:adjust": [
+  "menu 32x44",
+  "comoA 135x32",
+  "vista 121x38",
+  "vista 115x38",
+  "vista 119x38",
+  "baixarContagens 231x32",
+  "estFechar 32x32"
+ ]
+}
