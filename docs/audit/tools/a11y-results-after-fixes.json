@@ -17,7 +17,6 @@
  "desktop:countList": [],
  "desktop:small:countList": [
   "mudarDep 132x32",
-  "ccIr 96x32",
   "q 391x32",
   "novo 245x32",
   "estFechar 32x32"
@@ -25,7 +24,6 @@
  "desktop:detail": [],
  "desktop:small:detail": [
   "mudarDep 132x32",
-  "ccIr 96x32",
   "q 391x32",
   "novo 245x32",
   "estFechar 32x32"

@@ -165,9 +165,9 @@ async function scenario(name, fn) { try { await fn(); } catch (e) { check(name, 
   await scenario('SE-10_SE-30_cost_centre', async () => {
     const { ctx, page: p } = await fresh();
     await setName(p); await imp(p, MB); await goto(p, 'contar');
-    await vis(p, '[data-a=ccIr]').click(); await W(p, 400);
+    await vis(p, '#btnAvisos').click(); await W(p, 300); await vis(p, '.avisosC [data-a=ccIr]').click(); await W(p, 400);
     const f = await p.evaluate(() => document.activeElement && document.activeElement.id);
-    check('SE-30 Preencher focuses the depot cost-centre field', /^cc_/.test(f || ''), { focus: f });
+    check('SE-30 Preencher (inbox) focuses the depot cost-centre field', /^cc_/.test(f || ''), { focus: f });
     await typeIn(p, '#cc_A01C', 'abc!!'); await p.keyboard.press('Tab'); await W(p);
     const bad = await p.evaluate(() => ({ stored: JSON.parse(localStorage.getItem('se-cc') || '{}').A01C, err: !!document.getElementById('ccE_A01C') }));
     await typeIn(p, '#cc_A01C', '0410100'); await p.keyboard.press('Tab'); await W(p);
