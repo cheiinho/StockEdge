@@ -101,6 +101,8 @@ async function run(vp, tag, scale) {
   for (const d of ['A01C', 'A03C', 'A04C', 'A07C']) { if (await page.locator('#cc_' + d).count()) { await type('#cc_' + d, '0410100'); await page.keyboard.press('Tab'); await W(200); } }
   await shot('27-import-cost-centres-filled', true);
   await click('[data-a=ir][data-v=acertos]'); await shot('28-adjustments-to-approve', true);
+  // SE-04: whoever counted cannot approve; a second person approves on the same device
+  await page.evaluate(() => localStorage.setItem('se-nome', 'Bruno')); await page.reload(); await W(800); await click('[data-a=ir][data-v=acertos]');
   // select all & approve
   if (await page.locator('fluent-checkbox[data-a=selTodas]').count()) { await page.locator('fluent-checkbox[data-a=selTodas]').click(); await W(); }
   await shot('29-adjustments-selected');
@@ -115,6 +117,17 @@ async function run(vp, tag, scale) {
   await click('[data-a=vista][data-v=Aprovadas]');
   if (await page.locator('[data-a=exportar]').count()) { await click('[data-a=exportar]'); await shot('35-dialog-export'); await click('[data-a=dlgSim]'); await W(1200); await shot('36-adjustments-exported', true); }
   if (await page.locator('#btnVerFicheiro').count()) { await click('#btnVerFicheiro'); await shot('37-adjustments-file-view', true); await click('[data-a=voltarSec]'); }
+  // States added by the audit fixes
+  await click('[data-a=ir][data-v=contar]'); await click('[data-a=filtro][data-v="Por contar"]'); await click('[data-a=abrir]'); await type('#un0', 'abc'); await shot('44-count-detail-invalid-live');
+  await type('#un0', ''); await page.keyboard.press('Backspace'); await W(); await click(tag==='mobile'?'[data-a=voltar]':'[data-a=ir][data-v=importar]');
+  await click('[data-a=ir][data-v=importar]'); await type('#cc_A01C', 'abc!!'); await page.keyboard.press('Tab'); await W(); await shot('45-import-cost-centre-invalid');
+  await type('#cc_A01C', '0410100'); await page.keyboard.press('Tab'); await W();
+  await page.evaluate(() => { window.__S.mes = '2026-11'; }); await page.setInputFiles('#fMB52', './MB52_test.xlsx'); await W(900); await shot('46-dialog-new-month');
+  await click('#dlgCancelar'); await page.evaluate(() => { const d = new Date(); window.__S.mes = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); });
+  await page.evaluate(() => { window.__set = Storage.prototype.setItem; Storage.prototype.setItem = function () { throw new DOMException('QuotaExceededError', 'QuotaExceededError'); }; });
+  await click('[data-a=ir][data-v=contar]'); await click('[data-a=filtro][data-v="Por contar"]'); await click('[data-a=abrir]'); await type('#un0', '5'); await click('[data-a=guardar]'); await W(600); await shot('47-save-failed-alert');
+  await page.evaluate(() => { Storage.prototype.setItem = window.__set; }); await click('[data-a=tentarGravar]'); await W(400); await click('[data-a=filtro][data-v=Todos]');
+  { const p2 = await ctx.newPage(); await p2.goto(URL); await p2.waitForTimeout(900); const f = `${tag}-48-second-tab-blocked.png`; await p2.screenshot({ path: OUT + '/' + f }); log.push(f); await p2.close(); }
   // settings
   await click('[data-a=menu]'); await shot('38-settings');
   await click('[data-a=apagarTudo]'); await shot('39-dialog-delete-data');

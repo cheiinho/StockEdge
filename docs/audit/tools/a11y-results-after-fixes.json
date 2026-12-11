@@ -1,0 +1,41 @@
+{
+ "mobile:start": [],
+ "mobile:small:start": [],
+ "mobile:import": [],
+ "mobile:countList": [],
+ "mobile:small:countList": [],
+ "mobile:detail": [],
+ "mobile:small:detail": [],
+ "mobile:adjust": [],
+ "mobile:small:adjust": [],
+ "desktop:start": [],
+ "desktop:small:start": [
+  "nome1 400x32",
+  "nome1Ok 93x32"
+ ],
+ "desktop:import": [],
+ "desktop:countList": [],
+ "desktop:small:countList": [
+  "mudarDep 132x32",
+  "ccIr 96x32",
+  "q 391x32",
+  "novo 245x32",
+  "estFechar 32x32"
+ ],
+ "desktop:detail": [],
+ "desktop:small:detail": [
+  "mudarDep 132x32",
+  "ccIr 96x32",
+  "q 391x32",
+  "novo 245x32",
+  "estFechar 32x32"
+ ],
+ "desktop:adjust": [],
+ "desktop:small:adjust": [
+  "vista 121x38",
+  "vista 115x38",
+  "vista 119x38",
+  "baixarContagens 231x32",
+  "estFechar 32x32"
+ ]
+}

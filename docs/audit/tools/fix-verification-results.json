@@ -1,0 +1,212 @@
+{
+ "SE-17 SheetJS 0.20.3": {
+  "result": "PASS",
+  "detail": {
+   "sheetjs": "0.20.3",
+   "marcaTx2": "#CFE3D6",
+   "fluent2Blocks": 1,
+   "tokens": true
+  }
+ },
+ "SE-24 base :root rule applies, one #fluent2": {
+  "result": "PASS",
+  "detail": {
+   "sheetjs": "0.20.3",
+   "marcaTx2": "#CFE3D6",
+   "fluent2Blocks": 1,
+   "tokens": true
+  }
+ },
+ "SE-01 reimport in a new month: novo": {
+  "result": "PASS",
+  "detail": {
+   "dlg": null,
+   "mes": "2026-12",
+   "counted": 0,
+   "errs": []
+  }
+ },
+ "SE-01 reimport in a new month: manter": {
+  "result": "PASS",
+  "detail": {
+   "dlg": null,
+   "mes": "2026-11",
+   "counted": 1,
+   "errs": []
+  }
+ },
+ "SE-01 reimport in a new month: cancelar": {
+  "result": "PASS",
+  "detail": {
+   "dlg": null,
+   "mes": "2026-11",
+   "counted": 1,
+   "errs": []
+  }
+ },
+ "SE-02 failed save is not reported as saved; alert shown": {
+  "result": "PASS",
+  "detail": {
+   "toast": "MB52 importada: 16 linhas em 4 depósitos. Já pode contar.",
+   "banner": true,
+   "bannerText": "Os dados não ficaram guardados neste aparelho.\nO navegador recusou gravar (sem espaço ou modo privado). O que fez desde então está só nesta página: descarregue já o ficheiro de contagens e não feche a app.\nDescarregar contagens (.xlsx)\nTentar guardar de novo"
+  }
+ },
+ "SE-02 retry saves and clears the alert": {
+  "result": "PASS",
+  "detail": {
+   "banner": false,
+   "stored": 1
+  }
+ },
+ "SE-03 second tab is blocked, then takes over with the saved data": {
+  "result": "PASS",
+  "detail": {
+   "blocked": {
+    "bloq": true,
+    "h1": "A app está aberta noutro separador"
+   },
+   "after": {
+    "bloq": false,
+    "counted": 1
+   }
+  }
+ },
+ "SE-05 SAP quantities read per file format": {
+  "result": "PASS",
+  "detail": {
+   "got": [
+    [
+     0.25,
+     1234.567,
+     12345678.9
+    ],
+    [
+     1234.5,
+     0.25,
+     1250
+    ]
+   ]
+  }
+ },
+ "SE-09 invalid quantities flagged live, no NaN, UN has no decimals": {
+  "result": "PASS",
+  "detail": {
+   "umb": "UN",
+   "out": {
+    "12": {
+     "err": false,
+     "nan": false
+    },
+    "abc": {
+     "err": true,
+     "nan": false
+    },
+    "1,5": {
+     "err": true,
+     "nan": false
+    },
+    "-3": {
+     "err": true,
+     "nan": false
+    },
+    "1e3": {
+     "err": true,
+     "nan": false
+    }
+   }
+  }
+ },
+ "SE-04 own count cannot be approved; another person can": {
+  "result": "PASS",
+  "detail": {
+   "own": {
+    "disabled": true,
+    "text": true
+   },
+   "ap": [
+    {
+     "por": "Ana",
+     "aprov": true,
+     "aprovPor": "Bruno"
+    }
+   ]
+  }
+ },
+ "SE-08 focus moves to the detail heading": {
+  "result": "PASS",
+  "detail": {
+   "focus": "detT"
+  }
+ },
+ "SE-14 an empty extra location does not ask to discard": {
+  "result": "PASS",
+  "detail": {
+   "dlg": null
+  }
+ },
+ "SE-30 Preencher focuses the depot cost-centre field": {
+  "result": "PASS",
+  "detail": {
+   "focus": "cc_A01C"
+  }
+ },
+ "SE-10 invalid cost centre rejected with a message; valid one kept with leading zero": {
+  "result": "PASS",
+  "detail": {
+   "bad": {
+    "stored": {
+     "cc": ""
+    },
+    "err": true
+   },
+   "good": {
+    "stored": {
+     "cc": "0410100"
+    },
+    "err": false
+   }
+  }
+ },
+ "SE-12 locked tabs are not disabled (they explain why)": {
+  "result": "PASS",
+  "detail": [
+   {
+    "id": "tab-importar",
+    "disabled": false,
+    "ariaDis": null
+   },
+   {
+    "id": "tab-contar",
+    "disabled": false,
+    "ariaDis": "true"
+   },
+   {
+    "id": "tab-acertos",
+    "disabled": false,
+    "ariaDis": "true"
+   }
+  ]
+ },
+ "SE-13 disclosure buttons are native": {
+  "result": "PASS",
+  "detail": {
+   "def": "BUTTON",
+   "fluentWithExpanded": 0
+  }
+ },
+ "SE-07 no uncaught errors going back from an adjustment": {
+  "result": "PASS",
+  "detail": {
+   "opened": 1,
+   "focusAfterBack": "ordA",
+   "errs": []
+  }
+ },
+ "SE-15 new and previously missing strings have English": {
+  "result": "PASS",
+  "detail": {
+   "miss": []
+  }
+ }
+}

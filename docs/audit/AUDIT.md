@@ -9,7 +9,8 @@
 - [`tools/`](tools/): scripts and raw results for every test cited here.
   - `scenario-tests.js` → `scenario-results-main-c026706.json` (behavioural tests)
   - `a11y-scan.js` → `a11y-results-main-c026706.json` (axe-core 4, WCAG 2.0/2.1/2.2 A and AA)
-  - `capture-screens.js` → `screens/` (86 + 3 captures)
+  - `capture-screens.js` → `screens/` (86 + 3 captures, `main`) and `screens-after-fixes/` (after the fixes)
+  - `fix-verification.js` → `fix-verification-results.json` (after the fixes) and `fix-verification-baseline-main-c026706.json` (same checks on `main`)
 
 **Evidence labels used throughout:**
 
@@ -24,6 +25,66 @@
 **Test environment:** Chromium (Playwright) on Linux, at 1280×800, 640×800, 390×844 and 320×640, with a synthetic MB52 file (16 rows; 3 000 rows for performance). **Not tested:** Safari/iOS, Firefox, Android devices, assistive technologies (NVDA, JAWS, VoiceOver, TalkBack), real SAP exports, real users.
 
 **Correction to the reference pack:** README §6.4 D-04 said the offline copy "promises sending when the network returns". That copy renders only inside the inactive `semRede()` branch, so **users never see it**. The finding is downgraded to dead code (SE-23).
+
+---
+
+## 0. Fix status (after the audit)
+
+The fixes are on branch `claude/loving-wozniak-x1tziv` (PR #6), on top of `main` `c026706`. The register below (§9) still describes the issues **as found**. This table gives the state after the fixes. `issue-register.csv` has the same two columns.
+
+**Evidence:**
+
+- `tools/fix-verification.js` runs one Playwright check per fixed finding. Results on this branch: **19/19 PASS** (`tools/fix-verification-results.json`). The same script on `main` `c026706`: **16/16 FAIL** (`tools/fix-verification-baseline-main-c026706.json`). The baseline has fewer entries because some scenarios stop early when an element does not exist yet.
+- axe-core on the start, import, count list, count detail and adjustments screens, at 390×844 and 1280×800: **0 violations** (`tools/a11y-results-after-fixes.json`; on `main` it found 2 rule types, `aria-allowed-attr` and `button-name`).
+- Screen captures of the changed and new states: `screens-after-fixes/` (desktop and mobile). The full capture run had no console errors and no `pageerror`.
+- SheetJS: the embedded library reports `XLSX.version === "0.20.3"`.
+- **Not tested:** Safari/iOS, Firefox, Android devices, assistive technologies, real SAP files. The `storage`-event fallback for browsers without Web Locks was not exercised.
+
+**Behaviour that changed for users:**
+
+1. Whoever counted a line cannot approve it (SE-04). On one shared device, the approver must change the name in Settings first.
+2. Quantities in boxes, pallets and units must be whole numbers; only kilograms take decimals (SE-09).
+3. A cost centre must be 1–10 letters or digits (SE-10).
+4. A second tab of the app is blocked (SE-03).
+
+**Still needs the owner or the business:** SE-04 (confirm the rule), SE-10 (confirm the cost-centre format), SE-19, SE-22, SE-27, SE-28, SE-36 (PR #5), SE-38.
+
+| ID | Fix status | What was done / what is left |
+|---|---|---|
+| SE-01 | Fixed | Importing in another month opens a dialog: Começar o mês novo / Continuar o mês anterior / Cancelar, with the counts download first. A new month keeps cost centres and units. |
+| SE-02 | Fixed | All writes go through grava(); a failure shows a fixed role=alert banner with the counts download and a retry; no "guardado" toast. |
+| SE-03 | Fixed | Web Lock held for the life of the tab; a second tab shows a blocking screen and does not save. The storage-event fallback for browsers without Web Locks is not tested. |
+| SE-04 | Fixed (confirm) | proprio = the line was counted by the current name. This enforces the rule the UI already stated ("contada por si: outra pessoa tem de a aprovar"). It is a procedural check: the name is typed, not authenticated. |
+| SE-05 | Fixed | mbDec() picks the decimal separator per file; with both separators in a cell the last one is the decimal. Portuguese stays the default. |
+| SE-07 | Fixed | foco() catches the error, waits for the custom element and retries; it falls back to the heading. |
+| SE-08 | Fixed | Opening a material moves focus to #detT. |
+| SE-09 | Fixed | Only the KG base unit accepts decimals. The error appears while typing; invalid fields count as 0, so no NaN. |
+| SE-10 | Fixed (confirm format) | Up to 10 letters or digits (SAP KOSTL is CHAR 10), uppercased, leading zeros kept. An invalid value shows an inline error and is not stored. The company format is still undocumented. |
+| SE-11 | Partly fixed | .novoRod added to posToast(). The toast durations were not changed (settled decision). |
+| SE-12 | Fixed | Locked tabs keep aria-disabled but are not disabled; selecting one shows the reason (the same as on mobile). |
+| SE-13 | Fixed | Disclosure buttons and the sort lists stay native. axe: 0 violations on all scanned screens. |
+| SE-14 | Fixed | snap() ignores empty fields. |
+| SE-15 | Partly fixed | Missing and new strings have EN keys. An automated check over every state in EN was not added. |
+| SE-16 | Partly fixed | The "dispositivo" strings were all in removed dead code. The "Não previsto" label and the glossary are not done. |
+| SE-17 | Fixed | SheetJS 0.20.3 mini from the official CDN, inline. |
+| SE-18 | Fixed (device test pending) | The persist() result is read; Ficheiros says whether the browser may clear the data. Not tested on iOS or Android. |
+| SE-19 | Open | Needs real MB52 volumes. |
+| SE-22 | Open | Owner decision. |
+| SE-23 | Partly fixed | Removed: offline-queue mock, Atualizar, separar, T stub, demo generators (DEPS, hash, sapSim, linhasExcel), duplicate #fluent2. Left: patch style blocks, <!-- template hiding, unused CSS and EN keys. |
+| SE-24 | Fixed | The CSS head is split into fluent2-tokens and base (the dropped :root rule now applies); stale comments and the README are corrected. |
+| SE-25 | Open | No build step or CI. fix-verification.js is a first regression suite. |
+| SE-26 | No change | As recommended: re-measure with real volumes. |
+| SE-27 | Open | Business decision. |
+| SE-28 | Open | Needs the movement list. |
+| SE-30 | Fixed | "Preencher" opens Importar and focuses that depot's cost-centre field. |
+| SE-31 | Not changed | P3. |
+| SE-32 | Not changed | P3; needs testing on Android. |
+| SE-33 | No change | By design (see SE-13). |
+| SE-34 | No change | Documented fallback. |
+| SE-35 | Partly fixed | A notice offers Recarregar when a new version takes over. The cache name is still bumped by hand (now stockedge-f5c2d8b3). |
+| SE-36 | Open | Decision on PR #5. |
+| SE-37 | Not changed | Depends on SE-25. |
+| SE-38 | Open | Needs a privacy requirement. |
 
 ---
 

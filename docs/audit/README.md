@@ -1,6 +1,6 @@
 # StockEdge: audit reference materials
 
-> The full audit built on this pack is in [`AUDIT.md`](AUDIT.md), with the issue register in [`issue-register.csv`](issue-register.csv).
+> The full audit built on this pack is in [`AUDIT.md`](AUDIT.md), with the issue register in [`issue-register.csv`](issue-register.csv). The state after the fixes is in [`AUDIT.md` §0](AUDIT.md#0-fix-status-after-the-audit). This pack still describes `main` at `c026706`, before the fixes.
 
 Compiled 11/12/2026 from the repository `cheiinho/StockEdge`, `main` at commit `c026706`, and from the running application.
 

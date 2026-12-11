@@ -8,6 +8,18 @@ Fluent 2 (Microsoft), the same system as the Power App. The `<style id="fluent2-
 1. Your name → 2. Import the MB52 → 3. Count and approve. The Count and Adjustments tabs stay locked until steps 1 and 2 are done.
 
 ## Fluent UI Web Components
-The controls (buttons, text fields, dropdowns, checkboxes, badges, message bars, dialogs, tabs, progress bars, avatar) are the official Fluent UI Web Components (`@fluentui/web-components` 3.2.6, MIT), bundled into the `<script id="fluent-wc">` block so the app still works offline as one file. The screen templates write plain HTML (`button.b`, `input.inp`, `.chip`, `.caixa`…) and `FL()` swaps them for the Fluent components before they reach the screen.
+The controls (buttons, text fields, dropdowns, checkboxes, badges, message bars, dialogs, tabs, progress bars, avatar) are the official Fluent UI Web Components (`@fluentui/web-components` 3.2.6, MIT), bundled into the `<script id="fluent-wc">` block so the app still works offline as one file. The screen templates write plain HTML (`button.b`, `input.inp`, `.chip`, `.caixa`…) and `FL()` swaps them for the Fluent components before they reach the screen. Two kinds of control stay native on purpose: buttons with `aria-expanded`/`aria-haspopup` (settings, "Como funciona", more options) and the sort lists (`select.inp.sel`). On a custom-element host those ARIA attributes are not allowed, and the Fluent dropdown leaves an unlabelled inner input.
 
 To regenerate: `cd tools/fluent && npm install && npm run bundle && npm run tokens`, then replace the contents of the `fluent-wc` and `fluent2-tokens` blocks in `index.html`.
+
+## Excel library
+SheetJS Community Edition 0.20.3 (`xlsx.mini.min.js`, Apache-2.0), inline in the first `<script>` block. npm only has 0.18.5, which has known vulnerabilities (CVE-2023-30533, CVE-2024-22363). Take updates from the official SheetJS CDN (`cdn.sheetjs.com/xlsx-<version>/package/dist/xlsx.mini.min.js`).
+
+## Data on the device
+- Everything is kept in this browser's `localStorage`. If the browser refuses to save (no space, private mode), a fixed red alert says so and offers the counts file. The app never shows "guardado" for a save that failed.
+- The app works in **one tab or window at a time** (Web Locks). A second tab shows "A app está aberta noutro separador" and does not save.
+- Importing an MB52 in a month other than the one on the device asks what to do: **Começar o mês novo** (clears last month's lines and adjustments; keeps cost centres and units), **Continuar o mês anterior**, or Cancelar. The dialog offers the counts file first.
+- Number cells written as text in the MB52 are read in the file's own format. Portuguese (`1.234,5`) is the default. English (`1,234.5`, `0.250`) is used when the file shows it.
+
+## Checks
+`docs/audit/tools/fix-verification.js` runs the audit's acceptance checks in Chromium (Playwright). Serve the repository root on port 8765 (`python3 -m http.server 8765`), then run `node fix-verification.js` from `docs/audit/tools`.
