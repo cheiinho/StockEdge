@@ -145,7 +145,7 @@
    "dlg": null
   }
  },
- "SE-30 Preencher focuses the depot cost-centre field": {
+ "SE-30 Preencher (inbox) focuses the depot cost-centre field": {
   "result": "PASS",
   "detail": {
    "focus": "cc_A01C"

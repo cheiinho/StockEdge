@@ -15,6 +15,9 @@ To regenerate: `cd tools/fluent && npm install && npm run bundle && npm run toke
 ## Excel library
 SheetJS Community Edition 0.20.3 (`xlsx.mini.min.js`, Apache-2.0), inline in the first `<script>` block. npm only has 0.18.5, which has known vulnerabilities (CVE-2023-30533, CVE-2024-22363). Take updates from the official SheetJS CDN (`cdn.sheetjs.com/xlsx-<version>/package/dist/xlsx.mini.min.js`).
 
+## Avisos (inbox)
+The bell in the header holds every pending task: storage locations without a cost centre, lines to recount, adjustments to approve or export, lines under investigation or outside the tolerance after a recount, recalculated lines, materials without units, units-Excel errors, a failed import and failed saves. Each item has the action that fixes it. The screens only show feedback for what you just did, errors next to a field, and the fixed red alert when data could not be saved.
+
 ## Data on the device
 - Everything is kept in this browser's `localStorage`. If the browser refuses to save (no space, private mode), a fixed red alert says so and offers the counts file. The app never shows "guardado" for a save that failed.
 - The app works in **one tab or window at a time** (Web Locks). A second tab shows "A app está aberta noutro separador" and does not save.
