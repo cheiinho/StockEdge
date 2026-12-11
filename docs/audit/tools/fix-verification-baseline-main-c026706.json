@@ -1,0 +1,179 @@
+{
+ "SE-17 SheetJS 0.20.3": {
+  "result": "FAIL",
+  "detail": {
+   "sheetjs": "0.18.5",
+   "marcaTx2": "",
+   "fluent2Blocks": 2,
+   "tokens": false
+  }
+ },
+ "SE-24 base :root rule applies, one #fluent2": {
+  "result": "FAIL",
+  "detail": {
+   "sheetjs": "0.18.5",
+   "marcaTx2": "",
+   "fluent2Blocks": 2,
+   "tokens": false
+  }
+ },
+ "SE-01_new_month": {
+  "result": "FAIL",
+  "detail": {
+   "error": "locator.click: Timeout 30000ms exceeded."
+  }
+ },
+ "SE-02 failed save is not reported as saved; alert shown": {
+  "result": "FAIL",
+  "detail": {
+   "toast": "2059817 guardado às 11:47. Fica por recontar.\nDesfazer",
+   "banner": false,
+   "bannerText": ""
+  }
+ },
+ "SE-02_storage_failure": {
+  "result": "FAIL",
+  "detail": {
+   "error": "locator.click: Timeout 30000ms exceeded."
+  }
+ },
+ "SE-03_two_tabs": {
+  "result": "FAIL",
+  "detail": {
+   "error": "locator.click: Timeout 30000ms exceeded."
+  }
+ },
+ "SE-05 SAP quantities read per file format": {
+  "result": "FAIL",
+  "detail": {
+   "got": [
+    [],
+    [
+     1234.5,
+     0.25,
+     1250
+    ]
+   ]
+  }
+ },
+ "SE-09 invalid quantities flagged live, no NaN, UN has no decimals": {
+  "result": "FAIL",
+  "detail": {
+   "umb": "UN",
+   "out": {
+    "12": {
+     "err": false,
+     "nan": false
+    },
+    "abc": {
+     "err": false,
+     "nan": true
+    },
+    "1,5": {
+     "err": false,
+     "nan": false
+    },
+    "-3": {
+     "err": false,
+     "nan": false
+    },
+    "1e3": {
+     "err": false,
+     "nan": false
+    }
+   }
+  }
+ },
+ "SE-04 own count cannot be approved; another person can": {
+  "result": "FAIL",
+  "detail": {
+   "own": {
+    "disabled": false,
+    "text": false
+   },
+   "ap": [
+    {
+     "por": "Ana",
+     "aprov": true,
+     "aprovPor": "Bruno"
+    }
+   ]
+  }
+ },
+ "SE-08 focus moves to the detail heading": {
+  "result": "FAIL",
+  "detail": {
+   "focus": ""
+  }
+ },
+ "SE-14 an empty extra location does not ask to discard": {
+  "result": "FAIL",
+  "detail": {
+   "dlg": "sujo"
+  }
+ },
+ "SE-10_SE-30_cost_centre": {
+  "result": "FAIL",
+  "detail": {
+   "error": "locator.click: Timeout 30000ms exceeded."
+  }
+ },
+ "SE-12 locked tabs are not disabled (they explain why)": {
+  "result": "FAIL",
+  "detail": [
+   {
+    "id": "tab-importar",
+    "disabled": false,
+    "ariaDis": null
+   },
+   {
+    "id": "tab-contar",
+    "disabled": true,
+    "ariaDis": "true"
+   },
+   {
+    "id": "tab-acertos",
+    "disabled": true,
+    "ariaDis": "true"
+   }
+  ]
+ },
+ "SE-13 disclosure buttons are native": {
+  "result": "FAIL",
+  "detail": {
+   "def": "FLUENT-BUTTON",
+   "fluentWithExpanded": 1
+  }
+ },
+ "SE-07 no uncaught errors going back from an adjustment": {
+  "result": "FAIL",
+  "detail": {
+   "opened": 1,
+   "focusAfterBack": "BODY",
+   "errs": [
+    "Cannot read properties of undefined (reading 'focus')"
+   ]
+  }
+ },
+ "SE-15 new and previously missing strings have English": {
+  "result": "FAIL",
+  "detail": {
+   "miss": [
+    "Descarregar de novo",
+    "Ver linhas",
+    "Descarregar contagens (.xlsx)",
+    "Começar um mês novo?",
+    "Contagens neste aparelho:",
+    "Mês atual:",
+    "Continuar o mês anterior",
+    "Começar o mês novo",
+    "Começar o mês novo apaga 3 linhas contadas e os acertos do mês anterior. Descarregue antes o ficheiro de contagens se precisar dele.",
+    "Os dados não ficaram guardados neste aparelho.",
+    "Tentar guardar de novo",
+    "A app está aberta noutro separador",
+    "Só letras e algarismos, até 10. Ex.: 0410100.",
+    "Este navegador pode apagar os dados da app se faltar espaço no aparelho."
+   ]
+  }
+ }
+}
