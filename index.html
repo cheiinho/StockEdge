@@ -829,10 +829,10 @@ button.avR:active{transform:scale(.98);background:var(--Press)}
 @media (max-width:719px){
  .navb{display:none!important}
  .avisosC{width:auto;left:8px;right:8px}
- .crumb{display:flex;flex-direction:column;gap:2px;position:fixed;z-index:30;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box;padding:4px 6px;border-radius:16px;background:color-mix(in srgb,var(--Sup) 78%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid color-mix(in srgb,var(--Borda) 70%,transparent);box-shadow:var(--shadow16,0 8px 24px rgba(24,32,27,.16))}
+ .crumb{display:flex;flex-direction:column;gap:2px;position:fixed;z-index:30;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box;padding:4px 6px;border-radius:var(--borderRadiusXLarge,8px);background:color-mix(in srgb,var(--Sup) 78%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid color-mix(in srgb,var(--Borda) 70%,transparent);box-shadow:var(--shadow16,0 8px 24px rgba(24,32,27,.16))}
  .crumb nav.tabsNav.nbNav{display:block!important;height:auto;margin:0}
  .crumb fluent-tablist.tabs{display:flex;width:100%;height:auto}
- .crumb fluent-tab{flex:1;justify-content:center;min-width:0}
+ .crumb fluent-tab{flex:1 1 auto;justify-content:center;min-width:0;padding-inline:8px}
  body:has(.crumb) :is(.rolar,.lista)::after{content:"";display:block;flex:none;height:calc(84px + env(safe-area-inset-bottom,0px))}
  body.contar .crumb{display:none}
  body.contar main{padding-bottom:0}
@@ -869,11 +869,8 @@ fluent-button.perigo[appearance=transparent]{--colorNeutralForeground2:var(--Per
 @media (max-width:719px){.menuC{width:auto;left:8px;right:8px}}
 
 /* 15/12 (João): separador ativo com mais destaque e bloqueados com ar de desativado. Só tokens Fluent:
-   ativo = colorBrandBackground2 + colorBrandForeground1 + semibold (mantém o indicador);
+   ativo = estilo nativo do fluent-tab (texto semibold + indicador), sem fundo próprio (15/12 22:16 João: só comportamento Fluent);
    bloqueado = colorNeutralForegroundDisabled, sem hover, cursor not-allowed (continua a explicar o motivo ao tocar). */
-.crumb fluent-tab{border-radius:12px;transition:background-color .18s ease,color .18s ease}
-.crumb fluent-tab[aria-selected=true]{background:var(--colorBrandBackground2);color:var(--colorBrandForeground1);font-weight:var(--fontWeightSemibold,600)}
-.crumb fluent-tab[aria-selected=true] svg{color:var(--colorBrandForeground1)}
 fluent-tab[aria-disabled=true]{color:var(--colorNeutralForegroundDisabled)!important;cursor:not-allowed}
 fluent-tab[aria-disabled=true] svg{color:var(--colorNeutralForegroundDisabled)!important}
 fluent-tab[aria-disabled=true]:hover{background:transparent!important}
@@ -5201,6 +5198,7 @@ const SEPS=[' · ',' — ','… ',': ','. ',', ','; ',' – '];
 function trK(s){const nums=[];const k=s.replace(NUMRE,m=>{nums.push(m);return '{n}'});const v=EN[k];if(v==null)return null;let i=0;return v.replace(/\{n\}/g,()=>nums[i++]??'')}
 function tr(s){if(S.idioma!=='en'||!s)return s;const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);const core=m[2];if(!core||!/[A-Za-zÀ-ÿ]/.test(core))return s;
   let r=trK(core);if(r==null&&/[.!?:…]$/.test(core)){const t=trK(core.slice(0,-1));if(t!=null)r=/[.!?:…]$/.test(t)?t:t+core.slice(-1)}
+  if(/^Lote \S/.test(core)&&trK(core)==null)return m[1]+'Batch '+core.slice(5)+m[3];
   const lead=core.match(/^([·,—–]\s+)([\s\S]+)$/);if(r==null&&lead){const t=tr(lead[2]);if(t!==lead[2])r=lead[1]+t}
   if(r==null){r=core;for(const sep of SEPS){if(core.includes(sep)){const parts=core.split(sep);const t=parts.map(p=>p?tr(p):p);if(t.some((x,i)=>x!==parts[i])){r=t.map((x,i)=>i<t.length-1&&sep==='. '?x.replace(/[.]$/,''):x).join(sep);break}}}}
   return m[1]+r+m[3]}
