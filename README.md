@@ -21,7 +21,7 @@ The bell in the header holds every pending task: storage locations without a cos
 The panel shows one short row per task, errors first. The whole row is the button that opens the fix (for example "Preencher"); only errors keep a one-line explanation. Recalculated lines can be marked as seen.
 
 ## Navigation on phones
-Below 720 px the three sections (Importar, Contar, Acertos) sit in a floating bar at the bottom, clear of the iPhone home indicator. It is a Fluent tab list (`fluent-tablist`/`fluent-tab`) with a Fluent progress bar for the month's progress, on a translucent surface with no full-width bar behind it. It hides while a line is open for counting, where the action bar is at the bottom. The header and alerts respect the iPhone safe area (`viewport-fit=cover`).
+Below 720 px the three sections (Importar, Contar, Acertos) sit in a floating bar at the bottom, clear of the iPhone home indicator. It is a Fluent tab list (`fluent-tablist`/`fluent-tab`) on a translucent surface with no full-width bar behind it. It hides while a line is open for counting, where the action bar is at the bottom. The header and alerts respect the iPhone safe area (`viewport-fit=cover`).
 
 ## Motion
 Short animations only where they help: the screen fades up when you change section, the detail slides in when you open a line, alerts and menus appear gently and buttons give a small press. Everything is switched off when the device asks for reduced motion.

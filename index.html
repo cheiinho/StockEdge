@@ -799,6 +799,7 @@ fluent-textarea.fin::part(control){min-height:64px}
 /* 15/12 (João): menu flutuante no topo com progresso (telemóvel), painel de avisos mais simples, animações nos pontos essenciais, safe-area do iPhone */
 .topo{box-sizing:border-box;height:calc(56px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
 .menuC{top:calc(60px + env(safe-area-inset-top,0px));animation:nasce .2s ease-out both;transform-origin:top right}
+.menuC{max-height:calc(100vh - 76px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 76px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;overscroll-behavior:contain}
 .crumb{display:none}
 main.entra>*{animation:sobe .24s ease-out both}
 .detc.abre{animation:sobe .22s ease-out both}
@@ -828,12 +829,11 @@ button.avR:active{transform:scale(.98);background:var(--Press)}
 @media (max-width:719px){
  .navb{display:none!important}
  .avisosC{width:auto;left:8px;right:8px}
- .crumb{display:flex;flex-direction:column;gap:2px;position:fixed;z-index:30;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box;padding:2px 6px 8px;border-radius:16px;background:color-mix(in srgb,var(--Sup) 78%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid color-mix(in srgb,var(--Borda) 70%,transparent);box-shadow:var(--shadow16,0 8px 24px rgba(24,32,27,.16))}
+ .crumb{display:flex;flex-direction:column;gap:2px;position:fixed;z-index:30;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box;padding:4px 6px;border-radius:16px;background:color-mix(in srgb,var(--Sup) 78%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid color-mix(in srgb,var(--Borda) 70%,transparent);box-shadow:var(--shadow16,0 8px 24px rgba(24,32,27,.16))}
  .crumb nav.tabsNav.nbNav{display:block!important;height:auto;margin:0}
  .crumb fluent-tablist.tabs{display:flex;width:100%;height:auto}
  .crumb fluent-tab{flex:1;justify-content:center;min-width:0}
  .crumb fluent-tab[aria-disabled=true]{opacity:.55}
- .crumb fluent-progress-bar{margin:0 12px}
  main{box-sizing:border-box;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
  body.contar .crumb{display:none}
  body.contar main{padding-bottom:0}
@@ -842,7 +842,7 @@ button.avR:active{transform:scale(.98);background:var(--Press)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* 15/12 (João): ações que apagam ou repõem dados a vermelho HEINEKEN (#D8232A, brand guidelines) */
-:root{--Perigo:#D8232A;--PerigoH:#B81D23;--PerigoP:#9A181D;--PerigoTx:#C01F25}
+:root{--Perigo:#D8232A;--PerigoH:#B81D23;--PerigoP:#9A181D;--PerigoTx:#D8232A}
 :root.escuro{--PerigoTx:#FF8A85}
 fluent-button.perigo[appearance=primary]{--colorBrandBackground:var(--Perigo);--colorBrandBackgroundHover:var(--PerigoH);--colorBrandBackgroundPressed:var(--PerigoP);--colorNeutralForegroundOnBrand:#FFFFFF;--colorTransparentStroke:transparent;--colorStrokeFocus2:var(--Perigo)}
 fluent-button.perigo[appearance=transparent]{--colorNeutralForeground2:var(--PerigoTx);--colorNeutralForeground2Hover:var(--PerigoTx);--colorNeutralForeground2Pressed:var(--PerigoTx);--colorNeutralForeground2BrandHover:var(--PerigoTx);--colorNeutralForeground2BrandPressed:var(--PerigoTx);color:var(--PerigoTx)}
@@ -4933,8 +4933,8 @@ function flDepois(el){el.querySelectorAll('fluent-text-input[inputmode],fluent-t
 document.addEventListener('toggle',e=>{if(e.target&&e.target.tagName==='FLUENT-DIALOG'&&e.detail&&e.detail.newState==='closed'&&S.dlg&&document.contains(e.target)){A.dlgNao();render()}},true);
 
 // ---------- menu flutuante (15/12): secções + progresso do mês, no topo, longe da barra de gestos do iPhone ----------
-function vCrumb(tabs){const tot=S.L.length,con=S.L.filter(l=>l.estado==='Contado').length,pct=tot?Math.round(con/tot*1000)/10:0;
-  return `<div class="crumb"><nav class="tabs" data-pre="nb-" aria-label="Secções">${tabs.map(([k,t,i])=>`<button class="tab" data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''} ${k!=='importar'&&!pronto()?`aria-disabled="true" title="${motivoBloq()}"`:''}>${ic(i)}<span>${t}</span></button>`).join('')}</nav>${tot?`<div class="barra fina" role="progressbar" aria-label="Progresso do mês" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${con}" aria-valuetext="${con} de ${tot} contados"><i style="width:${pct}%"></i></div>`:''}</div>`}
+function vCrumb(tabs){
+  return `<div class="crumb"><nav class="tabs" data-pre="nb-" aria-label="Secções">${tabs.map(([k,t,i])=>`<button class="tab" data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''} ${k!=='importar'&&!pronto()?`aria-disabled="true" title="${motivoBloq()}"`:''}>${ic(i)}<span>${t}</span></button>`).join('')}</nav></div>`}
 // ---------- render ----------
 function vBloq(){return `<main class="bloq"><div class="cartao pad" role="alert" style="max-width:520px;margin:48px auto;display:flex;flex-direction:column;gap:12px"><h1 tabindex="-1" id="bloqT">A app está aberta noutro separador</h1><div class="c2">Para não perder contagens, a app só trabalha num separador ou janela de cada vez. Feche o outro separador e toque em Tentar de novo.</div><div class="acoes"><button class="b pri" data-a="bloqDeNovo">Tentar de novo</button></div></div></main>`}
 let _ecraAnt=null,_selAnt=false;
