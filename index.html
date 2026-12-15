@@ -828,20 +828,16 @@ button.avR:active{transform:scale(.98);background:var(--Press)}
 @media (max-width:719px){
  .navb{display:none!important}
  .avisosC{width:auto;left:8px;right:8px}
- .crumb{display:block;position:fixed;z-index:30;left:12px;right:12px;top:calc(56px + env(safe-area-inset-top,0px) + 8px);height:56px;box-sizing:border-box;background:var(--Sup);border:1px solid var(--Borda);border-radius:28px;box-shadow:0 8px 24px rgba(24,32,27,.14);overflow:hidden;padding:4px 4px 0}
- .crumbS{display:flex;height:40px;gap:4px}
- .crumbS>button{flex:1;min-width:0;height:40px;border:0;border-radius:20px;background:none;color:var(--Texto2);display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;font:600 var(--fs-leg)/1 inherit;font-family:inherit;cursor:pointer;padding:0 8px;transition:background-color .18s ease,color .18s ease,transform .12s ease}
- .crumbS>button .ic{width:18px;height:18px;flex:none}
- .crumbS>button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .crumbS>button[aria-current=page]{background:var(--Selecao);color:var(--Acento)}
- .crumbS>button[aria-disabled=true]{color:var(--Desativado)}
- .crumbS>button:active{transform:scale(.96)}
- .crumbP{position:absolute;left:28px;right:28px;bottom:7px;height:3px;border-radius:2px;background:var(--Divisor);overflow:hidden}
- .crumbP i{display:block;height:100%;background:var(--Acento);border-radius:2px;transition:width .5s ease}
- main{padding-top:66px;box-sizing:border-box}
+ .crumb{display:flex;flex-direction:column;gap:2px;position:fixed;z-index:30;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box;padding:2px 6px 8px;border-radius:16px;background:color-mix(in srgb,var(--Sup) 78%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid color-mix(in srgb,var(--Borda) 70%,transparent);box-shadow:var(--shadow16,0 8px 24px rgba(24,32,27,.16))}
+ .crumb nav.tabsNav.nbNav{display:block!important;height:auto;margin:0}
+ .crumb fluent-tablist.tabs{display:flex;width:100%;height:auto}
+ .crumb fluent-tab{flex:1;justify-content:center;min-width:0}
+ .crumb fluent-tab[aria-disabled=true]{opacity:.55}
+ .crumb fluent-progress-bar{margin:0 12px}
+ main{box-sizing:border-box;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
  body.contar .crumb{display:none}
- body.contar main{padding-top:0}
- .tbtn{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+ body.contar main{padding-bottom:0}
+ .tbtn{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -4912,11 +4908,11 @@ function FL(root){
   root.querySelectorAll('.seg>button').forEach(b=>{const f=document.createElement('fluent-toggle-button');flCopia(b,f,['aria-pressed','class']);
     f.setAttribute('appearance','subtle');if(b.getAttribute('aria-pressed')==='true')f.setAttribute('pressed','');f.className='ftb';f.append(...b.childNodes);b.replaceWith(f)});
   // Separadores do topo → fluent-tablist
-  root.querySelectorAll('nav.tabs').forEach(n=>{const tl=document.createElement('fluent-tablist');tl.className='tabs';tl.setAttribute('aria-label',n.getAttribute('aria-label')||'');tl.setAttribute('size','large');
-    n.querySelectorAll(':scope>button.tab').forEach(b=>{const t=document.createElement('fluent-tab');flCopia(b,t,['class','aria-current','aria-disabled']);t.id='tab-'+b.dataset.v;
+  root.querySelectorAll('nav.tabs').forEach(n=>{const pre=n.dataset.pre||'tab-',tl=document.createElement('fluent-tablist');tl.className='tabs';tl.setAttribute('aria-label',n.getAttribute('aria-label')||'');tl.setAttribute('size','large');
+    n.querySelectorAll(':scope>button.tab').forEach(b=>{const t=document.createElement('fluent-tab');flCopia(b,t,['class','aria-current','aria-disabled']);t.id=pre+b.dataset.v;
       if(b.getAttribute('aria-current')==='page')tl.setAttribute('activeid',t.id);if(b.getAttribute('aria-disabled')==='true')customElements.whenDefined('fluent-tab').then(()=>requestAnimationFrame(()=>t.setAttribute('aria-disabled','true')));
       const s=b.querySelector(':scope>svg');if(s)s.setAttribute('slot','start');t.append(...b.childNodes);tl.append(t)});
-    const nav=document.createElement('nav');nav.className='tabsNav';nav.setAttribute('aria-label',n.getAttribute('aria-label')||'');nav.append(tl);n.replaceWith(nav)});
+    const nav=document.createElement('nav');nav.className=n.dataset.pre?'tabsNav nbNav':'tabsNav';nav.setAttribute('aria-label',n.getAttribute('aria-label')||'');nav.append(tl);n.replaceWith(nav)});
   // Diálogos → fluent-dialog (alerta) + fluent-dialog-body
   root.querySelectorAll('.dlg').forEach(d=>{const f=document.createElement('fluent-dialog'),bd=document.createElement('fluent-dialog-body');f.setAttribute('type','alert');
     f.setAttribute('aria-labelledby','dT');f.setAttribute('aria-describedby','dX');f.className='fdlg';
@@ -4938,7 +4934,7 @@ document.addEventListener('toggle',e=>{if(e.target&&e.target.tagName==='FLUENT-D
 
 // ---------- menu flutuante (15/12): secções + progresso do mês, no topo, longe da barra de gestos do iPhone ----------
 function vCrumb(tabs){const tot=S.L.length,con=S.L.filter(l=>l.estado==='Contado').length,pct=tot?Math.round(con/tot*1000)/10:0;
-  return `<nav class="crumb" aria-label="Secções"><div class="crumbS">${tabs.map(([k,t,i])=>`<button data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''} ${k!=='importar'&&!pronto()?`aria-disabled="true" title="${motivoBloq()}"`:''}>${ic(i)}<span>${t}</span></button>`).join('')}</div>${tot?`<div class="crumbP" role="progressbar" aria-label="Progresso do mês" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${con}" aria-valuetext="${con} de ${tot} contados"><i style="width:${pct}%"></i></div>`:''}</nav>`}
+  return `<div class="crumb"><nav class="tabs" data-pre="nb-" aria-label="Secções">${tabs.map(([k,t,i])=>`<button class="tab" data-a="ir" data-v="${k}" ${S.ecra===k?'aria-current="page"':''} ${k!=='importar'&&!pronto()?`aria-disabled="true" title="${motivoBloq()}"`:''}>${ic(i)}<span>${t}</span></button>`).join('')}</nav>${tot?`<div class="barra fina" role="progressbar" aria-label="Progresso do mês" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${con}" aria-valuetext="${con} de ${tot} contados"><i style="width:${pct}%"></i></div>`:''}</div>`}
 // ---------- render ----------
 function vBloq(){return `<main class="bloq"><div class="cartao pad" role="alert" style="max-width:520px;margin:48px auto;display:flex;flex-direction:column;gap:12px"><h1 tabindex="-1" id="bloqT">A app está aberta noutro separador</h1><div class="c2">Para não perder contagens, a app só trabalha num separador ou janela de cada vez. Feche o outro separador e toque em Tentar de novo.</div><div class="acoes"><button class="b pri" data-a="bloqDeNovo">Tentar de novo</button></div></div></main>`}
 let _ecraAnt=null,_selAnt=false;
@@ -4955,7 +4951,7 @@ function render(){const _mEcra=S.ecra!==_ecraAnt,_mSel=!!S.sel!==_selAnt;_ecraAn
 function vSemEsp(){return _semEsp?`<div class="semEsp" role="alert">${caixa('erro','Os dados não ficaram guardados neste aparelho.','O navegador recusou gravar (sem espaço ou modo privado). O que fez desde então está só nesta página: descarregue já o ficheiro de contagens e não feche a app.','<button class="b" data-a="baixarContagens" id="btnSemEsp">Descarregar contagens (.xlsx)</button><button class="b sub" data-a="tentarGravar">Tentar guardar de novo</button>')}</div>`:''}
 _onSemEsp=()=>{if(typeof S!=='undefined')renderSoon()};
 // O aviso temporário fica sempre 12 px acima da zona fixa de baixo (navegação, barra de ação), nunca por cima dela.
-function posToast(){const t=document.querySelector('[data-toast]');if(!t)return;let top=innerHeight;document.querySelectorAll('.acao,.pesec,.navb,.acA,.novoRod').forEach(e=>{if(!e.getClientRects().length)return;const r=e.getBoundingClientRect();if(r.height&&r.top>innerHeight/2)top=Math.min(top,r.top)});t.style.bottom=top>=innerHeight?'calc(12px + env(safe-area-inset-bottom,0px))':(innerHeight-top+12)+'px'}
+function posToast(){const t=document.querySelector('[data-toast]');if(!t)return;let top=innerHeight;document.querySelectorAll('.acao,.pesec,.navb,.acA,.novoRod,.crumb').forEach(e=>{if(!e.getClientRects().length)return;const r=e.getBoundingClientRect();if(r.height&&r.top>innerHeight/2)top=Math.min(top,r.top)});t.style.bottom=top>=innerHeight?'calc(12px + env(safe-area-inset-bottom,0px))':(innerHeight-top+12)+'px'}
 addEventListener('resize',()=>{posToast();alinhaRod()});
 // Rodapé da lista e barra de ação do detalhe lado a lado: mesma altura, a linha de cima fica contínua.
 function alinhaRod(){const n=document.querySelector('.novoRod'),a=document.querySelector('.acao');if(!n)return;n.style.minHeight='';if(!a||!a.getClientRects().length||!n.getClientRects().length)return;const ra=a.getBoundingClientRect(),rn=n.getBoundingClientRect();if(Math.abs(ra.bottom-rn.bottom)<2&&ra.left>=rn.right-1)n.style.minHeight=ra.height+'px'}
