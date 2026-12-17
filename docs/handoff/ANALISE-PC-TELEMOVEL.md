@@ -1,7 +1,7 @@
 # Começar no PC e continuar no telemóvel: análise
 
 **Origem:** casos práticos e testes em fábrica. A MB52 é exportada do SAP no PC, mas a contagem faz-se no armazém, de telemóvel ou tablet na mão.
-**Estado:** análise e proposta. Ainda nada foi implementado.
+**Estado:** fase 1 implementada (StockEdge 3.3). A secção 7 diz o que mudou em relação a esta proposta.
 **Base:** `main` em `e07b742`.
 
 ---
@@ -124,3 +124,32 @@ Juntar as duas cópias linha a linha pelo `em` mais recente. Parece cómodo, mas
 3. Que canal funciona melhor no chão de fábrica: Teams, OneDrive, e-mail ou cabo?
 4. Os telemóveis são geridos por MDM (Intune)? Isto afeta o login M365 na opção D.
 5. Decisão de fundo pendente desde a auditoria: **o alvo é a PWA, a Power App ou as duas?**
+
+## 7. O que foi implementado (fase 1)
+
+A fase 1 está na app (StockEdge 3.3). Mudou o seguinte em relação ao que §4 e §5 propunham:
+
+| Proposta | Implementado | Porquê |
+|---|---|---|
+| Ficheiro `.stockedge` | `StockEdge_passagem_<mês>_<data>_<hora>.json`. Por fora é JSON. Por dentro, os dados vão comprimidos em gzip e base64. | Os telemóveis só partilham e abrem ficheiros de tipos que conhecem. Uma extensão própria aparecia desativada no seletor de ficheiros do iPhone. |
+| Soma SHA-256 | Soma FNV-1a de 32 bits mais o tamanho | O `crypto.subtle` só existe em https. A soma serve para apanhar ficheiros cortados ou alterados, não para segurança. |
+| PC em "só leitura" mais uma tarefa nos Avisos | Ecrã próprio: **"Este inventário passou para outro aparelho"**, com *Carregar ficheiro de volta*, *Enviar o ficheiro outra vez*, *Descarregar contagens* e *Retomar aqui* | É mais simples e mais seguro: não há nenhum botão de contar, aprovar ou exportar que possa escapar. O `guardar()` também recusa gravar. |
+| Retomar aqui e perder o que foi feito no outro aparelho | Ao retomar, o inventário passa a ter outro id. Se o ficheiro do outro aparelho chegar depois, aparece como outro inventário, com aviso de que substitui o que está no aparelho. | Sem isto, o ficheiro atrasado entrava por cima sem aviso. |
+
+**Onde está na app**
+- **Importar, passo 2 (aparelho sem dados):** botão *Continuar de outro aparelho*.
+- **Importar, com MB52:** cartão *Continuar noutro aparelho*, com os botões *Passar para outro aparelho* e *Continuar de outro aparelho*.
+- **Acertos, cartão Ficheiros:** botão *Passar para outro aparelho*.
+
+**O que passa e o que fica em cada aparelho**
+- **Passa:** linhas, contagens, aprovações, exportações, último ficheiro de acertos, mês, depósito atual, centros de custo e unidades de contagem.
+- **Não passa:** o nome, o e-mail, o tema e o idioma. São de cada aparelho.
+
+**Regras ao carregar um ficheiro**
+- Antes de aplicar, mostra sempre um resumo: quem passou e quando, mês, MB52, linhas, contadas, aprovadas e exportadas.
+- Se o aparelho tem outro inventário, o resumo avisa que este vai ser substituído e oferece primeiro o ficheiro de contagens.
+- São recusados, com o motivo: o mesmo ficheiro duas vezes, um ficheiro anterior, o ficheiro que o próprio aparelho criou, um ficheiro cortado ou alterado, um formato mais recente e qualquer outro tipo de ficheiro.
+
+**Testes:** `docs/audit/tools/handoff-tests.js` corre com dois contextos de browser, que funcionam como dois aparelhos com dados separados: um PC a 1280 px e um telemóvel a 390 px com toque. São 20 verificações, todas PASS (resultados em `handoff-results.json`, capturas em `docs/handoff/screens/`). Também correram as verificações da auditoria (`fix-verification.js`), sem nenhum FAIL.
+
+**Ainda não testado:** iPhone e Android reais. Falta ver a folha de partilha com um ficheiro `.json`, abrir o ficheiro a partir do Teams, OneDrive ou e-mail, e o tamanho com uma MB52 real. Em Chromium sem partilha nativa, o ficheiro é descarregado.
