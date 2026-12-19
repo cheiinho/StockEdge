@@ -1,10 +1,140 @@
 {
+ "Send counts: phone creates the file and keeps working (no hold)": {
+  "result": "PASS",
+  "detail": {
+   "s1": {
+    "suggested": "StockEdge_contagens_2026-12_2026-12-19_0650_Rui.json",
+    "dlg": "enviar",
+    "ready": true
+   },
+   "tipo": "contagens",
+   "linhas": 3,
+   "aS": {
+    "entregue": false,
+    "env": {
+     "em": 1797663019094,
+     "n": 3
+    }
+   }
+  }
+ },
+ "Send counts: the card says what is still to send": {
+  "result": "PASS",
+  "detail": {
+   "c0": "Contagens entre aparelhos\nQuem conta no telemóvel envia as contagens e quem aprova e exporta no PC recebe-as. Os dois aparelhos têm de ter importado a mesma MB52. Aprove e exporte só no aparelho que r",
+   "c1": "Contagens entre aparelhos\nQuem conta no telemóvel envia as contagens e quem aprova e exporta no PC recebe-as. Os dois aparelhos têm de ter importado a mesma MB52. Aprove e exporte só no aparelho que r"
+  }
+ },
+ "Receive counts: new lines and the unplanned one are merged and saved": {
+  "result": "PASS",
+  "detail": {
+   "p1": {
+    "novas": 2,
+    "atual": 0,
+    "criar": 1,
+    "bloq": 0,
+    "conf": 0,
+    "sem": 0,
+    "total": 3
+   },
+   "r1": {
+    "lines": 17,
+    "counted": 3,
+    "np": [
+     [
+      "9999999",
+      "Rui",
+      2
+     ]
+    ],
+    "por": [
+     "Rui"
+    ],
+    "saved": 17
+   }
+  }
+ },
+ "Receive counts: the newest count wins and the difference is flagged": {
+  "result": "PASS",
+  "detail": {
+   "p2": {
+    "novas": 1,
+    "atual": 1,
+    "criar": 0,
+    "bloq": 0,
+    "conf": 1,
+    "sem": 0,
+    "total": 2
+   },
+   "r2": {
+    "counted": 4,
+    "eva": [
+     499200,
+     5
+    ],
+    "conf": [
+     "2059819: A01C, 3 aqui e 5 no ficheiro"
+    ],
+    "bell": "Notifications: 4"
+   },
+   "t2en": "Receive counts?\n\nCreated on 19/12/2026 06:50 by Eva.\n\nMB52: MB52_synthetic_test.xlsx\n\n2 counted lines in the file: 1 new · 1 updated · 0 unchanged\n\n1 line count"
+  }
+ },
+ "Receive counts: the same file again is idempotent and does not repeat the warning": {
+  "result": "PASS",
+  "detail": {
+   "p3": {
+    "novas": 0,
+    "atual": 0,
+    "criar": 0,
+    "bloq": 0,
+    "conf": 0,
+    "sem": 3,
+    "total": 3
+   }
+  }
+ },
+ "Receive counts: an approved line is not changed by a newer count": {
+  "result": "PASS",
+  "detail": {
+   "p4": {
+    "novas": 0,
+    "atual": 0,
+    "criar": 0,
+    "bloq": 1,
+    "conf": 0,
+    "sem": 2,
+    "total": 3
+   },
+   "l0": {
+    "final": 3,
+    "aprov": true
+   }
+  }
+ },
+ "Receive counts: another month, another MB52, cut and changed files are refused": {
+  "result": "PASS",
+  "detail": {
+   "mes": "As contagens são de outro mês (2026-11). Este aparelho está em 2026-12.",
+   "mb": "A MB52 do ficheiro não é a mesma deste aparelho (1 linha não coincide). Importe a mesma MB52 nos dois aparelhos.",
+   "cut": "O ficheiro está incompleto ou foi alterado. Peça ao outro aparelho que o envie de novo.",
+   "chg": "O ficheiro está incompleto ou foi alterado. Peça ao outro aparelho que o envie de novo."
+  }
+ },
+ "No page errors (merge)": {
+  "result": "PASS",
+  "detail": {
+   "pc": [],
+   "a": [],
+   "b": []
+  }
+ },
  "PC: hand over creates the file and puts the PC on hold": {
   "result": "PASS",
   "detail": {
    "h1": {
     "file": "handoff-tmp/v1.json",
-    "suggested": "StockEdge_passagem_2026-12_2026-12-19_0557.json",
+    "suggested": "StockEdge_passagem_2026-12_2026-12-19_0650.json",
     "ready": true
    },
    "a": {
@@ -12,13 +142,13 @@
     "lines": 16,
     "entregue": true,
     "dlg": null,
-    "ecra": "importar",
+    "ecra": "contar",
     "erro": null,
     "P": {
-     "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+     "id": "2735d7aa-c9f1-4323-91ac-8cb603723fee",
      "versao": 1,
      "entregue": true,
-     "em": 1797659873903,
+     "em": 1797663048327,
      "por": "Ana"
     },
     "saved": 1
@@ -48,10 +178,10 @@
     "ecra": "contar",
     "erro": null,
     "P": {
-     "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+     "id": "2735d7aa-c9f1-4323-91ac-8cb603723fee",
      "versao": 1,
      "entregue": true,
-     "em": 1797659873903,
+     "em": 1797663048327,
      "por": "Ana"
     },
     "saved": 1
@@ -71,10 +201,10 @@
     "ecra": "contar",
     "erro": null,
     "P": {
-     "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+     "id": "2735d7aa-c9f1-4323-91ac-8cb603723fee",
      "versao": 1,
      "entregue": false,
-     "em": 1797659876819,
+     "em": 1797663052161,
      "de": "Ana"
     },
     "saved": 1
@@ -98,13 +228,13 @@
     "lines": 16,
     "entregue": true,
     "dlg": null,
-    "ecra": "importar",
+    "ecra": "contar",
     "erro": null,
     "P": {
-     "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+     "id": "2735d7aa-c9f1-4323-91ac-8cb603723fee",
      "versao": 2,
      "entregue": true,
-     "em": 1797659879068,
+     "em": 1797663054496,
      "por": "Rui"
     },
     "saved": 2
@@ -123,10 +253,10 @@
     "ecra": "contar",
     "erro": null,
     "P": {
-     "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+     "id": "2735d7aa-c9f1-4323-91ac-8cb603723fee",
      "versao": 2,
      "entregue": false,
-     "em": 1797659880702,
+     "em": 1797663056141,
      "de": "Rui"
     },
     "saved": 2
@@ -144,13 +274,13 @@
    "lines": 16,
    "entregue": false,
    "dlg": null,
-   "ecra": "importar",
+   "ecra": "contar",
    "erro": "Este ficheiro já foi carregado neste aparelho.",
    "P": {
-    "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+    "id": "2735d7aa-c9f1-4323-91ac-8cb603723fee",
     "versao": 2,
     "entregue": false,
-    "em": 1797659880702,
+    "em": 1797663056141,
     "de": "Rui"
    },
    "saved": 2
@@ -163,13 +293,13 @@
    "lines": 16,
    "entregue": false,
    "dlg": null,
-   "ecra": "importar",
+   "ecra": "contar",
    "erro": "Este ficheiro é anterior ao que este aparelho já tem. Peça ao outro aparelho o ficheiro mais recente.",
    "P": {
-    "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+    "id": "2735d7aa-c9f1-4323-91ac-8cb603723fee",
     "versao": 2,
     "entregue": false,
-    "em": 1797659880702,
+    "em": 1797663056141,
     "de": "Rui"
    },
    "saved": 2
@@ -182,13 +312,13 @@
    "lines": 16,
    "entregue": true,
    "dlg": null,
-   "ecra": "importar",
+   "ecra": "contar",
    "erro": "Este é o ficheiro que este aparelho criou. Carregue o ficheiro que vem do outro aparelho, ou use Retomar aqui.",
    "P": {
-    "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+    "id": "2735d7aa-c9f1-4323-91ac-8cb603723fee",
     "versao": 2,
     "entregue": true,
-    "em": 1797659879068,
+    "em": 1797663054496,
     "por": "Rui"
    },
    "saved": 2
@@ -253,9 +383,35 @@
    "saved": -1
   }
  },
+ "A counts file is not accepted as a handover (and the other way round)": {
+  "result": "PASS",
+  "detail": {
+   "counted": 0,
+   "lines": 0,
+   "entregue": false,
+   "dlg": null,
+   "ecra": "importar",
+   "erro": "Este é um ficheiro de contagens, não do inventário inteiro. Para o juntar, use Receber contagens nos Acertos.",
+   "P": null,
+   "saved": -1
+  }
+ },
  "No page errors (bad files)": {
   "result": "PASS",
   "detail": []
+ },
+ "A handover file is refused as counts": {
+  "result": "PASS",
+  "detail": {
+   "counted": 0,
+   "lines": 16,
+   "entregue": false,
+   "dlg": null,
+   "ecra": "acertos",
+   "erro": "Este é um ficheiro de passagem do inventário inteiro, não de contagens. Para o carregar, use Continuar de outro aparelho nas Definições.",
+   "P": null,
+   "saved": 0
+  }
  },
  "Another inventory: the dialog warns, offers the counts file, and Cancel keeps the data": {
   "result": "PASS",
@@ -263,7 +419,7 @@
    "warn": {
     "dlg": "receber",
     "baixar": true,
-    "txt": "Passado a 19/12/2026 05:57 por Ana.\n\nMês: Dezembro de 2026\n\nMB52: MB52_synthetic_test.xlsx\n\n16 linhas · 1 contada · 0 aprovadas por exportar · 0 exportadas\n\nSubstitui o que está neste aparelho: 16 linhas, 2 contadas. Descarregue antes o ficheiro de contagens se precisar dele.\n\nDescarregar contagens (.xlsx)"
+    "txt": "Passado a 19/12/2026 06:50 por Ana.\n\nMês: Dezembro de 2026\n\nMB52: MB52_synthetic_test.xlsx\n\n16 linhas · 1 contada · 0 aprovadas por exportar · 0 exportadas\n\nSubstitui o que está neste aparelho: 16 linhas, 2 contadas. Descarregue antes o ficheiro de contagens se precisar dele.\n\nDescarregar contagens (.xlsx)"
    },
    "kept": 2
   }
@@ -279,14 +435,14 @@
     "ecra": "contar",
     "erro": null,
     "P": {
-     "id": "06c138e7-9899-40ba-884f-d379858c1d7a",
+     "id": "f4cc9a78-2836-4a29-8ea4-8c56609e9f69",
      "versao": 0,
      "entregue": false,
-     "em": 1797659898484
+     "em": 1797663078324
     },
     "saved": 1
    },
-   "id1": "0382febd-01be-4b55-9a71-77251206667f"
+   "id1": "9cfbad05-9e3c-4282-9b64-104fbbd3e82f"
   }
  },
  "Take back: the late file from the other device asks before replacing": {
@@ -304,12 +460,15 @@
    "ph": []
   }
  },
- "QR: on the PC it shows the app address (with the local-address warning on localhost); not offered on the phone": {
+ "QR: on the PC (Definições and Acertos) it shows the app address, with the local-address warning on localhost; not offered on the phone": {
   "result": "PASS",
   "detail": {
    "onPhone": 0,
+   "onPhoneCard": 0,
+   "onPcCard": 1,
    "r": {
     "dlg": "qr",
+    "menu": false,
     "svg": true,
     "url": "http://localhost:8765/",
     "want": "http://localhost:8765/",
@@ -319,10 +478,10 @@
    "errs": []
   }
  },
- "English: card and on-hold screen are translated": {
+ "English: Acertos card, Definições section and on-hold screen are translated": {
   "result": "PASS",
   "detail": {
-   "card": "Continue on another device",
+   "card": "Counts between devices",
    "hold": "This inventory was handed over to another device"
   }
  }

@@ -155,3 +155,19 @@ A fase 1 está na app (StockEdge 3.3). Mudou o seguinte em relação ao que §4 
 **Testes:** `docs/audit/tools/handoff-tests.js` corre com dois contextos de browser, que funcionam como dois aparelhos com dados separados: um PC a 1280 px e um telemóvel a 390 px com toque. São 21 verificações, todas PASS (resultados em `handoff-results.json`, capturas em `docs/handoff/screens/`). Também correram as verificações da auditoria (`fix-verification.js`), sem nenhum FAIL.
 
 **Ainda não testado:** iPhone e Android reais. Falta ver a folha de partilha com um ficheiro `.json`, abrir o ficheiro a partir do Teams, OneDrive ou e-mail, e o tamanho com uma MB52 real. Em Chromium sem partilha nativa, o ficheiro é descarregado.
+
+## 8. Revisão (versão 3.5): juntar contagens
+
+**Porquê.** Na fábrica o fluxo real é telemóvel (conta) → PC (aprova e exporta), porque `proprio` impede aprovar as próprias contagens (SE-04). A passagem do inventário inteiro, com o aparelho de origem parado, não serve com vários contadores e dá pouco no sentido PC → telemóvel (o telemóvel precisa da MB52 de qualquer modo).
+
+**O que mudou.**
+- **Enviar contagens** (cabeçalho do Contar e cartão dos Acertos): ficheiro `StockEdge_contagens_…_<Nome>.json` com todas as linhas contadas do aparelho. É acumulativo, por isso perder um ficheiro não perde contagens. O aparelho não fica parado e mostra "N contagens por enviar".
+- **Receber contagens** (Acertos, no PC): resumo (novas, atualizadas, sem alteração, bloqueadas, conflitos) e só depois junta.
+- Chave da linha: `(naoPrev?'N':nl)|dep|mat|lote`. Ganha a contagem mais recente. Linhas aprovadas ou exportadas nunca mudam. Quantidades finais diferentes nos dois aparelhos ficam nos Avisos (assinatura simétrica guardada em `se-conf`, para não repetir o aviso). Linhas não previstas são criadas. Aprovações e exportações não viajam.
+- Recusa o ficheiro inteiro se o mês for outro ou se alguma linha não existir ou tiver outro stock SAP (outra MB52).
+- A passagem do inventário inteiro passou para Definições ("Mudar de aparelho"). Saíram o cartão do Importar e o botão do passo 2.
+- O menu Definições passou a ter scroll (ficou mais alto do que um ecrã de 800 px).
+
+**Testes.** `docs/audit/tools/handoff-tests.js`: junção com um PC e dois telemóveis, conflito, reenvio idempotente, linha aprovada protegida, recusas, ida e volta do inventário inteiro, QR e inglês. Todos passam. `fix-verification.js` sem falhas. axe-core (WCAG 2.2 AA) sem violações novas nos ecrãs novos (a regra `label-content-name-mismatch` nos botões de unidade do detalhe já existia).
+
+**Por validar em fábrica.** Leitura do QR por câmara a partir do ecrã do PC; folha de partilha com `.json`; abrir o ficheiro vindo do Teams, OneDrive ou e-mail; uma MB52 real grande.
