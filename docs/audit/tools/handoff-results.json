@@ -1,0 +1,329 @@
+{
+ "PC: hand over creates the file and puts the PC on hold": {
+  "result": "PASS",
+  "detail": {
+   "h1": {
+    "file": "handoff-tmp/v1.json",
+    "suggested": "StockEdge_passagem_2026-12_2026-12-19_0557.json",
+    "ready": true
+   },
+   "a": {
+    "counted": 1,
+    "lines": 16,
+    "entregue": true,
+    "dlg": null,
+    "ecra": "importar",
+    "erro": null,
+    "P": {
+     "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+     "versao": 1,
+     "entregue": true,
+     "em": 1797659873903,
+     "por": "Ana"
+    },
+    "saved": 1
+   },
+   "onHold": 1,
+   "env": {
+    "versao": 1,
+    "resumo": {
+     "linhas": 16,
+     "contadas": 1,
+     "aprov": 0,
+     "exp": 0
+    },
+    "gz": true,
+    "bytes": 4933
+   }
+  }
+ },
+ "PC: on hold survives a reload and can send the file again": {
+  "result": "PASS",
+  "detail": {
+   "aR": {
+    "counted": 1,
+    "lines": 16,
+    "entregue": true,
+    "dlg": null,
+    "ecra": "contar",
+    "erro": null,
+    "P": {
+     "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+     "versao": 1,
+     "entregue": true,
+     "em": 1797659873903,
+     "por": "Ana"
+    },
+    "saved": 1
+   },
+   "resend": true
+  }
+ },
+ "Phone: loads the file after a summary and becomes the owner": {
+  "result": "PASS",
+  "detail": {
+   "d": "receber",
+   "b": {
+    "counted": 1,
+    "lines": 16,
+    "entregue": false,
+    "dlg": null,
+    "ecra": "contar",
+    "erro": null,
+    "P": {
+     "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+     "versao": 1,
+     "entregue": false,
+     "em": 1797659876819,
+     "de": "Ana"
+    },
+    "saved": 1
+   }
+  }
+ },
+ "Phone: cost centres and units came with the file; the name stays the phone's": {
+  "result": "PASS",
+  "detail": {
+   "cc": "{\"A01C\":{\"cc\":\"\"},\"A03C\":{\"cc\":\"\"},\"A04C\":{\"cc\":\"\"},\"A07C\":{\"cc\":\"\"}}",
+   "un": true,
+   "nome": "Rui"
+  }
+ },
+ "Phone: counts and hands back (version 2)": {
+  "result": "PASS",
+  "detail": {
+   "b2": 2,
+   "b3": {
+    "counted": 2,
+    "lines": 16,
+    "entregue": true,
+    "dlg": null,
+    "ecra": "importar",
+    "erro": null,
+    "P": {
+     "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+     "versao": 2,
+     "entregue": true,
+     "em": 1797659879068,
+     "por": "Rui"
+    },
+    "saved": 2
+   }
+  }
+ },
+ "PC: loads the file back, leaves hold and has both counts": {
+  "result": "PASS",
+  "detail": {
+   "c0": "receber",
+   "c": {
+    "counted": 2,
+    "lines": 16,
+    "entregue": false,
+    "dlg": null,
+    "ecra": "contar",
+    "erro": null,
+    "P": {
+     "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+     "versao": 2,
+     "entregue": false,
+     "em": 1797659880702,
+     "de": "Rui"
+    },
+    "saved": 2
+   },
+   "who": [
+    "Ana",
+    "Rui"
+   ]
+  }
+ },
+ "PC: the same file twice is refused": {
+  "result": "PASS",
+  "detail": {
+   "counted": 2,
+   "lines": 16,
+   "entregue": false,
+   "dlg": null,
+   "ecra": "importar",
+   "erro": "Este ficheiro já foi carregado neste aparelho.",
+   "P": {
+    "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+    "versao": 2,
+    "entregue": false,
+    "em": 1797659880702,
+    "de": "Rui"
+   },
+   "saved": 2
+  }
+ },
+ "PC: an older file is refused": {
+  "result": "PASS",
+  "detail": {
+   "counted": 2,
+   "lines": 16,
+   "entregue": false,
+   "dlg": null,
+   "ecra": "importar",
+   "erro": "Este ficheiro é anterior ao que este aparelho já tem. Peça ao outro aparelho o ficheiro mais recente.",
+   "P": {
+    "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+    "versao": 2,
+    "entregue": false,
+    "em": 1797659880702,
+    "de": "Rui"
+   },
+   "saved": 2
+  }
+ },
+ "Phone on hold: its own file is refused": {
+  "result": "PASS",
+  "detail": {
+   "counted": 2,
+   "lines": 16,
+   "entregue": true,
+   "dlg": null,
+   "ecra": "importar",
+   "erro": "Este é o ficheiro que este aparelho criou. Carregue o ficheiro que vem do outro aparelho, ou use Retomar aqui.",
+   "P": {
+    "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
+    "versao": 2,
+    "entregue": true,
+    "em": 1797659879068,
+    "por": "Rui"
+   },
+   "saved": 2
+  }
+ },
+ "No page errors (round trip)": {
+  "result": "PASS",
+  "detail": {
+   "pc": [],
+   "ph": []
+  }
+ },
+ "A cut file is refused": {
+  "result": "PASS",
+  "detail": {
+   "counted": 0,
+   "lines": 0,
+   "entregue": false,
+   "dlg": null,
+   "ecra": "importar",
+   "erro": "O ficheiro está incompleto ou foi alterado. Peça ao outro aparelho que o envie de novo.",
+   "P": null,
+   "saved": -1
+  }
+ },
+ "A changed file is refused": {
+  "result": "PASS",
+  "detail": {
+   "counted": 0,
+   "lines": 0,
+   "entregue": false,
+   "dlg": null,
+   "ecra": "importar",
+   "erro": "O ficheiro está incompleto ou foi alterado. Peça ao outro aparelho que o envie de novo.",
+   "P": null,
+   "saved": -1
+  }
+ },
+ "A file from a newer format is refused": {
+  "result": "PASS",
+  "detail": {
+   "counted": 0,
+   "lines": 0,
+   "entregue": false,
+   "dlg": null,
+   "ecra": "importar",
+   "erro": "Este ficheiro foi criado por uma versão mais recente da app. Atualize a app neste aparelho e tente de novo.",
+   "P": null,
+   "saved": -1
+  }
+ },
+ "Another kind of file is refused": {
+  "result": "PASS",
+  "detail": {
+   "counted": 0,
+   "lines": 0,
+   "entregue": false,
+   "dlg": null,
+   "ecra": "importar",
+   "erro": "Este ficheiro não é um ficheiro de passagem da StockEdge. Escolha o ficheiro StockEdge_passagem_….json.",
+   "P": null,
+   "saved": -1
+  }
+ },
+ "No page errors (bad files)": {
+  "result": "PASS",
+  "detail": []
+ },
+ "Another inventory: the dialog warns, offers the counts file, and Cancel keeps the data": {
+  "result": "PASS",
+  "detail": {
+   "warn": {
+    "dlg": "receber",
+    "baixar": true,
+    "txt": "Passado a 19/12/2026 05:57 por Ana.\n\nMês: Dezembro de 2026\n\nMB52: MB52_synthetic_test.xlsx\n\n16 linhas · 1 contada · 0 aprovadas por exportar · 0 exportadas\n\nSubstitui o que está neste aparelho: 16 linhas, 2 contadas. Descarregue antes o ficheiro de contagens se precisar dele.\n\nDescarregar contagens (.xlsx)"
+   },
+   "kept": 2
+  }
+ },
+ "Take back: the PC works again with a new inventory id": {
+  "result": "PASS",
+  "detail": {
+   "r": {
+    "counted": 1,
+    "lines": 16,
+    "entregue": false,
+    "dlg": null,
+    "ecra": "contar",
+    "erro": null,
+    "P": {
+     "id": "06c138e7-9899-40ba-884f-d379858c1d7a",
+     "versao": 0,
+     "entregue": false,
+     "em": 1797659898484
+    },
+    "saved": 1
+   },
+   "id1": "0382febd-01be-4b55-9a71-77251206667f"
+  }
+ },
+ "Take back: the late file from the other device asks before replacing": {
+  "result": "PASS",
+  "detail": {
+   "dlg": "receber",
+   "baixar": true
+  }
+ },
+ "No page errors (replace / take back)": {
+  "result": "PASS",
+  "detail": {
+   "o": [],
+   "pc": [],
+   "ph": []
+  }
+ },
+ "QR: on the PC it shows the app address (with the local-address warning on localhost); not offered on the phone": {
+  "result": "PASS",
+  "detail": {
+   "onPhone": 0,
+   "r": {
+    "dlg": "qr",
+    "svg": true,
+    "url": "http://localhost:8765/",
+    "want": "http://localhost:8765/",
+    "warn": true
+   },
+   "closed": null,
+   "errs": []
+  }
+ },
+ "English: card and on-hold screen are translated": {
+  "result": "PASS",
+  "detail": {
+   "card": "Continue on another device",
+   "hold": "This inventory was handed over to another device"
+  }
+ }
+}
