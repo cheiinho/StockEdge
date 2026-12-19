@@ -4925,7 +4925,7 @@ async function salvarXlsx(wb,nome){const buf=XLSX.write(wb,{bookType:'xlsx',type
 async function salvarBlob(blob,nome,tipos){
   if(_dl){try{await _dl.save({filename:nome,data:blob});return true}catch(e){if(e&&e.code==='declined')return false}}
   try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)for(const t of tipos){const f=new File([blob],nome,{type:t});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nome});return true}}}catch(e){if(e&&e.name==='AbortError')return false}
-  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},5000);return true}
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);return true}
 const n3=x=>x==null||x===''?null:Math.round(x*1000)/1000;
 function folha(aoa,larg){const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=larg.map(w=>({wch:w}));return ws}
 function detTxt(l,det){if(!det)return '';const us=unidades(l);return det.split(';').map(p=>{const [k,v]=p.split(':');const m=k.match(/_L(\d+)$/),u=us.find(x=>x.u===k.replace(/_L\d+$/,''));return String(v).replace('.',',')+' '+(u?u.lab:k.replace(/_L\d+$/,''))+(m?' (local '+m[1]+')':'')}).join(' + ')}

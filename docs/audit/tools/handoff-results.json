@@ -4,7 +4,7 @@
   "detail": {
    "h1": {
     "file": "handoff-tmp/v1.json",
-    "suggested": "StockEdge_passagem_2026-12_2026-12-19_0551.json",
+    "suggested": "StockEdge_passagem_2026-12_2026-12-19_0557.json",
     "ready": true
    },
    "a": {
@@ -15,10 +15,10 @@
     "ecra": "importar",
     "erro": null,
     "P": {
-     "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
+     "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
      "versao": 1,
      "entregue": true,
-     "em": 1797659479185,
+     "em": 1797659873903,
      "por": "Ana"
     },
     "saved": 1
@@ -48,10 +48,10 @@
     "ecra": "contar",
     "erro": null,
     "P": {
-     "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
+     "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
      "versao": 1,
      "entregue": true,
-     "em": 1797659479185,
+     "em": 1797659873903,
      "por": "Ana"
     },
     "saved": 1
@@ -71,10 +71,10 @@
     "ecra": "contar",
     "erro": null,
     "P": {
-     "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
+     "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
      "versao": 1,
      "entregue": false,
-     "em": 1797659482087,
+     "em": 1797659876819,
      "de": "Ana"
     },
     "saved": 1
@@ -101,10 +101,10 @@
     "ecra": "importar",
     "erro": null,
     "P": {
-     "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
+     "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
      "versao": 2,
      "entregue": true,
-     "em": 1797659484319,
+     "em": 1797659879068,
      "por": "Rui"
     },
     "saved": 2
@@ -123,10 +123,10 @@
     "ecra": "contar",
     "erro": null,
     "P": {
-     "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
+     "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
      "versao": 2,
      "entregue": false,
-     "em": 1797659485968,
+     "em": 1797659880702,
      "de": "Rui"
     },
     "saved": 2
@@ -147,10 +147,10 @@
    "ecra": "importar",
    "erro": "Este ficheiro já foi carregado neste aparelho.",
    "P": {
-    "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
+    "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
     "versao": 2,
     "entregue": false,
-    "em": 1797659485968,
+    "em": 1797659880702,
     "de": "Rui"
    },
    "saved": 2
@@ -166,10 +166,10 @@
    "ecra": "importar",
    "erro": "Este ficheiro é anterior ao que este aparelho já tem. Peça ao outro aparelho o ficheiro mais recente.",
    "P": {
-    "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
+    "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
     "versao": 2,
     "entregue": false,
-    "em": 1797659485968,
+    "em": 1797659880702,
     "de": "Rui"
    },
    "saved": 2
@@ -185,10 +185,10 @@
    "ecra": "importar",
    "erro": "Este é o ficheiro que este aparelho criou. Carregue o ficheiro que vem do outro aparelho, ou use Retomar aqui.",
    "P": {
-    "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
+    "id": "60e21488-32f7-4be6-bbeb-76e88bbaa1ec",
     "versao": 2,
     "entregue": true,
-    "em": 1797659484319,
+    "em": 1797659879068,
     "por": "Rui"
    },
    "saved": 2
@@ -263,7 +263,7 @@
    "warn": {
     "dlg": "receber",
     "baixar": true,
-    "txt": "Passado a 19/12/2026 05:51 por Ana.\n\nMês: Dezembro de 2026\n\nMB52: MB52_synthetic_test.xlsx\n\n16 linhas · 1 contada · 0 aprovadas por exportar · 0 exportadas\n\nSubstitui o que está neste aparelho: 16 linhas, 2 contadas. Descarregue antes o ficheiro de contagens se precisar dele.\n\nDescarregar contagens (.xlsx)"
+    "txt": "Passado a 19/12/2026 05:57 por Ana.\n\nMês: Dezembro de 2026\n\nMB52: MB52_synthetic_test.xlsx\n\n16 linhas · 1 contada · 0 aprovadas por exportar · 0 exportadas\n\nSubstitui o que está neste aparelho: 16 linhas, 2 contadas. Descarregue antes o ficheiro de contagens se precisar dele.\n\nDescarregar contagens (.xlsx)"
    },
    "kept": 2
   }
@@ -279,14 +279,14 @@
     "ecra": "contar",
     "erro": null,
     "P": {
-     "id": "c4ab14f8-1176-4ae7-ad46-dfb09f9cb5bf",
+     "id": "06c138e7-9899-40ba-884f-d379858c1d7a",
      "versao": 0,
      "entregue": false,
-     "em": 1797659503835
+     "em": 1797659898484
     },
     "saved": 1
    },
-   "id1": "e4156d94-0469-409e-be4c-2f9b6c4c287f"
+   "id1": "0382febd-01be-4b55-9a71-77251206667f"
   }
  },
  "Take back: the late file from the other device asks before replacing": {
