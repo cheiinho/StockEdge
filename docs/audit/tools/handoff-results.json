@@ -4,7 +4,7 @@
   "detail": {
    "h1": {
     "file": "handoff-tmp/v1.json",
-    "suggested": "StockEdge_passagem_2026-12_2026-12-17_2217.json",
+    "suggested": "StockEdge_passagem_2026-12_2026-12-19_0551.json",
     "ready": true
    },
    "a": {
@@ -15,10 +15,10 @@
     "ecra": "importar",
     "erro": null,
     "P": {
-     "id": "6896921a-c36d-4001-b43f-60027dd02ee9",
+     "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
      "versao": 1,
      "entregue": true,
-     "em": 1797545849272,
+     "em": 1797659479185,
      "por": "Ana"
     },
     "saved": 1
@@ -48,16 +48,15 @@
     "ecra": "contar",
     "erro": null,
     "P": {
-     "id": "6896921a-c36d-4001-b43f-60027dd02ee9",
+     "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
      "versao": 1,
      "entregue": true,
-     "em": 1797545849272,
+     "em": 1797659479185,
      "por": "Ana"
     },
     "saved": 1
    },
-   "resend": true,
-   "blocked": true
+   "resend": true
   }
  },
  "Phone: loads the file after a summary and becomes the owner": {
@@ -72,10 +71,10 @@
     "ecra": "contar",
     "erro": null,
     "P": {
-     "id": "6896921a-c36d-4001-b43f-60027dd02ee9",
+     "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
      "versao": 1,
      "entregue": false,
-     "em": 1797545852073,
+     "em": 1797659482087,
      "de": "Ana"
     },
     "saved": 1
@@ -102,10 +101,10 @@
     "ecra": "importar",
     "erro": null,
     "P": {
-     "id": "6896921a-c36d-4001-b43f-60027dd02ee9",
+     "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
      "versao": 2,
      "entregue": true,
-     "em": 1797545854307,
+     "em": 1797659484319,
      "por": "Rui"
     },
     "saved": 2
@@ -124,10 +123,10 @@
     "ecra": "contar",
     "erro": null,
     "P": {
-     "id": "6896921a-c36d-4001-b43f-60027dd02ee9",
+     "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
      "versao": 2,
      "entregue": false,
-     "em": 1797545855957,
+     "em": 1797659485968,
      "de": "Rui"
     },
     "saved": 2
@@ -148,10 +147,10 @@
    "ecra": "importar",
    "erro": "Este ficheiro já foi carregado neste aparelho.",
    "P": {
-    "id": "6896921a-c36d-4001-b43f-60027dd02ee9",
+    "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
     "versao": 2,
     "entregue": false,
-    "em": 1797545855957,
+    "em": 1797659485968,
     "de": "Rui"
    },
    "saved": 2
@@ -167,10 +166,10 @@
    "ecra": "importar",
    "erro": "Este ficheiro é anterior ao que este aparelho já tem. Peça ao outro aparelho o ficheiro mais recente.",
    "P": {
-    "id": "6896921a-c36d-4001-b43f-60027dd02ee9",
+    "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
     "versao": 2,
     "entregue": false,
-    "em": 1797545855957,
+    "em": 1797659485968,
     "de": "Rui"
    },
    "saved": 2
@@ -186,10 +185,10 @@
    "ecra": "importar",
    "erro": "Este é o ficheiro que este aparelho criou. Carregue o ficheiro que vem do outro aparelho, ou use Retomar aqui.",
    "P": {
-    "id": "6896921a-c36d-4001-b43f-60027dd02ee9",
+    "id": "15d61f2e-43d0-44bd-a234-4eef2cdf40bb",
     "versao": 2,
     "entregue": true,
-    "em": 1797545854307,
+    "em": 1797659484319,
     "por": "Rui"
    },
    "saved": 2
@@ -264,7 +263,7 @@
    "warn": {
     "dlg": "receber",
     "baixar": true,
-    "txt": "Passado a 17/12/2026 22:17 por Ana.\n\nMês: Dezembro de 2026\n\nMB52: MB52_synthetic_test.xlsx\n\n16 linhas · 1 contada · 0 aprovadas por exportar · 0 exportadas\n\nSubstitui o que está neste aparelho: 16 linhas, 2 contadas. Descarregue antes o ficheiro de contagens se precisar dele.\n\nDescarregar contagens (.xlsx)"
+    "txt": "Passado a 19/12/2026 05:51 por Ana.\n\nMês: Dezembro de 2026\n\nMB52: MB52_synthetic_test.xlsx\n\n16 linhas · 1 contada · 0 aprovadas por exportar · 0 exportadas\n\nSubstitui o que está neste aparelho: 16 linhas, 2 contadas. Descarregue antes o ficheiro de contagens se precisar dele.\n\nDescarregar contagens (.xlsx)"
    },
    "kept": 2
   }
@@ -280,14 +279,14 @@
     "ecra": "contar",
     "erro": null,
     "P": {
-     "id": "c9641f74-d88d-4ace-8877-52e3f6ac9a41",
+     "id": "c4ab14f8-1176-4ae7-ad46-dfb09f9cb5bf",
      "versao": 0,
      "entregue": false,
-     "em": 1797545873521
+     "em": 1797659503835
     },
     "saved": 1
    },
-   "id1": "812654aa-dc80-47c2-a00d-5a1e930bd077"
+   "id1": "e4156d94-0469-409e-be4c-2f9b6c4c287f"
   }
  },
  "Take back: the late file from the other device asks before replacing": {
@@ -303,6 +302,21 @@
    "o": [],
    "pc": [],
    "ph": []
+  }
+ },
+ "QR: on the PC it shows the app address (with the local-address warning on localhost); not offered on the phone": {
+  "result": "PASS",
+  "detail": {
+   "onPhone": 0,
+   "r": {
+    "dlg": "qr",
+    "svg": true,
+    "url": "http://localhost:8765/",
+    "want": "http://localhost:8765/",
+    "warn": true
+   },
+   "closed": null,
+   "errs": []
   }
  },
  "English: card and on-hold screen are translated": {

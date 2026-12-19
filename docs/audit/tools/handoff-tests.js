@@ -164,6 +164,21 @@ async function scenario(name, fn) { try { await fn(); } catch (e) { check(name, 
     await o.ctx.close(); await pc.ctx.close(); await ph.ctx.close();
   });
 
+  await scenario('qr_open_on_phone', async () => {
+    const pc = await device(PC), ph = await device(PHONE);
+    for (const d of [pc, ph]) { await setName(d.page, 'Ana'); await imp(d.page, MB); await goto(d.page, 'importar'); }
+    const onPhone = await ph.page.locator('[data-a=qrAbrir] >> visible=true').count();
+    await vis(pc.page, '[data-a=qrAbrir]').click(); await W(pc.page, 400);
+    const r = await pc.page.evaluate(() => ({ dlg: window.__S.dlg, svg: !!document.querySelector('.qrW svg path'), url: (document.querySelector('#qrU') || {}).textContent,
+      want: location.origin + location.pathname.replace(/index\.html$/, ''), warn: /só funciona neste computador/.test((document.querySelector('#dX') || {}).innerText || '') }));
+    await pc.page.screenshot({ path: path.join(SHOTS, 'desktop-07-dialog-qr.png') });
+    await pc.page.keyboard.press('Escape'); await W(pc.page);
+    const closed = await pc.page.evaluate(() => window.__S.dlg);
+    check('QR: on the PC it shows the app address (with the local-address warning on localhost); not offered on the phone',
+      onPhone === 0 && r.dlg === 'qr' && r.svg && r.url === r.want && r.warn && !closed && pc.page._errs.length === 0, { onPhone, r, closed, errs: pc.page._errs });
+    await pc.ctx.close(); await ph.ctx.close();
+  });
+
   await scenario('english', async () => {
     const pc = await device(PC); await setName(pc.page, 'Ana'); await imp(pc.page, MB);
     await pc.page.evaluate(() => { window.__S.idioma = 'en'; }); await goto(pc.page, 'importar');
